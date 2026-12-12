@@ -1,225 +1,90 @@
 <div align="center">
 
-```text
- ───  MUSTAFA KEMAL GÖÇER  ───
- ELECTRICAL & ELECTRONICS ENGINEER
- [ muskz.tech · mustafakemalz.github.io ]
-```
+<a href="https://muskz.tech"><img src="./.github/assets/v2/01-hero.png" alt="muskz.tech hero: a dotted Earth in space with the MUSKZ/ wordmark" width="100%" /></a>
 
-# muskz.tech — Personal Engineering Portfolio
+# muskz.tech
 
-<p align="center">
-  <strong>Minimal, asymmetric editorial portfolio built with React 19, TypeScript, and an interactive ASCII canvas engine.</strong>
-</p>
+**Personal site of Mustafa Kemal Göçer (Muskz). Electrical & electronics engineer and full-stack developer in Adana, Turkey.**
 
-<p align="center">
-  <a href="https://muskz.tech"><img src="https://img.shields.io/badge/Live_Site-muskz.tech-121214?style=for-the-badge&logo=safari&logoColor=white" alt="Live Site" /></a>
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" /></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript_5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /></a>
-  <a href="https://vitejs.dev/"><img src="https://img.shields.io/badge/Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" /></a>
-</p>
+Black, white and one emerald `#10B981`. One scroll-driven film from orbit down to a circuit board, then into code.
 
-<p align="center">
-  <a href="https://muskz.tech">🌐 Live Demo</a> ·
-  <a href="#-previews">Visual Showcase</a> ·
-  <a href="#-design-philosophy">Design Philosophy</a> ·
-  <a href="#-architecture--stack">Architecture</a> ·
-  <a href="#-pages--routes">Pages</a> ·
-  <a href="#-performance">Performance</a> ·
-  <a href="#-getting-started">Getting Started</a>
-</p>
-
-<br />
-
-<a href="https://muskz.tech">
-  <img src="./.github/assets/hero-preview.png" alt="Desktop Hero Preview" width="100%" style="border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);" />
-</a>
+[Live site](https://muskz.tech) · [Links](https://muskz.tech/links) · [Card](https://muskz.tech/card) · [Setup](https://muskz.tech/setup)
 
 </div>
 
-<br />
-
 ---
 
-## 📸 Visual Showcase
+## The film
 
-### 1. Interactive ASCII Hero Canvas
-The hero features a custom 2D Canvas engine rendering Michelangelo's *Creation of Adam* hands in live ASCII typography. The hands respond dynamically to mouse/touch gestures, disperse on scroll, and use line-level text bounding boxes (`Range.getClientRects()`) to feather brightness behind foreground text.
+The home page is one long scene. As you scroll, the same set of points, the Earth's landmasses from Natural Earth data, travels through every stage. No video files are used. Each frame is drawn live on a single `<canvas>`.
 
-<div align="center">
-  <img src="./.github/assets/hero-preview.png" alt="ASCII Hero & Typography" width="100%" />
-</div>
+<img src="./.github/assets/v2/film-strip.png" alt="Seven stages of the scroll film: space, Earth, Adana, grid, PCB, code, terrain" width="100%" />
 
-<br />
+| Stage | What happens |
+| --- | --- |
+| Space → Earth | A small planet grows into an orthographic, dotted globe. |
+| Earth → Adana | The globe turns and zooms in until Adana is in the center. |
+| Grid → PCB | The points snap to a grid and become a circuit board. |
+| PCB → Code | The board breaks apart into lines of code. |
+| Terrain | The points settle into a slow dot terrain that stays behind the rest of the page. |
 
-### 2. Hover-Reactive Tech Stack Ledger
-Instead of generic rounded pills or tag badges, technologies sit on 1px hairline rows. Muted monochrome by default, each item lights up with its authentic brand color on hover.
+<img src="./.github/assets/v2/02-adana.png" alt="The globe zoomed in on Adana, Turkey" width="100%" />
 
-<div align="center">
-  <img src="./.github/assets/stack-preview.png" alt="Flat Hover-Colored Tech Ledger" width="100%" />
-</div>
+## The circuit board
 
-<br />
+The board is generated, not drawn by hand. Components are placed on a grid, then traces are routed out of each pin, turned at 45° and run straight, the way a real PCB is laid out. Vias, pads and silkscreen labels (`MUSKZ-01 REV A`) are added on top.
 
-### 3. Responsive Mobile & Digital vCard Specification
-Seamless mobile experience (`390×844`) with borderless header controls (`⌘K`, `EN/TR`, Theme Toggle) paired with a minimalist digital specification card on `/card` supporting `.vcf` contact downloads.
+On devices with WebGL the board becomes a real 3D scene (Three.js). The chips drop onto their pads, the traces draw in one by one and light up, and the camera tilts down and passes low over the board. Without WebGL the 2D version below is shown.
 
-<div align="center">
-  <table>
-    <tr>
-      <td width="40%" align="center">
-        <strong>Mobile Interface</strong><br /><br />
-        <img src="./.github/assets/mobile-preview.png" alt="Mobile View" width="100%" />
-      </td>
-      <td width="60%" align="center">
-        <strong>Digital vCard Specification Ledger (/card)</strong><br /><br />
-        <img src="./.github/assets/card-preview.png" alt="Digital Card" width="100%" />
-      </td>
-    </tr>
-  </table>
-</div>
+<img src="./.github/assets/v2/03-pcb.png" alt="Generated circuit board with QFP and SOIC chips, passives and emerald traces" width="100%" />
 
-<br />
+<img src="./.github/assets/v2/04-code.png" alt="The board dissolving into lines of code" width="100%" />
 
-### 4. Hardware Workstation & Lab Bench (`/sistem`)
-Dedicated technical documentation of primary development workstation hardware and lab peripherals used for PCB routing, CAD modeling, and embedded firmware compilation.
+## Lab
 
-<div align="center">
-  <img src="./.github/assets/sistem-preview.png" alt="Workstation & Lab Setup" width="100%" />
-</div>
+The Lab section is about the work I do at home: homelab, IoT, smart assistants and the smart home.
 
----
+- **Homelab panel.** It shows live CPU, RAM, temperature, uptime and service status from my ThinkCentre (Debian 13). A small Python server reads the values with `psutil` and exposes only `/status`, and Tailscale Funnel makes it reachable from the site. It updates every 15 seconds.
+- **Smart home model.** A wireframe house in 3D. Hover over a room to see what's automated in it.
+- **Nico network map.** Nico, my assistant, sits in the middle with the devices it talks to around it. Data moves between them as random, animated packets.
 
-## ✦ Design Philosophy
+## Pages
 
-Designed to reject generic AI-slop portfolio clichés, bubble badges, and centered card grids in favor of a quiet, high-density engineering editorial aesthetic:
+<img src="./.github/assets/v2/sitemap.png" alt="Site map: home, links, card, setup, easteregg, 404" width="100%" />
 
-- **Asymmetric Hairline Ledgers**: 1px subtle hairline dividers (`rgba(255, 255, 255, 0.085)`) separating chronological records and specs instead of heavy card shadows and nested containers.
-- **Interactive ASCII Canvas Engine**: A custom HTML5 Canvas rendering of Michelangelo's *Creation of Adam* hands in ASCII glyphs, featuring real-time pointer physics, scroll-driven convergence/dispersion, offscreen dot-matrix caching, and line-level typography masking.
-- **Hover-Reactive Tech Ledger**: 20 authentic brand icons rendered in muted monochrome by default, smoothly lighting up in their native brand hex colors on hover.
-- **Strictly Controlled Typography**: Powered exclusively by **Space Grotesk** for headings/leads and **Geist Mono** for metadata and tabular data, constrained to just 400 and 500 weights.
-- **Keyboard-First Navigation**: Global Command Palette (`⌘K` / `Ctrl+K`) for instant keyboard jumps between sections, pages, language switching, and contact copying.
-- **Zero Bloat**: No FontAwesome CDN, no bulky UI component libraries, no CSS frameworks. Pure handcrafted modern CSS with CSS custom properties.
+| Route | Page |
+| --- | --- |
+| `/` | Home: the film, work, projects, lab, contact form |
+| `/links` | All links on one page |
+| `/card` | Digital business card. It tilts with the mouse, flips to a QR code and can be saved to contacts (`.vcf`) |
+| `/setup` | Equipment |
+| `/easteregg` | Hidden. Type `musk` or the Konami code on any page |
+| `/404` | For lost visitors |
 
----
+## Stack
 
-## ⚡ Architecture & Stack
+- Plain HTML, CSS and JavaScript, with no framework
+- Canvas 2D for the film and Three.js r128 for the 3D scenes
+- Supabase for the contact form (insert-only table, locked with row-level security)
+- Python + Tailscale Funnel for the homelab status endpoint
+- Built with Vite and deployed to GitHub Pages by GitHub Actions on every push to `main`
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Framework & Core** | [React 19](https://react.dev/), [TypeScript 5.7](https://www.typescriptlang.org/), [Vite 6](https://vitejs.dev/) |
-| **Routing** | [React Router 7](https://reactrouter.com/) |
-| **Smooth Scrolling** | [Lenis 1.1](https://github.com/darkroomengineering/lenis) |
-| **Graphics & ASCII Engine** | Canvas 2D API, Offscreen pre-rendering, Spatial Text Masking via `Range.getClientRects()` |
-| **Typography** | [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) & [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) |
-| **Icons & Assets** | Zero-dependency inline SVG icon system (`Icon.tsx`), optimized webp imagery |
-| **Internationalization** | Zero-overhead lightweight context (`LanguageContext.tsx` supporting TR / EN) |
+`prefers-reduced-motion` is respected everywhere: the film is replaced by a still hero and the 3D scenes draw a single frame.
 
----
-
-## 📂 Project Structure
-
-```text
-mustafakemalz.github.io/
-├── .github/
-│   └── assets/               # Showcase screenshots used in documentation
-├── public/
-│   └── assets/               # Compressed WebP assets & favicon (3.4 KB)
-├── src/
-│   ├── components/
-│   │   ├── AsciiHeroCanvas.tsx # Interactive Creation of Adam ASCII engine
-│   │   ├── asciiHandsData.ts   # Base64 binary raster mask data for hands
-│   │   ├── CommandMenu.tsx     # ⌘K / Ctrl+K fuzzy command palette
-│   │   ├── Icon.tsx            # Zero-dependency SVG icon registry
-│   │   ├── Layout.tsx          # Sticky hairline header, nav & footer
-│   │   └── ProjectCard.tsx     # Hairline ledger project row component
-│   ├── context/
-│   │   ├── LanguageContext.tsx # EN/TR translation strings & provider
-│   │   └── ThemeContext.tsx    # Light / Dark theme toggler
-│   ├── pages/
-│   │   ├── Home.tsx            # Main landing (Hero, Stack, Experience, Work, Activity, Notes, Contact)
-│   │   ├── Sistem.tsx          # Workstation hardware specs & lab bench setup
-│   │   ├── Journey.tsx         # Chronological milestones timeline
-│   │   ├── LinkHub.tsx         # Clean directory of links & socials
-│   │   ├── DigitalCard.tsx     # Technical vCard & contact specification ledger
-│   │   └── NotFound.tsx        # 404 handler with canvas noise effect
-│   ├── index.css               # Editorial styles, design tokens & dark/light themes
-│   ├── App.tsx                 # Route declarations & Lenis initialization
-│   └── main.tsx                # React root bootstrap
-├── index.html                  # SEO, JSON-LD schema & font preconnections
-└── package.json
-```
-
----
-
-## 🗺 Pages & Routes
-
-- **`/` (Index)**: Left-aligned editorial hero with ASCII canvas, 4-row hover-colored tech ledger, 2-column experience ledger, featured projects ledger, live Spotify/GitHub status, lab notes gallery, and contact form.
-- **`/sistem`**: Detailed specifications of development workstation (Ryzen 7, RX 7700 XT, dual monitors, custom mechanical peripherals) and lab equipment.
-- **`/journey`**: Minimalist chronological timeline spanning hardware experiments to production R&D engineering.
-- **`/links`**: Clean, unboxed directory for direct navigation to profiles (GitHub, LinkedIn, Instagram, Kick, etc.).
-- **`/card`**: Digital specification card with one-click `.vcf` contact download, direct clipboard copying, and directory routing.
-- **`/404`**: Flush-left 404 screen featuring a canvas fuzz noise animation.
-
----
-
-## 📊 Performance & Optimization
-
-Benchmark results measured via headless Chromium CDP:
-
-- **Network Payload**: Transferred bundle reduced by **~43%** (from 1.83 MB down to 1.03 MB).
-- **CSS Footprint**: Entire application stylesheet is only **26 KB** (~4.9 KB gzipped).
-- **Font & Icon Optimization**: 272 KB FontAwesome CDN completely eliminated; icons rendered inline as scalable SVGs.
-- **CPU & Main Thread**: Idle background rendering reduced from **76.5% down to 8.1%** via:
-  - Offscreen dot-matrix caching (avoiding 12,000+ per-frame `fillRect` calls).
-  - 7-level luminance batching (grouping characters to eliminate thousands of `ctx.fillStyle` switches).
-  - Adaptive frame throttling (15ms during interactions, 64ms calm breathing during idle).
-
----
-
-## 🛠 Getting Started
-
-### Prerequisites
-- Node.js (v18.0.0 or later)
-- npm or pnpm
-
-### Installation
+## Run locally
 
 ```bash
-# Clone the repository
-git clone https://github.com/mustafakemalz/mustafakemalz.github.io.git
-cd mustafakemalz.github.io
-
-# Install dependencies
 npm install
-
-# Start local development server
-npm run dev
+npm run dev      # local server with live reload
+npm run build    # output in dist/
 ```
 
-### Production Build
+The site files live in `index.html` and `public/`. Vite copies `public/` as-is, so `/links` is served from `public/links.html`.
 
-```bash
-# Type-check and build production bundle
-npm run build
+## Credits
 
-# Preview production build locally
-npm run preview
-```
+Land data: [Natural Earth](https://www.naturalearthdata.com/). The previews in this README are frames rendered from the site's own drawing code.
 
 ---
 
-## 👤 Author
-
-**Mustafa Kemal Göçer**
-- Website: [muskz.tech](https://muskz.tech)
-- GitHub: [@mustafakemalz](https://github.com/mustafakemalz)
-- LinkedIn: [mustafa-kemal-göçer](https://tr.linkedin.com/in/mustafa-kemal-g%C3%B6%C3%A7er-41409b255)
-- Instagram: [@jpeg.muskz](https://www.instagram.com/jpeg.muskz/)
-- Email: [mustafakemalgocer@gmail.com](mailto:mustafakemalgocer@gmail.com)
-
----
-
-<div align="center">
-  <sub>Built with care, precision, and zero template fluff.</sub>
-</div>
+<div align="center"><sub>© 2026 Muskz · Adana, TR</sub></div>
