@@ -7,7 +7,32 @@
 <link rel="stylesheet" href="style.css">
 <style>
 main{padding-top:6vh}
-.term{margin-top:40px;font-family:var(--mono);font-size:15px;line-height:1.9;padding:24px;min-height:56vh;cursor:text}
+.egg{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+@media(max-width:900px){.egg{grid-template-columns:1fr}}
+.gm{padding:24px;display:flex;flex-direction:column;gap:18px}
+.gm-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.gm-top b{color:var(--fg);font-weight:500}
+.gm h2{font-family:var(--mono);font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;text-transform:uppercase;line-height:1}
+.gm h2 span{color:var(--em)}
+.gm p.mute{font-size:15px;max-width:52ch}
+.board{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bd-edge{fill:#0b0d0b;stroke:#232823;stroke-width:.04}
+.bd-dot{fill:#232823}
+.tr{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.26;stroke:#ecefec;opacity:.85}
+.tr.ok{stroke:var(--em);opacity:1}
+.pad{fill:#0b0d0b;stroke:#4a564c;stroke-width:.06}
+.pad.ok{stroke:var(--em);fill:#062a1d}
+.net{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.2px;fill:#9aa39c;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pad.ok+.net{fill:#ecefec}
+.gm-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.stat{display:flex;gap:22px;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.stat b{display:block;color:var(--fg);font-size:20px;font-weight:500}
+.btn{font:inherit;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn:hover,.btn:focus-visible{background:var(--em);color:#04140d;border-color:var(--em);outline:none}
+.btn[hidden]{display:none}
+.won{font-family:var(--mono);font-size:14px;color:var(--em);min-height:1.5em}
+.term{font-family:var(--mono);font-size:14px;line-height:1.85;padding:24px;min-height:420px;max-height:80vh;overflow:auto;cursor:text}
 .term .bar{display:flex;gap:8px;margin:-8px 0 20px}
 .term .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .term .bar i:first-child{background:var(--em)}
@@ -16,44 +41,164 @@ main{padding-top:6vh}
 #out .em{color:var(--em)}
 .line{display:flex;gap:10px;align-items:center}
 .line span{color:var(--em);white-space:nowrap}
-.line input{flex:1;background:transparent;border:0;outline:0;color:var(--fg);font:inherit;caret-color:var(--em)}
+.line input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--fg);font:inherit;caret-color:var(--em)}
 </style>
 </head>
 <body>
 <nav class="nav"><a href="index.html">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="index.html">Çık</a></span></nav>
 <main class="wrap">
   <h1 class="title" style="animation:up .9s var(--ease) both">Buldun<span>.</span></h1>
-  <div class="panel term" id="term">
-    <div class="bar"><i></i><i></i><i></i></div>
-    <div id="out"><p>musk@thinkcentre bağlantısı açık. Komutlar için <span class="em">help</span> yaz.</p></div>
-    <label class="line"><span>musk@thinkcentre:~$</span><input id="in" autocomplete="off" spellcheck="false" aria-label="Komut" autofocus></label>
+  <div class="egg">
+    <section class="panel gm" id="game" aria-label="Netleri bağla oyunu">
+      <div class="gm-top"><span>Kart <b id="lvl">1</b> / 3</span><span>En iyi <b id="best">—</b></span></div>
+      <h2>Netleri bağla<span>/</span></h2>
+      <p class="mute">Aynı isimli iki pad'i bir yolla birleştir. Yollar birbirini kesemez. Bir pad'den sürüklemeye başla.</p>
+      <div class="board" id="board"><svg id="svg" aria-hidden="true"></svg></div>
+      <p class="won" id="won" aria-live="polite"></p>
+      <div class="gm-bot">
+        <div class="stat"><span>Süre<b id="time">0.0</b></span><span>Hamle<b id="moves">0</b></span></div>
+        <div style="display:flex;gap:10px"><button class="btn" type="button" id="reset">Temizle</button><button class="btn" type="button" id="next" hidden>Sonraki kart</button></div>
+      </div>
+    </section>
+    <section class="panel term" id="term" aria-label="Terminal">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div id="out"><p>musk@thinkcentre bağlantısı açık. Komutlar için <span class="em">help</span> yaz.</p></div>
+      <label class="line"><span>musk@thinkcentre:~$</span><input id="in" autocomplete="off" spellcheck="false" aria-label="Komut"></label>
+    </section>
   </div>
 </main>
 <footer class="foot"><span>© 2026 Muskz</span><span>Bunu kimseye söyleme</span></footer>
 <script src="site.js"></script>
 <script>
+// ---------- Netleri bağla ----------
+var store={get:function(k){try{return localStorage.getItem(k);}catch(_){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(_){}}};
+(function(){
+  // Her harf bir net. Çözüm yolları seviyeye gömülü; oyuncuya sadece uçlar gösterilir.
+  var LEVELS=[
+    ["AAABB","CCAAB","CDDDB","CEEDB","CCEEB"],
+    ["AAAAAB","CCCCAB","DDDCAB","DEECAB","DFECBB","DFEEEE"],
+    ["AAAAAAB","CCCCCAB","CDDDCAB","CDEDCAB","CDEDCAB","CFEDDGB","CFEEEGB"]
+  ];
+  var NAMES={A:'VCC',B:'GND',C:'SDA',D:'SCL',E:'TX',F:'RX',G:'CLK'};
+  var svg=document.getElementById('svg'),board=document.getElementById('board'),NS='http://www.w3.org/2000/svg';
+  var $=function(id){return document.getElementById(id);};
+  var lv=0,n,ends,paths,drag=null,moves=0,t0=0,timer=null,done=false;
+  window.__game={go:function(i){load(i);board.scrollIntoView({block:'center'});},level:function(){return lv;}};
+
+  function key(r,c){return r*n+c;}
+  function load(i){
+    lv=Math.max(0,Math.min(LEVELS.length-1,i));var g=LEVELS[lv];n=g.length;ends={};paths={};
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+      var L=g[r][c],deg=0;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){if(g[r+d[0]]&&g[r+d[0]][c+d[1]]===L)deg++;});
+      if(deg===1){(ends[L]=ends[L]||[]).push(key(r,c));}
+    }
+    for(var L in ends)paths[L]=[];
+    moves=0;t0=0;done=false;clearInterval(timer);$('time').textContent='0.0';$('moves').textContent='0';
+    $('lvl').textContent=lv+1;$('won').textContent='';$('next').hidden=true;showBest();draw();
+  }
+  function endOf(k){for(var L in ends)if(ends[L][0]===k||ends[L][1]===k)return L;return null;}
+  function ownerOf(k){for(var L in paths)if(paths[L].indexOf(k)>=0)return L;return null;}
+  function complete(L){var p=paths[L];return p.length>1&&ends[L].indexOf(p[0])>=0&&ends[L].indexOf(p[p.length-1])>=0&&p[0]!==p[p.length-1];}
+  function cellAt(e){var b=board.getBoundingClientRect(),c=Math.floor((e.clientX-b.left)/b.width*n),r=Math.floor((e.clientY-b.top)/b.height*n);return r<0||c<0||r>=n||c>=n?-1:key(r,c);}
+  function adj(a,b){var ar=Math.floor(a/n),br=Math.floor(b/n);return Math.abs(ar-br)+Math.abs(a%n-b%n)===1;}
+
+  function start(e){
+    if(done)return;var k=cellAt(e);if(k<0)return;
+    var L=endOf(k);
+    if(L){paths[L]=[k];}
+    else{L=ownerOf(k);if(!L)return;paths[L]=paths[L].slice(0,paths[L].indexOf(k)+1);}
+    drag=L;board.setPointerCapture&&board.setPointerCapture(e.pointerId);
+    if(!t0){t0=performance.now();timer=setInterval(function(){$('time').textContent=((performance.now()-t0)/1000).toFixed(1);},100);}
+    draw();
+  }
+  function move(e){
+    if(!drag)return;var k=cellAt(e);if(k<0)return;var p=paths[drag],last=p[p.length-1];
+    if(k===last)return;
+    var i=p.indexOf(k);
+    if(i>=0){paths[drag]=p.slice(0,i+1);draw();return;}           // geri sar
+    if(!adj(last,k)||complete(drag))return;
+    var e2=endOf(k);if(e2&&e2!==drag)return;                        // başka netin pad'i
+    var o=ownerOf(k);if(o&&o!==drag){paths[o]=paths[o].slice(0,paths[o].indexOf(k));} // üstünden geçilen yolu kes
+    p.push(k);draw();
+  }
+  function end(){
+    if(!drag)return;drag=null;moves++;$('moves').textContent=moves;draw();check();
+  }
+  function check(){
+    for(var L in ends)if(!complete(L))return;
+    done=true;clearInterval(timer);var s=(performance.now()-t0)/1000;$('time').textContent=s.toFixed(1);
+    var used=0;for(var L2 in paths)used+=paths[L2].length;var full=used===n*n;
+    var bk='muskz-egg-'+lv,b=parseFloat(store.get(bk));var rec=!(b<=s);
+    if(rec)store.set(bk,s.toFixed(1));
+    showBest();
+    var msg='Bütün netler bağlı. '+s.toFixed(1)+' sn, '+moves+' hamle.'+(full?' Kartta boş yer kalmadı.':'')+(rec?' Yeni rekor.':'');
+    if(lv<LEVELS.length-1){$('next').hidden=false;}
+    else{msg+=' Üç kart da bitti. Terminale "cert" yaz.';store.set('muskz-egg-done','1');}
+    $('won').textContent=msg;
+  }
+  function showBest(){var b=store.get('muskz-egg-'+lv);$('best').textContent=b?b+' sn':'—';}
+
+  function el(tag,a,parent){var x=document.createElementNS(NS,tag);for(var k in a)x.setAttribute(k,a[k]);(parent||svg).appendChild(x);return x;}
+  function draw(){
+    svg.setAttribute('viewBox','0 0 '+n+' '+n);svg.textContent='';
+    el('rect',{x:-.15,y:-.15,width:n+.3,height:n+.3,rx:.18,'class':'bd-edge'});
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)el('circle',{cx:c+.5,cy:r+.5,r:.035,'class':'bd-dot'});
+    for(var L in paths){var p=paths[L];if(p.length<2)continue;
+      el('polyline',{points:p.map(function(k){return(k%n+.5)+','+(Math.floor(k/n)+.5);}).join(' '),'class':'tr'+(complete(L)?' ok':'')});}
+    for(var L3 in ends)ends[L3].forEach(function(k){var ok=complete(L3);
+      el('rect',{x:k%n+.18,y:Math.floor(k/n)+.18,width:.64,height:.64,rx:.1,'class':'pad'+(ok?' ok':'')});
+      var t=el('text',{x:k%n+.5,y:Math.floor(k/n)+.5,'class':'net'});t.textContent=NAMES[L3];});
+  }
+  board.addEventListener('pointerdown',function(e){e.preventDefault();start(e);});
+  board.addEventListener('pointermove',move);
+  board.addEventListener('pointerup',end);board.addEventListener('pointercancel',end);
+  $('reset').addEventListener('click',function(){load(lv);});
+  $('next').addEventListener('click',function(){load(lv+1);});
+  load(0);
+})();
+
+// ---------- Terminal ----------
 (function(){
   var out=document.getElementById('out'),inp=document.getElementById('in'),hist=[],hi=0,start=Date.now();
+  var LAB_URL='https://homelab.tailf2dea4.ts.net/status';
   var C={
-    help:'whoami   kim olduğum\nprojects projeler\nstack    kullandığım araçlar\nuptime   bu oturum ne kadar açık\nhomelab  sunucu durumu\nclear    ekranı temizle\nexit     ana sayfaya dön',
-    whoami:'Mustafa Kemal Göçer. Gündüz Elman Otomasyon, gece full-stack.',
+    help:'whoami    kim olduğum\nprojects  projeler\nstack     kullandığım araçlar\nhomelab   sunucunun şu anki durumu\nnico      asistanım\nplay      netleri bağla oyunu\nuptime    bu oturum ne kadar açık\nclear     ekranı temizle\nexit      ana sayfaya dön',
+    whoami:'Mustafa Kemal Göçer. Elektrik-elektronik mühendisi, full-stack geliştirici. Adana.',
     projects:'FragStat · OpenController · ClipHunt · Board Tracker · Envanter Sistemi · Pizza Brozza',
     stack:'Next.js  TypeScript  Supabase  Tauri  ESP32  STM32  Raspberry Pi',
-    homelab:'ThinkCentre M920q · i5-8500T · 16 GB\nservisler: kişisel asistan, botlar, veritabanları',
-    sudo:'İyi deneme.',
-    ls:'projeler/  notlar/  bitmemis_fikirler/  (çok dolu)',
-    coffee:'Kahve makinesi bu ağa bağlı değil. Henüz.'
+    nico:'Nico, homelab\'de çalışan asistanım ve kişisel panelim.\nmuskzbot da Discord tarafında ona eşlik ediyor.',
+    sudo:'musk is not in the sudoers file. This incident will be reported.',
+    ls:'projeler/  notlar/  bitmemis_fikirler/',
+    'cd':'Burası zaten en güzel klasör.',
+    coffee:'Kahve makinesi bu ağa bağlı değil. Henüz.',
+    'rm':'Hayır.'
   };
-  function print(t,cls){var p=document.createElement('p');if(cls)p.className=cls;p.textContent=t;out.appendChild(p);}
+  function print(t,cls){var p=document.createElement('p');if(cls)p.className=cls;p.textContent=t;out.appendChild(p);out.parentNode.scrollTop=1e9;}
+  function dur(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'g '+h+'s':h?h+'s '+m+'dk':m+'dk';}
+  function homelab(){
+    print('thinkcentre okunuyor...');
+    fetch(LAB_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+      var s=(j.services||[]).map(function(x){return '  '+(x.up?'●':'○')+' '+x.name;}).join('\n');
+      print('host     '+(j.host||'thinkcentre')+'\nuptime   '+dur(j.uptime||0)+'\ncpu      '+Math.round(j.cpu)+'%'+(j.ram?'\nram      '+j.ram.used.toFixed(1)+' / '+j.ram.total+' GB':'')+(j.temp!=null?'\nısı      '+Math.round(j.temp)+'°C':'')+(s?'\nservisler\n'+s:''),'em');
+    }).catch(function(){print('Sunucuya şu an ulaşılamıyor.');});
+  }
   function run(v){
-    print('musk@thinkcentre:~$ '+v,'cmd');var k=v.trim().split(/\s+/)[0].toLowerCase();if(!k)return;
+    print('musk@thinkcentre:~$ '+v,'cmd');var a=v.trim().split(/\s+/),k=a[0].toLowerCase();if(!k)return;
     if(k==='clear'){out.innerHTML='';return;}
     if(k==='exit'){location.href='index.html';return;}
-    if(k==='uptime'){var s=Math.round((Date.now()-start)/1000);print('oturum '+s+' saniyedir açık');return;}
+    if(k==='uptime'){print('oturum '+Math.round((Date.now()-start)/1000)+' saniyedir açık');return;}
+    if(k==='homelab'){homelab();return;}
+    if(k==='play'){var i=parseInt(a[1],10);window.__game.go(isNaN(i)?0:i-1);print('Kart '+(isNaN(i)?1:i)+' açıldı. Pad\'den sürüklemeye başla.');return;}
+    if(k==='cert'){
+      if(store.get('muskz-egg-done')){var t=[0,1,2].map(function(i){return store.get('muskz-egg-'+i)||'—';});
+        print('MUSKZ-01 REV A · bütün netler bağlı\nkart 1: '+t[0]+' sn   kart 2: '+t[1]+' sn   kart 3: '+t[2]+' sn\nBuraya kadar geldiysen bir mesaj bırak: muskz.tech/#iletisim','em');}
+      else print('Önce üç kartın netlerini bağla. play yaz.');
+      return;}
     print(C[k]||(k+': komut bulunamadı. help yaz.'));
   }
   inp.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){hist.push(inp.value);hi=hist.length;run(inp.value);inp.value='';document.getElementById('term').scrollIntoView({block:'end'});}
+    if(e.key==='Enter'){hist.push(inp.value);hi=hist.length;run(inp.value);inp.value='';}
     else if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault();}
     else if(e.key==='ArrowDown'&&hi<hist.length){hi++;inp.value=hist[hi]||'';e.preventDefault();}
   });
