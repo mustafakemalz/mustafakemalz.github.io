@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links — muskz.tech</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding-top:8vh}
+.list{margin-top:48px;border-top:1px solid var(--line)}
+.ln{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:28px 8px;border-bottom:1px solid var(--line);overflow:hidden}
+.ln::after{content:"";position:absolute;inset:0;background:var(--em);transform:translateY(101%);transition:transform .6s var(--ease);z-index:0}
+.ln>*{position:relative;z-index:1;transition:color .4s}
+.ln:hover::after{transform:none}
+.ln:hover>*{color:#04140d}
+.ln .n{font-family:var(--mono);font-size:13px;color:var(--em)}
+.ln strong{font-family:var(--mono);font-size:clamp(40px,8vw,112px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase;font-weight:700}
+.ln span{font-family:var(--mono);font-size:14px;color:var(--mute);text-align:right}
+@media(max-width:640px){.ln{grid-template-columns:1fr}.ln span{text-align:left}}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="index.html">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="index.html#is">İş</a><a href="setup.html">Setup</a><a href="links.html" aria-current="page">Links</a><a href="card.html">Kart</a><a href="index.html#iletisim">İletişim</a></span></nav>
+<main class="wrap">
+  <h1 class="title" style="font-size:clamp(64px,14vw,190px);animation:up .9s var(--ease) both">Links<span>/</span></h1>
+  <div class="list">
+    <a class="ln rv" href="https://github.com/mustafakemalz"><i class="n" style="font-style:normal">01</i><strong>GitHub</strong><span>mustafakemalz ↗</span></a>
+    <a class="ln rv" data-d="1" href="https://www.linkedin.com/in/mustafa-kemal-göçer-41409b255"><i class="n" style="font-style:normal">02</i><strong>LinkedIn</strong><span>mustafa-kemal-göçer ↗</span></a>
+    <a class="ln rv" data-d="2" href="https://kick.com/muskz"><i class="n" style="font-style:normal">03</i><strong>Kick</strong><span>muskz ↗</span></a>
+    <a class="ln rv" data-d="3" href="card.html"><i class="n" style="font-style:normal">04</i><strong>Kart</strong><span>dijital kartvizit ↗</span></a>
+    <a class="ln rv" data-d="4" href="index.html"><i class="n" style="font-style:normal">05</i><strong>Site</strong><span>muskz.tech ↗</span></a>
+    <a class="ln rv" data-d="5" href="index.html#iletisim"><i class="n" style="font-style:normal">06</i><strong>Mesaj</strong><span>formdan yaz ↗</span></a>
+  </div>
+</main>
+<footer class="foot"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="index.html">Ana sayfa</a><a href="setup.html">Setup</a></span><span>Adana, TR</span></footer>
+<script src="site.js"></script>
+<script src="wave.js"></script>
+</body>
+</html>

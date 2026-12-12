@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~ — muskz.tech</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding-top:6vh}
+.term{margin-top:40px;font-family:var(--mono);font-size:15px;line-height:1.9;padding:24px;min-height:56vh;cursor:text}
+.term .bar{display:flex;gap:8px;margin:-8px 0 20px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term .bar i:first-child{background:var(--em)}
+#out p{white-space:pre-wrap;word-break:break-word}
+#out .cmd{color:var(--mute)}
+#out .em{color:var(--em)}
+.line{display:flex;gap:10px;align-items:center}
+.line span{color:var(--em);white-space:nowrap}
+.line input{flex:1;background:transparent;border:0;outline:0;color:var(--fg);font:inherit;caret-color:var(--em)}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="index.html">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="index.html">Çık</a></span></nav>
+<main class="wrap">
+  <h1 class="title" style="animation:up .9s var(--ease) both">Buldun<span>.</span></h1>
+  <div class="panel term" id="term">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div id="out"><p>musk@thinkcentre bağlantısı açık. Komutlar için <span class="em">help</span> yaz.</p></div>
+    <label class="line"><span>musk@thinkcentre:~$</span><input id="in" autocomplete="off" spellcheck="false" aria-label="Komut" autofocus></label>
+  </div>
+</main>
+<footer class="foot"><span>© 2026 Muskz</span><span>Bunu kimseye söyleme</span></footer>
+<script src="site.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'),inp=document.getElementById('in'),hist=[],hi=0,start=Date.now();
+  var C={
+    help:'whoami   kim olduğum\nprojects projeler\nstack    kullandığım araçlar\nuptime   bu oturum ne kadar açık\nhomelab  sunucu durumu\nclear    ekranı temizle\nexit     ana sayfaya dön',
+    whoami:'Mustafa Kemal Göçer. Gündüz Elman Otomasyon, gece full-stack.',
+    projects:'FragStat · OpenController · ClipHunt · Board Tracker · Envanter Sistemi · Pizza Brozza',
+    stack:'Next.js  TypeScript  Supabase  Tauri  ESP32  STM32  Raspberry Pi',
+    homelab:'ThinkCentre M920q · i5-8500T · 16 GB\nservisler: kişisel asistan, botlar, veritabanları',
+    sudo:'İyi deneme.',
+    ls:'projeler/  notlar/  bitmemis_fikirler/  (çok dolu)',
+    coffee:'Kahve makinesi bu ağa bağlı değil. Henüz.'
+  };
+  function print(t,cls){var p=document.createElement('p');if(cls)p.className=cls;p.textContent=t;out.appendChild(p);}
+  function run(v){
+    print('musk@thinkcentre:~$ '+v,'cmd');var k=v.trim().split(/\s+/)[0].toLowerCase();if(!k)return;
+    if(k==='clear'){out.innerHTML='';return;}
+    if(k==='exit'){location.href='index.html';return;}
+    if(k==='uptime'){var s=Math.round((Date.now()-start)/1000);print('oturum '+s+' saniyedir açık');return;}
+    print(C[k]||(k+': komut bulunamadı. help yaz.'));
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){hist.push(inp.value);hi=hist.length;run(inp.value);inp.value='';document.getElementById('term').scrollIntoView({block:'end'});}
+    else if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault();}
+    else if(e.key==='ArrowDown'&&hi<hist.length){hi++;inp.value=hist[hi]||'';e.preventDefault();}
+  });
+  document.getElementById('term').addEventListener('click',function(){inp.focus();});
+})();
+</script>
+</body>
+</html>

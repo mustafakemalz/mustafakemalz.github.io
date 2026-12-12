@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kart — muskz.tech</title>
+<meta name="claude:search" content="Mustafa Kemal Göçer'in dijital kartviziti. Siyah zemin üstünde zümrüt yeşili devre yollarıyla bir kart; fareyle eğiliyor, tıklayınca arkasındaki QR koda dönüyor. Kişilere ekleme düğmesi ve bağlantılar altta.">
+<link rel="stylesheet" href="style.css">
+<style>
+main{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:6vh 16px}
+.stage{width:min(600px,100%);perspective:1400px}
+.card{position:relative;width:100%;aspect-ratio:1.6;transform-style:preserve-3d;transition:transform .9s var(--ease);cursor:pointer;outline:none}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #232823;background:linear-gradient(140deg,#111411,#080908 70%);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(16,185,129,.06)}
+.back{transform:rotateY(180deg)}
+.face svg.pcb{position:absolute;inset:0;width:100%;height:100%}
+.pcb path{fill:none;stroke:#1f2a23;stroke-width:1.4}
+.pcb .run{stroke:var(--em);stroke-width:1.6;stroke-dasharray:24 400;animation:run 5s linear infinite}
+.pcb .run:nth-of-type(2n){animation-duration:7s;animation-delay:-2s}
+.pcb .run:nth-of-type(3n){animation-duration:6s;animation-delay:-4s}
+.pcb circle{fill:#0a0c0a;stroke:#2b352e;stroke-width:1.2}
+@keyframes run{from{stroke-dashoffset:424}to{stroke-dashoffset:0}}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.09),transparent 45%);mix-blend-mode:screen}
+.in{position:absolute;inset:0;padding:clamp(18px,5%,32px);display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:clamp(10px,2.2vw,13px);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.chip{width:clamp(34px,8vw,48px);aspect-ratio:1.25;border-radius:6px;background:linear-gradient(135deg,#2c332d,#151915);border:1px solid #39433b;position:relative}
+.chip::before,.chip::after{content:"";position:absolute;left:18%;right:18%;top:32%;height:1px;background:#4a564c;box-shadow:0 6px 0 #4a564c}
+.chip::after{top:18%;bottom:18%;left:50%;width:1px;height:auto;right:auto;box-shadow:none}
+.name{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:-.06em;line-height:.85;font-size:clamp(44px,12vw,84px)}
+.name span{color:var(--em)}
+.who{margin-top:10px;font-size:clamp(13px,2.6vw,17px)}
+.who b{font-weight:500}
+.who em{font-style:normal;color:var(--mute);display:block}
+.bot{display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:clamp(10px,2.2vw,13px);color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--em)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--em);animation:pulse 2.4s infinite}
+.back .in{flex-direction:row;align-items:center;gap:clamp(16px,5%,36px)}
+.qr{flex:none;width:clamp(110px,34%,200px);aspect-ratio:1;background:#ecefec;border-radius:10px;padding:8px;display:grid;place-items:center;color:#070807;font-family:var(--mono);font-size:12px}
+.qr svg{width:100%;height:100%;display:block}
+.blist{display:flex;flex-direction:column;gap:clamp(6px,1.6vw,12px);font-family:var(--mono);font-size:clamp(12px,2.6vw,16px);min-width:0}
+.blist b{display:block;font-size:11px;color:var(--mute);font-weight:400;text-transform:uppercase;letter-spacing:.04em}
+.blist span{overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{font:inherit;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-height:44px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn:hover,.btn:focus-visible{background:var(--em);color:#04140d;border-color:var(--em);outline:none}
+.btn.pri{border-color:var(--em);color:var(--em)}
+.hint{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:center}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.pcb .run{animation:none;stroke-dasharray:none;opacity:.5}}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="index.html">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="index.html#is">İş</a><a href="setup.html">Setup</a><a href="links.html">Links</a><a href="card.html" aria-current="page">Kart</a></span></nav>
+<main>
+  <div class="stage" id="stage">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Kartı çevir">
+      <div class="face front">
+        <svg class="pcb" viewBox="0 0 600 375" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 300H120L160 260H300"/><path class="run" d="M0 300H120L160 260H300"/>
+          <path d="M600 90H470L430 130H360V200"/><path class="run" d="M600 90H470L430 130H360V200"/>
+          <path d="M420 375V320L460 280H600"/><path class="run" d="M420 375V320L460 280H600"/>
+          <path d="M250 0V40L290 80H380"/><path class="run" d="M250 0V40L290 80H380"/>
+          <path d="M600 200H520L490 230"/><path d="M60 0V60L100 100"/><path d="M0 220H40"/>
+          <circle cx="300" cy="260" r="5"/><circle cx="360" cy="200" r="5"/><circle cx="380" cy="80" r="5"/><circle cx="490" cy="230" r="4"/><circle cx="100" cy="100" r="4"/><circle cx="40" cy="220" r="4"/>
+        </svg>
+        <div class="glare"></div>
+        <div class="in">
+          <div class="top"><span>muskz.tech</span><div class="chip"></div></div>
+          <div>
+            <p class="name">Muskz<span>/</span></p>
+            <p class="who"><b>Mustafa Kemal Göçer</b><em>Elektrik-Elektronik Mühendisi · Full-stack geliştirici</em></p>
+          </div>
+          <div class="bot"><span>Adana, TR</span><span class="live"><i></i>Freelance işe açık</span></div>
+        </div>
+      </div>
+      <div class="face back">
+        <div class="glare"></div>
+        <div class="in">
+          <div class="qr" id="qr">muskz.tech</div>
+          <div class="blist">
+            <a href="https://muskz.tech"><b>Site</b><span>muskz.tech</span></a>
+            <a href="https://github.com/mustafakemalz"><b>GitHub</b><span>mustafakemalz</span></a>
+            <a href="https://www.linkedin.com/in/mustafa-kemal-göçer-41409b255"><b>LinkedIn</b><span>mustafa-kemal-göçer</span></a>
+            <a href="https://kick.com/muskz"><b>Kick</b><span>muskz</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="acts">
+    <button class="btn pri" type="button" id="flip">Kartı çevir</button>
+    <button class="btn" type="button" id="vcf">Kişilere ekle</button>
+    <a class="btn" href="links.html">Tüm linkler</a>
+  </div>
+  <p class="hint" id="hint">Kartın arkasında siteye giden QR kod var.</p>
+</main>
+<footer class="foot"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="index.html">Ana sayfa</a><a href="links.html">Links</a></span><span>Adana, TR</span></footer>
+<script src="site.js"></script>
+<script src="wave.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+  const card=document.getElementById('card'),stage=document.getElementById('stage');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let flipped=false,rx=0,ry=0,tx=0,ty=0;
+  function flip(){flipped=!flipped;card.classList.toggle('flip',flipped);}
+  card.addEventListener('click',flip);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+  document.getElementById('flip').addEventListener('click',flip);
+
+  // Fareyle hafif eğilme ve parlama
+  if(!calm){
+    stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      tx=(x-.5)*16;ty=(.5-y)*12;card.querySelectorAll('.glare').forEach(g=>{g.style.setProperty('--gx',(x*100)+'%');g.style.setProperty('--gy',(y*100)+'%');});});
+    stage.addEventListener('pointerleave',()=>{tx=0;ty=0;});
+    (function loop(){rx+=(ty-rx)*.08;ry+=(tx-ry)*.08;card.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+((flipped?180:0)+ry).toFixed(2)+'deg)';requestAnimationFrame(loop);})();
+  }
+
+  // QR kod: muskz.tech
+  const box=document.getElementById('qr');
+  if(window.qrcode){
+    const q=qrcode(0,'M');q.addData('https://muskz.tech');q.make();
+    const n=q.getModuleCount();let d='';
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
+    box.innerHTML='<svg viewBox="-1 -1 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges" aria-label="muskz.tech QR kodu"><path fill="#070807" d="'+d+'"/></svg>';
+  }
+
+  // Kişilere ekle: vCard dosyası
+  document.getElementById('vcf').addEventListener('click',()=>{
+    const v=['BEGIN:VCARD','VERSION:3.0','N:Göçer;Mustafa Kemal;;;','FN:Mustafa Kemal Göçer','NICKNAME:Muskz','TITLE:Elektrik-Elektronik Mühendisi · Full-stack geliştirici','ADR;TYPE=WORK:;;;Adana;;;Türkiye','URL:https://muskz.tech','URL:https://github.com/mustafakemalz','END:VCARD'].join('\r\n');
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='muskz.vcf';document.body.appendChild(a);a.click();a.remove();
+      document.getElementById('hint').textContent='muskz.vcf indirildi. Açınca kişilere eklenir.';}
+    catch(e){document.getElementById('hint').textContent='Bu önizleme indirmeye izin vermiyor, muskz.tech üstünde çalışır.';}
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup — muskz.tech</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{padding:8vh 0 0}
+.rig{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:40px}
+.part{padding:24px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .4s}
+.part:hover{border-color:rgba(16,185,129,.5)}
+.part b{font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.part .k{display:flex;justify-content:space-between;align-items:center}
+.part .k i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--em)}
+.group{margin-top:12vh}
+.group h2{font-family:var(--mono);font-size:clamp(28px,4vw,48px);text-transform:uppercase;letter-spacing:-.04em}
+.group h2 span{color:var(--em)}
+.trace{height:1px;background:linear-gradient(90deg,var(--em),transparent);margin-top:16px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.rv.in .trace,.rv.in.trace{transform:scaleX(1)}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="index.html">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="index.html#is">İş</a><a href="setup.html" aria-current="page">Setup</a><a href="links.html">Links</a><a href="index.html#iletisim">İletişim</a></span></nav>
+<main class="wrap hero">
+  <h1 class="title" style="font-size:clamp(64px,14vw,190px);animation:up .9s var(--ease) both">Setup<span>/</span></h1>
+
+  <section class="group rv">
+    <h2>Ana PC<span>.</span></h2><div class="trace"></div>
+    <div class="rig">
+      <div class="panel part spot"><div class="k"><span class="ph">İşlemci</span><i>CPU</i></div><b>AMD Ryzen 7 7500X3D</b></div>
+      <div class="panel part spot"><div class="k"><span class="ph">Ekran kartı</span><i>GPU</i></div><b>AMD Radeon RX 9060 XT</b></div>
+      <div class="panel part spot"><div class="k"><span class="ph">Bellek</span><i>RAM</i></div><b>32 GB DDR5</b></div>
+      <div class="panel part spot"><div class="k"><span class="ph">Monitör</span><i>320 Hz</i></div><b>Alienware</b></div>
+      <div class="panel part spot"><div class="k"><span class="ph">Mikrofon</span><i>USB</i></div><b>Razer Seiren V2 X</b></div>
+    </div>
+  </section>
+
+  <section class="group rv">
+    <h2>Homelab<span>.</span></h2><div class="trace"></div>
+    <div class="rig">
+      <div class="panel part spot"><div class="k"><span class="ph">Makine</span><i>7/24</i></div><b>Lenovo ThinkCentre M920q</b></div>
+      <div class="panel part spot"><div class="k"><span class="ph">İşlemci</span><i>35 W</i></div><b>Intel Core i5-8500T</b></div>
+      <div class="panel part spot"><div class="k"><span class="ph">Bellek ve disk</span><i>SSD</i></div><b>16 GB · 256 GB</b></div>
+    </div>
+  </section>
+
+  <section class="group rv">
+    <h2>Masa<span>.</span></h2><div class="trace"></div>
+    <div class="rig">
+      <div class="panel part spot"><div class="k"><span class="ph">Kartlar</span><i>Gömülü</i></div><b>Raspberry Pi, ESP32, STM32, Rockchip</b></div>
+      <div class="panel part spot"><div class="k"><span class="ph">Ölçüm</span><i>Lab</i></div><b>Osiloskop, lojik analizör, havya</b></div>
+      <div class="panel part spot"><div class="k"><span class="ph">Yazılım</span><i>Editör</i></div><b>VS Code, Claude Code, Altium Designer</b></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="index.html">Ana sayfa</a><a href="links.html">Links</a></span><span>Adana, TR</span></footer>
+<script src="site.js"></script>
+</body>
+</html>

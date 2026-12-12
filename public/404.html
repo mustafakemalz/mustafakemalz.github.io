@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — muskz.tech</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{min-height:calc(100vh - 160px);display:flex;flex-direction:column;justify-content:center;position:relative}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.big{font-family:var(--mono);font-size:clamp(140px,34vw,460px);line-height:.8;letter-spacing:-.08em;font-weight:700}
+.big span{color:var(--em);display:inline-block;animation:drift 6s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(.04em,-.05em) rotate(-6deg)}}
+.back{display:inline-flex;gap:12px;align-items:center;margin-top:32px;font-family:var(--mono);font-size:14px;text-transform:uppercase;padding:16px 22px;border:1px solid var(--line);border-radius:10px;transition:border-color .3s,color .3s;align-self:flex-start}
+.back:hover{border-color:var(--em);color:var(--em)}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<nav class="nav"><a href="index.html">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="index.html#is">İş</a><a href="setup.html">Setup</a><a href="links.html">Links</a></span></nav>
+<main class="wrap">
+  <p class="big" style="animation:up .9s var(--ease) both">4<span>0</span>4</p>
+  <p class="lead" style="margin-top:32px;max-width:24ch">Bu adreste bir şey yok. Haritadan düşmüş olabilir.</p>
+  <a class="back" href="index.html">← Ana sayfaya dön</a>
+</main>
+<footer class="foot"><span>© 2026 Muskz</span><span>Adana, TR</span></footer>
+<script src="site.js"></script>
+<script>
+(function(){
+  // Haritadan kopan noktalar: yavaşça sürüklenen, imleçten kaçan bir nokta alanı
+  var c=document.getElementById('field'),x=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1),P=[],m={x:-999,y:-999};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function fit(){c.width=innerWidth*d;c.height=innerHeight*d;P=[];var n=Math.round(innerWidth*innerHeight/9000);for(var i=0;i<n;i++)P.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.25*d,vy:(Math.random()-.5)*.25*d,g:Math.random()<.04});}
+  fit();addEventListener('resize',fit);addEventListener('pointermove',function(e){m.x=e.clientX*d;m.y=e.clientY*d;});
+  (function f(){x.clearRect(0,0,c.width,c.height);for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-m.x,dy=p.y-m.y,r=Math.hypot(dx,dy);if(r<120*d){p.vx+=dx/r*.12;p.vy+=dy/r*.12;}p.vx*=.98;p.vy*=.98;p.x+=p.vx+(Math.random()-.5)*.05;p.y+=p.vy;if(p.x<0)p.x+=c.width;if(p.x>c.width)p.x-=c.width;if(p.y<0)p.y+=c.height;if(p.y>c.height)p.y-=c.height;x.fillStyle=p.g?'#10B981':'rgba(236,239,236,.28)';var s=(p.g?3:2)*d;x.fillRect(p.x,p.y,s,s);}requestAnimationFrame(f);})();
+})();
+</script>
+</body>
+</html>
