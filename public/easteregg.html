@@ -45,7 +45,7 @@ main{padding-top:6vh}
 </style>
 </head>
 <body>
-<nav class="nav"><a href="index.html">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="index.html">Çık</a></span></nav>
+<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/">Çık</a></span></nav>
 <main class="wrap">
   <h1 class="title" style="animation:up .9s var(--ease) both">Buldun<span>.</span></h1>
   <div class="egg">
@@ -186,7 +186,7 @@ var store={get:function(k){try{return localStorage.getItem(k);}catch(_){return n
   function run(v){
     print('musk@thinkcentre:~$ '+v,'cmd');var a=v.trim().split(/\s+/),k=a[0].toLowerCase();if(!k)return;
     if(k==='clear'){out.innerHTML='';return;}
-    if(k==='exit'){location.href='index.html';return;}
+    if(k==='exit'){location.href='/';return;}
     if(k==='uptime'){print('oturum '+Math.round((Date.now()-start)/1000)+' saniyedir açık');return;}
     if(k==='homelab'){homelab();return;}
     if(k==='play'){var i=parseInt(a[1],10);window.__game.go(isNaN(i)?0:i-1);print('Kart '+(isNaN(i)?1:i)+' açıldı. Pad\'den sürüklemeye başla.');return;}

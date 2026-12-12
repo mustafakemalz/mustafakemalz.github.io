@@ -25,7 +25,7 @@
     if(/input|textarea/i.test(e.target.tagName))return;
     pos=(e.key===seq[pos])?pos+1:(e.key===seq[0]?1:0);
     typed=(typed+e.key).slice(-4).toLowerCase();
-    if(pos===seq.length||typed==='musk'){location.href='easteregg.html';}
+    if(pos===seq.length||typed==='musk'){location.href='/easteregg';}
   });
 
   // Dönen nokta dünya
