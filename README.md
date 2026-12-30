@@ -6,7 +6,7 @@
 
 **Personal site of Mustafa Kemal Göçer (Muskz). Electrical & electronics engineer and full-stack developer in Adana, Turkey.**
 
-Night-ocean blue `#0B1A27` and one beanie orange `#FF7A3D`. The home page opens with a draggable dotted Earth and a line from Adana to a client in Dammam, then three projects in panels that widen when you point at them. The longer scroll film has its own page.
+Night-ocean blue `#0B1A27` and one beanie orange `#FF7A3D`. The home page opens with a slowly turning dotted Earth you can drag, then three projects in panels that widen when you point at them. The longer scroll film has its own page.
 
 [Live site](https://muskz.tech) · [Links](https://muskz.tech/links) · [Card](https://muskz.tech/card) · [Setup](https://muskz.tech/setup)
 
