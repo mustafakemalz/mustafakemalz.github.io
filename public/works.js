@@ -64,16 +64,17 @@
       var bar=hash(Math.floor((c-m)*.77)+3)>.44;
       return bar?(d<4?1:.7):0;
     },
-    // Pizza Brozza: bir dilim ayrılıp geri dönüyor
-    pizza:function(c,r,C,t){
-      var x=c-(C-1)/2,y=r-12.5,pull=clamp(Math.sin(t*.9)*1.6)*3.6,ang=-Math.PI/4,w=Math.PI/8;
-      function slice(x,y){var a=Math.atan2(y,x)-ang;return Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))<w;}
-      function pie(x,y){var d=Math.hypot(x,y);if(d>11.4)return 0;if(d>9.8)return .95;
-        for(var k=0;k<9;k++){var a=k*2.4+.4,q=3+(k%3)*2.6;if(Math.hypot(x-Math.cos(a)*q,y-Math.sin(a)*q)<1.25)return 3;}return .34;}
-      var px=x-Math.cos(ang)*pull,py=y-Math.sin(ang)*pull;
-      if(slice(px,py)&&Math.hypot(px,py)<11.4)return pie(px,py);
-      if(slice(x,y))return 0;
-      return pie(x,y);
+    // Spider-Man TR: örümcek ağı; merkezden yayılan titreşim ve halkalarda gezen nokta
+    web:function(c,r,C,t){
+      var x=c-(C-1)/2,y=r-12.5,d=Math.hypot(x,y),n=8,w=Math.PI*2/n,a=Math.atan2(y,x)+Math.PI*2;
+      var k=a%w,off=Math.min(k,w-k),gap=5.2;
+      function R(i,k){return i*gap*(1-.2*Math.sin(k/w*Math.PI));} // iplik iki kol arasında içe sarkar
+      var sa=t*.5%(Math.PI*2),sr=R(2,sa%w);
+      if(Math.hypot(x-Math.cos(sa)*sr,y-Math.sin(sa)*sr)<1.7)return 3;
+      var wave=Math.exp(-Math.pow((d-(t*8%40))/2.4,2));
+      if(d<1.2||d*Math.sin(off)<.52)return .62+.38*wave;
+      for(var i=1;i<7;i++)if(Math.abs(d-R(i,k))<.5)return .34+.6*wave;
+      return 0;
     }
   };
 

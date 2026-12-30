@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Setup — muskz.tech</title>
 <!-- og -->
 <meta name="description" content="Kullandığım donanım ve araçlar.">
@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="tr" href="https://muskz.tech/setup">
 <link rel="alternate" hreflang="en" href="https://muskz.tech/en/setup">
 <style>
-.hero{padding:8vh 0 0}
+.hero{padding-top:8vh}
 .rig{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:40px}
 .part{padding:24px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .4s}
 .part:hover{border-color:rgba(16,185,129,.5)}
@@ -34,12 +34,20 @@
 .group{margin-top:12vh}
 .group h2{font-family:var(--mono);font-size:clamp(28px,4vw,48px);text-transform:uppercase;letter-spacing:-.04em}
 .group h2 span{color:var(--em)}
+@media(max-width:760px){
+.hero{padding-top:3vh}
+.group{margin-top:9vh}
+.rig{grid-template-columns:1fr;gap:0;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.part{min-height:0;gap:6px;padding:16px 18px;background:none;border:0;border-radius:0}
+.part+.part{border-top:1px solid var(--line)}
+.part b{font-size:19px}
+}
 .trace{height:1px;background:linear-gradient(90deg,var(--em),transparent);margin-top:16px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
 .rv.in .trace,.rv.in.trace{transform:scaleX(1)}
 </style>
 </head>
 <body>
-<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is">İş</a><a href="/setup" lang="en" aria-current="page">Setup</a><a href="/links" lang="en">Links</a><a href="/#iletisim">İletişim</a><a class="lang" href="/en/setup" hreflang="en" lang="en" data-lang>EN</a></span></nav>
+<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is">İş</a><a href="/setup" lang="en" aria-current="page">Setup</a><a href="/links" lang="en">Links</a><a href="/#iletisim">İletişim</a></span><a class="lang" href="/en/setup" hreflang="en" lang="en" data-lang>EN</a></nav>
 <main class="wrap hero">
   <h1 class="title" style="font-size:clamp(64px,14vw,190px);animation:up .9s var(--ease) both" lang="en">Setup<span>/</span></h1>
 

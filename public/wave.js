@@ -2,11 +2,11 @@
 (function(){
   var cv=document.createElement('canvas');
   cv.setAttribute('aria-hidden','true');
-  cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none';
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;pointer-events:none';
   document.body.insertBefore(cv,document.body.firstChild);
   var g=cv.getContext('2d'),D=Math.min(2,devicePixelRatio||1),W,H,COLS=70,ROWS=34,mx=0;
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;}
+  function size(){var w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;cv.width=W*D;cv.height=H*D;}
   size();addEventListener('resize',size);
   addEventListener('pointermove',function(e){mx=e.clientX/W-.5;},{passive:true});
   function draw(now){

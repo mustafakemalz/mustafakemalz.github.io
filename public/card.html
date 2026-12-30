@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kart — muskz.tech</title>
 <!-- og -->
 <meta name="description" content="Mustafa Kemal Göçer: dijital kartvizit. QR kod ve kişilere ekle.">
@@ -25,12 +25,14 @@
 <link rel="alternate" hreflang="tr" href="https://muskz.tech/card">
 <link rel="alternate" hreflang="en" href="https://muskz.tech/en/card">
 <style>
-main{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:6vh 16px}
+main{min-height:calc(100svh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:6vh var(--gut)}
 .stage{width:min(600px,100%);perspective:1400px}
-.card{position:relative;width:100%;aspect-ratio:1.6;transform-style:preserve-3d;transition:transform .9s var(--ease);cursor:pointer;outline:none}
+.card{position:relative;width:100%;aspect-ratio:1.6;transform-style:preserve-3d;cursor:pointer;outline:none}
 .card.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #232823;background:linear-gradient(140deg,#111411,#080908 70%);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(16,185,129,.06)}
 .back{transform:rotateY(180deg)}
+/* Safari backface-visibility'yi her zaman uygulamıyor: görünmeyen yüz ayrıca gizlenir */
+.card:not(.rev) .back,.card.rev .front{visibility:hidden}
 .face svg.pcb{position:absolute;inset:0;width:100%;height:100%}
 .pcb path{fill:none;stroke:#1f2a23;stroke-width:1.4}
 .pcb .run{stroke:var(--em);stroke-width:1.6;stroke-dasharray:24 400;animation:run 5s linear infinite}
@@ -58,16 +60,18 @@ main{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-ite
 .blist{display:flex;flex-direction:column;gap:clamp(6px,1.6vw,12px);font-family:var(--mono);font-size:clamp(12px,2.6vw,16px);min-width:0}
 .blist b{display:block;font-size:11px;color:var(--mute);font-weight:400;text-transform:uppercase;letter-spacing:.04em}
 .blist span{overflow-wrap:anywhere}
+@media(pointer:coarse){.blist{gap:0}.blist a{min-height:44px;display:flex;flex-direction:column;justify-content:center;line-height:1.35}}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .btn{font:inherit;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-height:44px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.btn:hover,.btn:focus-visible{background:var(--em);color:#04140d;border-color:var(--em);outline:none}
 .btn.pri{border-color:var(--em);color:var(--em)}
+@media(hover:hover){.btn:hover{background:var(--em);color:#04140d;border-color:var(--em)}}
+.btn:active,.btn:focus-visible{background:var(--em);color:#04140d;border-color:var(--em);outline:none}
 .hint{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:center}
-@media (prefers-reduced-motion: reduce){.card{transition:none}.pcb .run{animation:none;stroke-dasharray:none;opacity:.5}}
+@media (prefers-reduced-motion: reduce){.pcb .run{animation:none;stroke-dasharray:none;opacity:.5}}
 </style>
 </head>
 <body>
-<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="/card" aria-current="page">Kart</a><a class="lang" href="/en/card" hreflang="en" lang="en" data-lang>EN</a></span></nav>
+<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="/card" aria-current="page">Kart</a></span><a class="lang" href="/en/card" hreflang="en" lang="en" data-lang>EN</a></nav>
 <main>
   <div class="stage" id="stage">
     <div class="card" id="card" tabindex="0" role="button" aria-label="Kartı çevir">
@@ -119,8 +123,8 @@ main{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-ite
 {
   const card=document.getElementById('card'),stage=document.getElementById('stage');
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let flipped=false,rx=0,ry=0,tx=0,ty=0;
-  function flip(){flipped=!flipped;card.classList.toggle('flip',flipped);}
+  let flipped=false,fa=0,rx=0,ry=0,tx=0,ty=0;
+  function flip(){flipped=!flipped;card.classList.toggle('flip',flipped);if(calm)card.classList.toggle('rev',flipped);}
   card.addEventListener('click',flip);
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
   document.getElementById('flip').addEventListener('click',flip);
@@ -130,7 +134,7 @@ main{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-ite
     stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       tx=(x-.5)*16;ty=(.5-y)*12;card.querySelectorAll('.glare').forEach(g=>{g.style.setProperty('--gx',(x*100)+'%');g.style.setProperty('--gy',(y*100)+'%');});});
     stage.addEventListener('pointerleave',()=>{tx=0;ty=0;});
-    (function loop(){rx+=(ty-rx)*.08;ry+=(tx-ry)*.08;card.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+((flipped?180:0)+ry).toFixed(2)+'deg)';requestAnimationFrame(loop);})();
+    (function loop(){rx+=(ty-rx)*.08;ry+=(tx-ry)*.08;fa+=((flipped?180:0)-fa)*.11;card.classList.toggle('rev',Math.abs(fa+ry)>90);card.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+(fa+ry).toFixed(2)+'deg)';requestAnimationFrame(loop);})();
   }
 
   // QR kod: muskz.tech

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muskz — muskz.tech</title>
 <!-- og -->
 <meta name="description" content="Mustafa Kemal Göçer. Elektrik-elektronik mühendisi ve full-stack geliştirici, Adana.">
@@ -27,8 +27,8 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#070807;--panel:#0f110f;--fg:#ecefec;--mute:#7c837e;--line:#1d211e}}
 :root[data-theme="dark"]{--bg:#070807;--panel:#0f110f;--fg:#ecefec;--mute:#7c837e;--line:#1d211e}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+body{color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--em);color:#04140d}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -38,9 +38,10 @@ a{color:inherit;text-decoration:none}
 .film-on #hero-static{display:none!important}
 .nav{position:fixed;left:0;right:0}
 #film{display:none;position:relative;height:620vh}
-.film-pin{position:sticky;top:0;height:100vh;overflow:hidden}
-#film-cv{position:fixed;inset:0;width:100%;height:100vh;z-index:-1;pointer-events:none}
-.cap{--edge:max(16px,calc((100vw - 1368px)/2));position:absolute;visibility:hidden;opacity:0;will-change:opacity,transform}
+.film-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#film-cv{display:none;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+.film-on #film-cv{display:block}
+.cap{--edge:max(var(--gut),calc((100vw - 1368px)/2));position:absolute;visibility:hidden;opacity:0;will-change:opacity,transform}
 .cap::before{content:"";position:absolute;inset:-22% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(7,8,7,.88),rgba(7,8,7,.6) 55%,transparent)}
 .c-l{left:var(--edge);bottom:12vh}
 .c-r{right:var(--edge);bottom:12vh;text-align:right}
@@ -57,30 +58,42 @@ a{color:inherit;text-decoration:none}
 .sub.mono{font-family:var(--mono);font-size:14px;color:var(--mute)}
 .say{font-size:clamp(24px,3vw,40px);line-height:1.18;letter-spacing:-.025em;text-wrap:pretty}
 .say em{font-style:normal;color:var(--em)}
-#film-skip{position:absolute;right:max(16px,calc((100vw - 1368px)/2));bottom:24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mute);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(7,8,7,.8);transition:opacity .4s,color .3s,border-color .3s}
+#film-skip{position:absolute;right:max(var(--gut),calc((100vw - 1368px)/2));bottom:24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mute);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(7,8,7,.8);transition:opacity .4s,color .3s,border-color .3s}
 #film-skip:hover{color:var(--em);border-color:var(--em)}
 .film-line{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
 #film-bar{height:100%;background:var(--em);transform-origin:left;transform:scaleX(0)}
-@media(max-width:760px){.c-board{top:auto;bottom:16vh;margin:0;font-size:clamp(44px,14vw,80px)}.c-l,.c-r{bottom:14vh}.c-end{bottom:auto}}
+@media(max-height:560px){.cap .big{font-size:min(12vw,27vh)}.c-board .big{font-size:min(7.5vw,20vh)}.c-text::before,.c-code::before{inset:-40px -32px;background:linear-gradient(transparent,rgba(7,8,7,.93) 25%,rgba(7,8,7,.93) 78%,transparent)}.c-l,.c-r{bottom:9vh}.c-r{bottom:20vh}.c-board{bottom:auto}.c-end{bottom:auto;top:30vh}.sub{margin-top:10px}#film-skip{bottom:12px}}
+@media(max-width:760px) and (orientation:portrait){
+#film{height:500vh}
+.c-l,.c-r{bottom:calc(var(--dock) + 76px)}
+.c-board{top:auto;margin:0;font-size:clamp(44px,13.5vw,80px)}
+.c-end{bottom:auto;top:32vh}
+.big{font-size:clamp(56px,19vw,120px)}
+.sub{margin-top:14px}
+.say{font-size:clamp(23px,6.4vw,32px)}
+.c-text::before,.c-code::before{inset:-56px -40px;background:linear-gradient(transparent,rgba(7,8,7,.93) 22%,rgba(7,8,7,.93) 80%,transparent)}
+#film-skip{bottom:calc(var(--dock) + 12px)}
+.film-line{display:none}
+}
 </style>
 </head>
 <body>
-<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="#iletisim">İletişim</a><a class="lang" href="/en" hreflang="en" lang="en" data-lang>EN</a></span></nav>
+<canvas id="film-cv" aria-hidden="true"></canvas>
+<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="#iletisim">İletişim</a></span><a class="lang" href="/en" hreflang="en" lang="en" data-lang>EN</a></nav>
 <header>
   <div id="film">
     <div class="film-pin">
-      <canvas id="film-cv" aria-hidden="true"></canvas>
       <div class="cap c-l" data-in="-1" data-out=".12"><h1 class="big">Muskz<span>/</span></h1><p class="sub">Mustafa Kemal Göçer</p></div>
       <div class="cap c-r" data-in=".17" data-out=".31"><p class="big">Adana<span>.</span></p><p class="sub mono">37.00°N 35.32°E</p></div>
       <div class="cap c-l c-text" data-in=".35" data-out=".48"><p class="say">Gündüz Elman Otomasyon'da sulama, taşkın uyarısı ve su yönetimi cihazları için <em>kart ve gömülü yazılım</em> geliştiriyorum.</p></div>
       <div class="cap c-l c-board" data-in=".56" data-out=".74"><p class="big mid">Devre<br>kartından</p></div>
-      <div class="cap c-r" data-in=".79" data-out=".91"><p class="big em">koda.</p><p class="sub">Akşamları full-stack web ve masaüstü uygulamaları yapıyorum.</p></div>
+      <div class="cap c-r c-code" data-in=".79" data-out=".91"><p class="big em">koda.</p><p class="sub">Akşamları full-stack web ve masaüstü uygulamaları yapıyorum.</p></div>
       <div class="cap c-l c-end" data-in=".94" data-out="9"><p class="big">Muskz<span>/</span></p><p class="sub">Full-stack geliştirici ve elektronik mühendisi.</p></div>
       <a id="film-skip" href="#kim">Girişi atla ↓</a>
       <div class="film-line"><div id="film-bar"></div></div>
     </div>
   </div>
-  <div id="hero-static" style="max-width:1400px;margin:0 auto;padding:14vh 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:center">
+  <div id="hero-static" style="max-width:1400px;margin:0 auto;padding:14vh var(--gut) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:center">
     <div style="animation:up .9s cubic-bezier(.2,.7,.2,1) both">
       <h1 style="font-family:var(--mono);font-size:clamp(60px,13.5vw,190px);line-height:.85;letter-spacing:-.06em;font-weight:700;text-transform:uppercase">Muskz<span style="color:var(--em)">/</span></h1>
       <p style="margin-top:28px;font-size:clamp(18px,2vw,24px);max-width:26ch;line-height:1.35">Mustafa Kemal Göçer. Full-stack geliştirici ve elektronik mühendisi.</p>
@@ -93,7 +106,7 @@ a{color:inherit;text-decoration:none}
       <div style="position:absolute;left:58%;top:30%;font-family:var(--mono);font-size:12px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);background:rgba(15,17,15,.9);border-radius:6px;pointer-events:none;transition:opacity .4s;white-space:nowrap">ADANA, TR<br><span style="color:var(--mute)">37.00°N 35.32°E</span></div>
     </div>
   </div>
-  <div style="max-width:1400px;margin:0 auto;padding:6vh 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;animation:up .9s .25s cubic-bezier(.2,.7,.2,1) both">
+  <div class="facts" style="max-width:1400px;margin:0 auto;padding:6vh var(--gut) 0;display:grid;gap:12px;animation:up .9s .25s cubic-bezier(.2,.7,.2,1) both">
     <div class="spot" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px"><p style="font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase">Gündüz</p><p style="margin-top:10px;font-size:20px;letter-spacing:-.01em">Elman Otomasyon</p><p style="color:var(--mute);font-size:14px">Ar-Ge yazılım ve otomasyon</p></div>
     <div class="spot" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px"><p style="font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase">Gece</p><p style="margin-top:10px;font-size:20px;letter-spacing:-.01em">Full-stack web</p><p style="color:var(--mute);font-size:14px">Next.js, React, TypeScript</p></div>
     <div class="spot" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px"><p style="font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase">Okul</p><p style="margin-top:10px;font-size:20px;letter-spacing:-.01em">Çukurova Üniversitesi</p><p style="color:var(--mute);font-size:14px">Elektrik-Elektronik Mühendisliği</p></div>
@@ -102,13 +115,27 @@ a{color:inherit;text-decoration:none}
 </header>
 
 <style>
-.wrap{max-width:1400px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--gut)}
 .band{margin-top:12vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .band div{display:inline-flex;gap:48px;padding-right:48px;animation:slide 40s linear infinite;font-family:var(--mono);font-size:clamp(20px,3vw,34px);text-transform:uppercase;letter-spacing:-.02em}
 .band b{font-weight:400;color:var(--mute)}
 .band i{font-style:normal;color:var(--em)}
 @keyframes slide{to{transform:translateX(-50%)}}
-.sec{padding:14vh 0 0}
+.sec{padding-top:14vh}
+.facts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:32px}
+@media(max-width:1000px){.who{grid-template-columns:1fr}}
+@media(max-width:760px){
+.facts{grid-template-columns:1fr 1fr;gap:8px!important}
+.facts>div{padding:16px!important}
+.facts p+p{font-size:17px!important;line-height:1.25}
+.facts p+p+p{font-size:13px!important;margin-top:6px}
+.band{margin-top:9vh;padding:16px 0}
+.sec{padding-top:11vh}
+.title{font-size:clamp(60px,19vw,120px)}
+.who{margin-top:20px}
+.who>div{padding:20px!important}
+}
 .title{font-family:var(--mono);font-size:clamp(44px,9vw,128px);line-height:.9;letter-spacing:-.05em;font-weight:700;text-transform:uppercase;white-space:nowrap}
 .title span{color:var(--em)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
@@ -132,8 +159,8 @@ a{color:inherit;text-decoration:none}
 
 <section id="kim" class="wrap sec">
   <h2 class="title rv">Kim<span>/</span></h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:32px">
-    <div class="panel spot rv" style="padding:32px;grid-column:span 2;min-width:0">
+  <div class="who">
+    <div class="panel spot rv" style="padding:32px">
       <p class="lead">Adana'da Elman Otomasyon'da tarımsal sulama, taşkın erken uyarı ve dijital su yönetimi için donanım ve gömülü yazılım geliştiriyorum. Akşamları <em>full-stack web</em> ve masaüstü uygulamaları yapıyorum.</p>
     </div>
     <div class="panel spot rv" data-d="1" style="padding:24px">
@@ -162,11 +189,20 @@ a.card:hover .go-out{transform:translate(4px,-4px)}
 .card.wide{grid-column:1/-1}
 @media(min-width:900px){.card.wide{grid-column:span 2}}
 .hs-outer{position:relative}
+@media(min-width:761px) and (min-height:561px){
 .film-on .hs-outer{padding-top:0}
 .film-on .hs-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .film-on .hs-outer .bento{display:flex;width:max-content;margin-top:40px;will-change:transform}
 .film-on .hs-outer .card{width:min(440px,82vw);min-height:min(60vh,520px);background:rgba(15,17,15,.94)}
 .film-on .hs-outer .card.wide{width:min(640px,86vw)}
+}
+/* Telefon (dik ya da yatay): sabitlenen sahne yerine parmakla kaydırılan kartlar */
+@media(max-width:760px),(max-height:560px){
+.bento{display:flex;gap:10px;margin:20px calc(var(--gut)*-1) 0;padding:0 var(--gut);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none}
+.bento::-webkit-scrollbar{display:none}
+.bento .card,.bento .card.wide{flex:none;width:min(84vw,360px);min-height:0;padding:20px;scroll-snap-align:start;scroll-snap-stop:always}
+.card canvas{height:168px;margin-bottom:20px}
+}
 </style>
 <section id="is" class="hs-outer sec">
  <div class="hs-sticky">
@@ -178,7 +214,7 @@ a.card:hover .go-out{transform:translate(4px,-4px)}
     <article class="card spot"><canvas data-work="clip" aria-hidden="true"></canvas><div><h3 lang="en">ClipHunt</h3><p>Kick sohbetindeki yoğunluktan öne çıkan anları bulup dikey klip üretir.</p></div><div class="tags"><span class="chip">Geliştiriliyor</span><span class="chip">Video</span></div></article>
     <article class="card spot"><canvas data-work="table" aria-hidden="true"></canvas><div><h3 lang="en">Board Tracker</h3><p>Elman'da kart test durumlarını Excel yerine aynı anda düzenlenen bir web tablosunda tutar.</p></div><div class="tags"><span class="chip">İş içi araç</span><span class="chip">Gerçek zamanlı</span></div></article>
     <article class="card spot"><canvas data-work="code" aria-hidden="true"></canvas><div><h3>Envanter Sistemi</h3><p>Bir müşteri için barkodlu stok ve envanter yönetim sistemi. İlk büyük freelance işim.</p></div><div class="tags"><span class="chip">Müşteri işi</span><span class="chip">Barkod</span></div></article>
-    <article class="card spot"><canvas data-work="pizza" aria-hidden="true"></canvas><div><h3 lang="en">Pizza Brozza</h3><p>Adana'daki yerel bir pizzacının sitesi ve çevresindeki altyapı.</p></div><div class="tags"><span class="chip">Müşteri işi</span></div></article>
+    <a class="card spot" href="https://github.com/mustafakemalz/spiderman-remastered-turkce-yama" target="_blank" rel="noopener"><canvas data-work="web" aria-hidden="true"></canvas><div><h3 lang="en">Spider-Man TR<span class="go-out" aria-hidden="true">↗</span></h3><p>Marvel's Spider-Man Remastered için Türkçe yama kurucusu. DLL enjekte etmez, oyunun kendi dil dosyalarıyla çalışır.</p></div><div class="tags"><span class="chip">Python</span><span class="chip">Oyun yaması</span></div></a>
   </div>
  </div>
  </div>
@@ -193,6 +229,14 @@ a.card:hover .go-out{transform:translate(4px,-4px)}
 @keyframes dash{to{stroke-dashoffset:-16}}
 .node b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;margin-top:28px}
 .node p{color:var(--mute);font-size:15px;margin-top:8px;max-width:30ch}
+@media(max-width:760px){
+.lab{grid-template-columns:1fr;gap:0;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.node{min-height:0;flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:16px;padding:18px;background:none;border:0;border-radius:0}
+.node+.node{border-top:1px solid var(--line)}
+.node svg{flex:none;width:40px;height:40px;color:var(--em)}
+.node b{margin:0;font-size:18px}
+.node p{margin-top:4px;max-width:none}
+}
 </style>
 <section id="lab" class="wrap sec">
   <h2 class="title rv">Lab<span>/</span></h2>
@@ -232,6 +276,7 @@ a.card:hover .go-out{transform:translate(4px,-4px)}
 .l3-tag.on{color:var(--em);opacity:1}
 .l3-tag.hub{font-size:13px}
 #home3d .l3-tag{opacity:0;transition:opacity .3s}#home3d .l3-tag.on{opacity:1}
+@media(max-width:760px){.lab3d figure{height:340px}.lab3d figcaption{left:18px;bottom:16px}#nico3d .l3-tag:not(.on){opacity:0}#labpanel{padding:18px!important}.lp-grid{grid-template-columns:1fr 1fr!important}}
 .lp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:10px;vertical-align:1px;opacity:.5}
 #labpanel[data-state="on"] .lp-dot{background:var(--em);opacity:1;animation:pulse 2.4s infinite}
 .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;padding:20px 0}
@@ -254,6 +299,7 @@ a.card:hover .go-out{transform:translate(4px,-4px)}
 .go strong{font-family:var(--mono);font-size:clamp(36px,6vw,72px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
 .go span{font-family:var(--mono);font-size:28px;color:var(--em);transition:transform .5s var(--ease)}
 .go a:hover span{transform:translate(6px,-6px)}
+@media(max-width:760px){.go{grid-template-columns:1fr 1fr;gap:8px;margin-top:11vh}.go a{min-height:120px;padding:18px}.go strong{font-size:clamp(26px,8vw,44px)}.go span{font-size:20px}}
 </style>
 <nav class="wrap go" aria-label="Diğer sayfalar">
   <a href="/setup" class="spot rv"><strong lang="en">Setup</strong><span>↗</span></a>
@@ -274,6 +320,7 @@ a.card:hover .go-out{transform:translate(4px,-4px)}
 .form button:hover{filter:brightness(1.12)}
 .form button:disabled{opacity:.5;cursor:wait}
 #form-status{font-family:var(--mono);font-size:13px;color:var(--mute)}
+@media(max-width:760px){.form{gap:8px;margin-top:20px}.form button{width:100%}}
 </style>
 <section id="iletisim" class="wrap sec">
   <h2 class="title rv">Yaz<span>/</span></h2>

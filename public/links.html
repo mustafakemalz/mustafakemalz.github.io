@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Links — muskz.tech</title>
 <!-- og -->
 <meta name="description" content="Muskz: GitHub, LinkedIn, Kick ve diğer bağlantılar.">
@@ -29,16 +29,16 @@ main{padding-top:8vh}
 .ln{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:28px 8px;border-bottom:1px solid var(--line);overflow:hidden}
 .ln::after{content:"";position:absolute;inset:0;background:var(--em);transform:translateY(101%);transition:transform .6s var(--ease);z-index:0}
 .ln>*{position:relative;z-index:1;transition:color .4s}
-.ln:hover::after{transform:none}
-.ln:hover>*{color:#04140d}
+@media(hover:hover){.ln:hover::after{transform:none}.ln:hover>*{color:#04140d}}
+.ln:active::after{transform:none;transition-duration:.15s}.ln:active>*{color:#04140d}
 .ln .n{font-family:var(--mono);font-size:13px;color:var(--em)}
 .ln strong{font-family:var(--mono);font-size:clamp(40px,8vw,112px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase;font-weight:700}
 .ln span{font-family:var(--mono);font-size:14px;color:var(--mute);text-align:right}
-@media(max-width:640px){.ln{grid-template-columns:1fr}.ln span{text-align:left}}
+@media(max-width:760px){main{padding-top:3vh}.list{margin-top:24px}.ln{grid-template-columns:22px 1fr;gap:6px 12px;padding:18px 4px}.ln strong{font-size:clamp(34px,10.5vw,60px)}.ln span{grid-column:2;text-align:left}}
 </style>
 </head>
 <body>
-<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en" aria-current="page">Links</a><a href="/card">Kart</a><a href="/#iletisim">İletişim</a><a class="lang" href="/en/links" hreflang="en" lang="en" data-lang>EN</a></span></nav>
+<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en" aria-current="page">Links</a><a href="/card">Kart</a><a href="/#iletisim">İletişim</a></span><a class="lang" href="/en/links" hreflang="en" lang="en" data-lang>EN</a></nav>
 <main class="wrap">
   <h1 class="title" style="font-size:clamp(64px,14vw,190px);animation:up .9s var(--ease) both" lang="en">Links<span>/</span></h1>
   <div class="list">

@@ -28,8 +28,8 @@
   '.sch-block b{font-weight:400;color:#ecefec}'+
   '.sch-btn{font:12px/1 ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.04em;color:#7c837e;background:#0f110f;border:1px solid #1d211e;border-radius:8px;padding:10px 12px;min-height:40px;cursor:pointer;transition:color .3s,border-color .3s}'+
   '.sch-btn:hover,.sch-btn:focus-visible,html.schema .sch-btn{color:#10B981!important;border-color:#10B981!important;outline:none}'+
-  'html.schema .sch-btn{position:fixed;left:16px;bottom:16px;z-index:92}'+
-  '@media(max-width:640px){.sch-block{left:16px;right:16px;bottom:64px}}';
+  'html.schema .sch-btn{position:fixed;left:16px;bottom:calc(var(--dock,0px) + 16px);z-index:92}'+
+  '@media(max-width:640px){.sch-block{left:16px;right:16px;bottom:calc(var(--dock,0px) + 68px)}}';
   document.head.appendChild(css);
 
   var btn=document.createElement('button');btn.type='button';btn.className='sch-btn';btn.textContent=EN?'Schematic · S':'Şema · S';btn.setAttribute('aria-pressed','false');
