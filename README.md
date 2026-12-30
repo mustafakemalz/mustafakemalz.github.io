@@ -24,19 +24,17 @@ The home page is one long scene. As you scroll, the same set of points, the Eart
 | --- | --- |
 | Space → Earth | A small planet grows into an orthographic, dotted globe. |
 | Earth → Adana | The globe turns and zooms in until Adana is in the center. |
-| Grid → PCB | The points snap to a grid and become a circuit board. |
-| PCB → Code | The board breaks apart into lines of code. |
+| Map → PCB | The same points line up along the traces, pads and chips of a circuit board. |
+| PCB → Code | The board separates into its four layers, then its traces unfold into lines of code. |
 | Terrain | The points settle into a slow dot terrain that stays behind the rest of the page. |
 
 <img src="./.github/assets/v2/02-adana.png" alt="The globe zoomed in on Adana, Turkey" width="100%" />
 
 ## The circuit board
 
-The board is generated, not drawn by hand. Components are placed on a grid, then traces are routed out of each pin, turned at 45° and run straight, the way a real PCB is laid out. Vias, pads and silkscreen labels (`MUSKZ-01 REV A`) are added on top.
+The board is laid out in code (`public/scene.js`) on a 60×36 grid: an ESP32, an MCU, a driver, two edge connectors and a meander antenna. Trace bundles run in parallel, turn at 45° and never cross on the same layer. As you scroll, it tilts and separates into silkscreen, top copper, ground plane and bottom copper, with vias joining the layers. Only live signals are emerald.
 
-On devices with WebGL the board becomes a real 3D scene (Three.js). The chips drop onto their pads, the traces draw in one by one and light up, and the camera tilts down and passes low over the board. Without WebGL the 2D version below is shown.
-
-<img src="./.github/assets/v2/03-pcb.png" alt="Generated circuit board with QFP and SOIC chips, passives and emerald traces" width="100%" />
+<img src="./.github/assets/v2/03-pcb.png" alt="Dotted four-layer circuit board, separated into its layers" width="100%" />
 
 <img src="./.github/assets/v2/04-code.png" alt="The board dissolving into lines of code" width="100%" />
 
@@ -64,10 +62,10 @@ The Lab section is about the work I do at home: homelab, IoT, smart assistants a
 ## Stack
 
 - Plain HTML, CSS and JavaScript, with no framework
-- Canvas 2D for the film and Three.js r128 for the 3D scenes
+- Canvas 2D for the film, the board and the project screens; Three.js r128 (loaded on demand) for the two Lab scenes
 - Supabase for the contact form (insert-only table, locked with row-level security)
 - Python + Tailscale Funnel for the homelab status endpoint
-- Built with Vite and deployed to GitHub Pages by GitHub Actions on every push to `main`
+- Built with Vite and deployed by Vercel on every push to `main`
 
 `prefers-reduced-motion` is respected everywhere: the film is replaced by a still hero and the 3D scenes draw a single frame.
 
@@ -79,7 +77,9 @@ npm run dev      # local server with live reload
 npm run build    # output in dist/
 ```
 
-The site files live in `index.html` and `public/`. Vite copies `public/` as-is, so `/links` is served from `public/links.html`.
+The site files live in `index.html` and `public/`. Vite copies `public/` as-is, so `/links` is served from `public/links.html` (`cleanUrls` in `vercel.json`).
+
+The Turkish pages are the only source for text. After the build, `scripts/en.mjs` writes the English copies to `/en`. If a Turkish sentence changes without its translation, the build fails.
 
 ## Credits
 

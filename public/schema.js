@@ -1,7 +1,7 @@
-// Şema modu: S tuşu (ya da alttaki düğme) sayfayı bir devre şemasına çevirir.
+// Şema modu: S tuşu (ya da alt bilgideki düğme) sayfayı bir devre şemasına çevirir.
 // Bölümler bileşen kutusu olur, U1/R3/J1 gibi etiketler alır, sol kenardaki bir hatta tellerle bağlanır.
 (function(){
-  var root=document.documentElement,NS='http://www.w3.org/2000/svg',on=false,layer,svg,tags,block,raf=0;
+  var root=document.documentElement,NS='http://www.w3.org/2000/svg',on=false,EN=root.lang==='en',layer,svg,tags,block,raf=0;
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var css=document.createElement('style');
@@ -26,24 +26,25 @@
   'html.schema .sch-block{display:grid}'+
   '.sch-block span{padding:6px 10px;border-right:1px solid rgba(16,185,129,.4);border-bottom:1px solid rgba(16,185,129,.4)}'+
   '.sch-block b{font-weight:400;color:#ecefec}'+
-  '.sch-btn{position:fixed;left:16px;bottom:16px;z-index:92;font:12px/1 ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.04em;color:#7c837e;background:#0f110f;border:1px solid #1d211e;border-radius:8px;padding:10px 12px;min-height:40px;cursor:pointer;transition:color .3s,border-color .3s}'+
+  '.sch-btn{font:12px/1 ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.04em;color:#7c837e;background:#0f110f;border:1px solid #1d211e;border-radius:8px;padding:10px 12px;min-height:40px;cursor:pointer;transition:color .3s,border-color .3s}'+
   '.sch-btn:hover,.sch-btn:focus-visible,html.schema .sch-btn{color:#10B981!important;border-color:#10B981!important;outline:none}'+
+  'html.schema .sch-btn{position:fixed;left:16px;bottom:16px;z-index:92}'+
   '@media(max-width:640px){.sch-block{left:16px;right:16px;bottom:64px}}';
   document.head.appendChild(css);
 
-  var btn=document.createElement('button');btn.type='button';btn.className='sch-btn';btn.textContent='Şema · S';btn.setAttribute('aria-pressed','false');
-  btn.addEventListener('click',toggle);document.body.appendChild(btn);
+  var btn=document.createElement('button');btn.type='button';btn.className='sch-btn';btn.textContent=EN?'Schematic · S':'Şema · S';btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',toggle);(document.querySelector('footer')||document.body).appendChild(btn);
 
   var path=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')||'/';
   block=document.createElement('div');block.className='sch-block';block.setAttribute('aria-hidden','true');
-  block.innerHTML='<span>Proje</span><span><b>muskz.tech</b></span><span>Sayfa</span><span><b></b></span><span>Çizen</span><span><b>M. K. Göçer</b></span><span>Rev</span><span><b>A · 2026</b></span>';
+  block.innerHTML='<span>'+(EN?'Project':'Proje')+'</span><span><b>muskz.tech</b></span><span>'+(EN?'Sheet':'Sayfa')+'</span><span><b></b></span><span>'+(EN?'Drawn by':'Çizen')+'</span><span><b>M. K. Göçer</b></span><span>Rev</span><span><b>A · 2026</b></span>';
   block.querySelectorAll('b')[1].textContent=path;
   document.body.appendChild(block);
 
   // Bileşen türleri: bağlantılar J, bölümler U, başlıklar IC, düğme/link R, görsel C, form alanı K
   var KINDS=[
-    ['nav, footer, header > nav','J','konnektör'],
-    ['main > section, body > section, section.sec, .panel, figure, form, .card','U','blok'],
+    ['nav, footer, header > nav','J',EN?'connector':'konnektör'],
+    ['main > section, body > section, section.sec, .panel, figure, form, .card','U',EN?'block':'blok'],
     ['h1, h2, .title','IC',''],
     ['.btn, a.ln, button:not(.sch-btn)','R',''],
     ['canvas, img','C',''],
@@ -103,7 +104,7 @@
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey)return;
     if(/input|textarea|select/i.test(e.target.tagName)||e.target.isContentEditable)return;
-    if(e.key==='s'||e.key==='S'){toggle();}
+    if((e.key==='s'||e.key==='S')&&!/mus$/.test(window.__typed||'')){toggle();} // "musk" yazılırken araya girme
     else if(e.key==='Escape'&&on){toggle();}
   });
 })();

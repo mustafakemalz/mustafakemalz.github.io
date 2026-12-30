@@ -17,13 +17,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070807">
 <!-- /og -->
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/shared.css">
+<link rel="canonical" href="https://muskz.tech/">
+<link rel="alternate" hreflang="tr" href="https://muskz.tech/">
+<link rel="alternate" hreflang="en" href="https://muskz.tech/en">
 <style>
 :root{--bg:#070807;--panel:#0f110f;--panel2:#141714;--fg:#ecefec;--mute:#7c837e;--line:#1d211e;--em:#10B981;--emd:rgba(16,185,129,.14);--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;--sans:"Inter","Helvetica Neue",ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#070807;--panel:#0f110f;--fg:#ecefec;--mute:#7c837e;--line:#1d211e}}
 :root[data-theme="dark"]{--bg:#070807;--panel:#0f110f;--fg:#ecefec;--mute:#7c837e;--line:#1d211e}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--em);color:#04140d}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -31,38 +36,58 @@ a{color:inherit;text-decoration:none}
 @keyframes spin{to{background-position:-240px 0}}
 .film-on #film{display:block!important}
 .film-on #hero-static{display:none!important}
-#film .cap{position:absolute;visibility:hidden;opacity:0;will-change:opacity,transform}
-@media(max-width:700px){#film .cap{left:16px!important;right:16px!important}}
+.nav{position:fixed;left:0;right:0}
+#film{display:none;position:relative;height:620vh}
+.film-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#film-cv{position:fixed;inset:0;width:100%;height:100vh;z-index:-1;pointer-events:none}
+.cap{--edge:max(16px,calc((100vw - 1368px)/2));position:absolute;visibility:hidden;opacity:0;will-change:opacity,transform}
+.cap::before{content:"";position:absolute;inset:-22% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(7,8,7,.88),rgba(7,8,7,.6) 55%,transparent)}
+.c-l{left:var(--edge);bottom:12vh}
+.c-r{right:var(--edge);bottom:12vh;text-align:right}
+.c-text{max-width:min(620px,90vw)}
+.c-board{bottom:auto;top:50%;margin-top:-.9em;font-size:clamp(40px,6.4vw,96px)}
+.c-end{bottom:auto;top:38vh}
+.big{font-family:var(--mono);font-size:clamp(56px,12vw,180px);line-height:.88;letter-spacing:-.06em;font-weight:700;text-transform:uppercase}
+.big.mid{font-size:1em}
+.big.em{word-spacing:-.3em}
+.c-text::before{background:radial-gradient(closest-side,rgba(7,8,7,.96),rgba(7,8,7,.86) 65%,transparent)}
+.big span,.big.em{color:var(--em)}
+.sub{margin-top:20px;font-size:clamp(18px,2vw,24px);line-height:1.35}
+.c-r .sub{margin-left:auto;max-width:30ch}
+.sub.mono{font-family:var(--mono);font-size:14px;color:var(--mute)}
+.say{font-size:clamp(24px,3vw,40px);line-height:1.18;letter-spacing:-.025em;text-wrap:pretty}
+.say em{font-style:normal;color:var(--em)}
+#film-skip{position:absolute;right:max(16px,calc((100vw - 1368px)/2));bottom:24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mute);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(7,8,7,.8);transition:opacity .4s,color .3s,border-color .3s}
+#film-skip:hover{color:var(--em);border-color:var(--em)}
+.film-line{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
+#film-bar{height:100%;background:var(--em);transform-origin:left;transform:scaleX(0)}
+@media(max-width:760px){.c-board{top:auto;bottom:16vh;margin:0;font-size:clamp(44px,14vw,80px)}.c-l,.c-r{bottom:14vh}.c-end{bottom:auto}}
 </style>
 </head>
 <body>
+<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="#iletisim">İletişim</a><a class="lang" href="/en" hreflang="en" lang="en" data-lang>EN</a></span></nav>
 <header>
-  <nav style="max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 16px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em">
-    <a href="/">muskz<span style="color:var(--em)">.</span>tech</a>
-    <span data-clock style="color:var(--mute)">Adana</span>
-    <span style="display:flex;gap:18px;color:var(--mute)"><a href="#is">İş</a><a href="/setup">Setup</a><a href="/links">Links</a><a href="#iletisim">İletişim</a></span>
-  </nav>
-  <div id="film" style="display:none;position:relative;height:780vh">
-    <div style="position:sticky;top:0;height:100vh;overflow:hidden">
-      <canvas id="film-cv" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none" aria-hidden="true"></canvas>
-      <div class="cap" data-in="-1" data-out=".12" style="left:4vw;bottom:10vh"><p style="font-family:var(--mono);font-size:clamp(60px,13.5vw,200px);line-height:.85;letter-spacing:-.06em;font-weight:700;text-transform:uppercase">Muskz<span style="color:var(--em)">/</span></p><p style="margin-top:20px;font-size:clamp(18px,2vw,24px)">Mustafa Kemal Göçer</p></div>
-      <div class="cap" data-in=".16" data-out=".31" style="right:5vw;bottom:12vh;text-align:right"><p style="font-family:var(--mono);font-size:clamp(56px,11vw,160px);line-height:.85;letter-spacing:-.06em;font-weight:700;text-transform:uppercase">Adana<span style="color:var(--em)">.</span></p><p style="margin-top:16px;font-family:var(--mono);font-size:14px;color:var(--mute)">37.00°N 35.32°E</p></div>
-      <div class="cap" data-in=".35" data-out=".51" style="left:5vw;bottom:12vh;max-width:min(640px,90vw)"><p style="font-size:clamp(24px,3.2vw,44px);line-height:1.15;letter-spacing:-.025em;background:rgba(7,8,7,.75);padding:20px 24px;border-radius:14px;border:1px solid var(--line)">Gündüz Elman Otomasyon'da sulama, taşkın uyarısı ve su yönetimi cihazları için <span style="color:var(--em)">kart ve gömülü yazılım</span> geliştiriyorum.</p></div>
-      <div class="cap" data-in=".57" data-out=".66" style="left:5vw;top:14vh"><p style="font-family:var(--mono);font-size:clamp(48px,9vw,130px);line-height:.85;letter-spacing:-.06em;font-weight:700;text-transform:uppercase;background:rgba(7,8,7,.75);padding:8px 14px;border-radius:12px">Devre<br>kartından</p></div>
-      <div class="cap" data-in=".8" data-out=".9" style="right:5vw;bottom:12vh;text-align:right;max-width:min(620px,90vw)"><p style="font-family:var(--mono);font-size:clamp(56px,11vw,160px);line-height:.85;letter-spacing:-.06em;font-weight:700;text-transform:uppercase;color:var(--em)">koda.</p><p style="margin-top:20px;font-size:clamp(18px,2vw,24px);background:rgba(7,8,7,.8);padding:12px 16px;border-radius:10px;display:inline-block">Akşamları full-stack web ve masaüstü uygulamaları yapıyorum.</p></div>
-      <div class="cap" data-in=".91" data-out="9" style="left:4vw;right:4vw;top:50%;margin-top:-1em"><p style="font-family:var(--mono);font-size:clamp(56px,12vw,180px);line-height:.85;letter-spacing:-.06em;font-weight:700;text-transform:uppercase">Muskz<span style="color:var(--em)">/</span></p><p style="margin-top:24px;font-size:clamp(18px,2vw,26px);max-width:30ch">Full-stack geliştirici ve elektronik mühendisi.</p></div>
-      <a id="film-skip" href="#kim" style="position:absolute;right:16px;bottom:24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mute);padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(7,8,7,.8);transition:opacity .4s">Girişi atla ↓</a>
-      <div style="position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)"><div id="film-bar" style="height:100%;background:var(--em);transform-origin:left;transform:scaleX(0)"></div></div>
+  <div id="film">
+    <div class="film-pin">
+      <canvas id="film-cv" aria-hidden="true"></canvas>
+      <div class="cap c-l" data-in="-1" data-out=".12"><h1 class="big">Muskz<span>/</span></h1><p class="sub">Mustafa Kemal Göçer</p></div>
+      <div class="cap c-r" data-in=".17" data-out=".31"><p class="big">Adana<span>.</span></p><p class="sub mono">37.00°N 35.32°E</p></div>
+      <div class="cap c-l c-text" data-in=".35" data-out=".48"><p class="say">Gündüz Elman Otomasyon'da sulama, taşkın uyarısı ve su yönetimi cihazları için <em>kart ve gömülü yazılım</em> geliştiriyorum.</p></div>
+      <div class="cap c-l c-board" data-in=".56" data-out=".74"><p class="big mid">Devre<br>kartından</p></div>
+      <div class="cap c-r" data-in=".79" data-out=".91"><p class="big em">koda.</p><p class="sub">Akşamları full-stack web ve masaüstü uygulamaları yapıyorum.</p></div>
+      <div class="cap c-l c-end" data-in=".94" data-out="9"><p class="big">Muskz<span>/</span></p><p class="sub">Full-stack geliştirici ve elektronik mühendisi.</p></div>
+      <a id="film-skip" href="#kim">Girişi atla ↓</a>
+      <div class="film-line"><div id="film-bar"></div></div>
     </div>
   </div>
-  <div id="hero-static" style="max-width:1400px;margin:0 auto;padding:4vh 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:center">
+  <div id="hero-static" style="max-width:1400px;margin:0 auto;padding:14vh 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:center">
     <div style="animation:up .9s cubic-bezier(.2,.7,.2,1) both">
       <h1 style="font-family:var(--mono);font-size:clamp(60px,13.5vw,190px);line-height:.85;letter-spacing:-.06em;font-weight:700;text-transform:uppercase">Muskz<span style="color:var(--em)">/</span></h1>
       <p style="margin-top:28px;font-size:clamp(18px,2vw,24px);max-width:26ch;line-height:1.35">Mustafa Kemal Göçer. Full-stack geliştirici ve elektronik mühendisi.</p>
     </div>
     <div style="position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center;animation:up 1.1s .1s cubic-bezier(.2,.7,.2,1) both">
       <div id="globe-fallback" style="position:absolute;inset:0">
-        <img src="globe.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%">
+        <img src="/globe.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%">
         <div style="position:absolute;left:53.4%;top:38%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--em);box-shadow:0 0 0 8px var(--emd);animation:pulse 3s ease-in-out infinite"></div>
       </div>
       <div style="position:absolute;left:58%;top:30%;font-family:var(--mono);font-size:12px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);background:rgba(15,17,15,.9);border-radius:6px;pointer-events:none;transition:opacity .4s;white-space:nowrap">ADANA, TR<br><span style="color:var(--mute)">37.00°N 35.32°E</span></div>
@@ -84,7 +109,7 @@ a{color:inherit;text-decoration:none}
 .band i{font-style:normal;color:var(--em)}
 @keyframes slide{to{transform:translateX(-50%)}}
 .sec{padding:14vh 0 0}
-.title{font-family:var(--mono);font-size:clamp(44px,9vw,128px);line-height:.9;letter-spacing:-.05em;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.title{font-family:var(--mono);font-size:clamp(44px,9vw,128px);line-height:.9;letter-spacing:-.05em;font-weight:700;text-transform:uppercase;white-space:nowrap}
 .title span{color:var(--em)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .ph{font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
@@ -95,12 +120,12 @@ a{color:inherit;text-decoration:none}
 .chip:hover{border-color:var(--em);color:var(--fg)}
 .spot{position:relative;overflow:hidden}
 .spot::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,-400px) var(--my,-400px),rgba(16,185,129,.10),transparent 60%);pointer-events:none}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)!important}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
-<div class="band" aria-hidden="true"><div>
+<div class="band" aria-hidden="true" lang="en"><div>
   <b>React</b><i>/</i><b>Next.js</b><i>/</i><b>TypeScript</b><i>/</i><b>Node.js</b><i>/</i><b>Supabase</b><i>/</i><b>PostgreSQL</b><i>/</i><b>Tauri</b><i>/</i><b>Electron</b><i>/</i><b>ESP32</b><i>/</i><b>STM32</b><i>/</i><b>Raspberry Pi</b><i>/</i><b>Altium</b><i>/</i>
   <b>React</b><i>/</i><b>Next.js</b><i>/</i><b>TypeScript</b><i>/</i><b>Node.js</b><i>/</i><b>Supabase</b><i>/</i><b>PostgreSQL</b><i>/</i><b>Tauri</b><i>/</i><b>Electron</b><i>/</i><b>ESP32</b><i>/</i><b>STM32</b><i>/</i><b>Raspberry Pi</b><i>/</i><b>Altium</b><i>/</i>
 </div></div>
@@ -124,22 +149,23 @@ a{color:inherit;text-decoration:none}
 
 <style>
 .bento{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:32px;counter-reset:p}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .4s,transform .5s var(--ease)}
-.card:hover{border-color:rgba(16,185,129,.5);transform:translateY(-4px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:250px;display:flex;flex-direction:column;transition:border-color .4s}
+.card:hover{border-color:rgba(16,185,129,.5)}
 .card h3{font-family:var(--mono);font-size:20px;text-transform:uppercase;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
 .card h3::before{counter-increment:p;content:counter(p,decimal-leading-zero);font-size:12px;color:var(--em);font-weight:400}
 .card p{color:var(--mute);font-size:15px;margin-top:12px;max-width:36ch}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
-.card .bar{height:2px;background:var(--line);margin-top:20px;overflow:hidden;border-radius:2px}
-.card .bar i{display:block;height:100%;width:0;background:var(--em);transition:width 1.2s var(--ease)}
-.card:hover .bar i{width:100%}
+.card>.tags{margin-top:auto;padding-top:24px}
+.card canvas{display:block;width:100%;height:clamp(150px,26vh,230px);margin-bottom:24px}
+.card h3 .go-out{margin-left:auto;color:var(--em);transition:transform .4s var(--ease)}
+a.card:hover .go-out{transform:translate(4px,-4px)}
 .card.wide{grid-column:1/-1}
 @media(min-width:900px){.card.wide{grid-column:span 2}}
 .hs-outer{position:relative}
 .film-on .hs-outer{padding-top:0}
 .film-on .hs-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .film-on .hs-outer .bento{display:flex;width:max-content;margin-top:40px;will-change:transform}
-.film-on .hs-outer .card{width:min(440px,82vw);min-height:min(56vh,460px);background:rgba(15,17,15,.92)}
+.film-on .hs-outer .card{width:min(440px,82vw);min-height:min(60vh,520px);background:rgba(15,17,15,.94)}
 .film-on .hs-outer .card.wide{width:min(640px,86vw)}
 </style>
 <section id="is" class="hs-outer sec">
@@ -147,12 +173,12 @@ a{color:inherit;text-decoration:none}
  <div class="wrap">
   <h2 class="title rv">İş<span>/</span></h2>
   <div class="bento">
-    <article class="card wide spot rv"><div><h3>FragStat</h3><p>CS2 oyuncuları için FACEIT istatistik takibi ve yayına eklenen OBS overlay. Canlı kullanımda.</p></div><div><div class="tags"><span class="chip">Next.js</span><span class="chip">FACEIT API</span><span class="chip">OBS</span></div><div class="bar"><i></i></div></div></article>
-    <article class="card spot rv" data-d="1"><div><h3>OpenController</h3><p>USB HID gamepad ve çevre birimleri için tuş atama ve yapılandırma. v0.1.0 GitHub'da.</p></div><div><div class="tags"><span class="chip">Masaüstü</span><span class="chip">HID</span></div><div class="bar"><i></i></div></div></article>
-    <article class="card spot rv"><div><h3>ClipHunt</h3><p>Kick sohbetindeki yoğunluktan öne çıkan anları bulup dikey klip üretir.</p></div><div><div class="tags"><span class="chip">Geliştiriliyor</span><span class="chip">Video</span></div><div class="bar"><i></i></div></div></article>
-    <article class="card spot rv" data-d="1"><div><h3>Board Tracker</h3><p>Elman'da kart test durumlarını Excel yerine aynı anda düzenlenen bir web tablosunda tutar.</p></div><div><div class="tags"><span class="chip">İş içi araç</span><span class="chip">Gerçek zamanlı</span></div><div class="bar"><i></i></div></div></article>
-    <article class="card spot rv" data-d="2"><div><h3>Envanter Sistemi</h3><p>Bir müşteri için barkodlu stok ve envanter yönetim sistemi. İlk büyük freelance işim.</p></div><div><div class="tags"><span class="chip">Müşteri işi</span><span class="chip">Barkod</span></div><div class="bar"><i></i></div></div></article>
-    <article class="card spot rv"><div><h3>Pizza Brozza</h3><p>Adana'daki yerel bir pizzacının sitesi ve çevresindeki altyapı.</p></div><div><div class="tags"><span class="chip">Müşteri işi</span></div><div class="bar"><i></i></div></div></article>
+    <a class="card spot wide" href="https://faceitoverlay.vercel.app" target="_blank" rel="noopener"><canvas data-work="frag" aria-hidden="true"></canvas><div><h3 lang="en">FragStat<span class="go-out" aria-hidden="true">↗</span></h3><p>CS2 oyuncuları için FACEIT istatistik takibi ve yayına eklenen OBS overlay. Canlı kullanımda.</p></div><div class="tags"><span class="chip">Next.js</span><span class="chip">FACEIT API</span><span class="chip">OBS</span></div></a>
+    <a class="card spot" href="https://github.com/mustafakemalz/opencontroller" target="_blank" rel="noopener"><canvas data-work="pad" aria-hidden="true"></canvas><div><h3 lang="en">OpenController<span class="go-out" aria-hidden="true">↗</span></h3><p>USB HID gamepad ve çevre birimleri için tuş atama ve yapılandırma. v0.1.0 GitHub'da.</p></div><div class="tags"><span class="chip">Masaüstü</span><span class="chip">HID</span></div></a>
+    <article class="card spot"><canvas data-work="clip" aria-hidden="true"></canvas><div><h3 lang="en">ClipHunt</h3><p>Kick sohbetindeki yoğunluktan öne çıkan anları bulup dikey klip üretir.</p></div><div class="tags"><span class="chip">Geliştiriliyor</span><span class="chip">Video</span></div></article>
+    <article class="card spot"><canvas data-work="table" aria-hidden="true"></canvas><div><h3 lang="en">Board Tracker</h3><p>Elman'da kart test durumlarını Excel yerine aynı anda düzenlenen bir web tablosunda tutar.</p></div><div class="tags"><span class="chip">İş içi araç</span><span class="chip">Gerçek zamanlı</span></div></article>
+    <article class="card spot"><canvas data-work="code" aria-hidden="true"></canvas><div><h3>Envanter Sistemi</h3><p>Bir müşteri için barkodlu stok ve envanter yönetim sistemi. İlk büyük freelance işim.</p></div><div class="tags"><span class="chip">Müşteri işi</span><span class="chip">Barkod</span></div></article>
+    <article class="card spot"><canvas data-work="pizza" aria-hidden="true"></canvas><div><h3 lang="en">Pizza Brozza</h3><p>Adana'daki yerel bir pizzacının sitesi ve çevresindeki altyapı.</p></div><div class="tags"><span class="chip">Müşteri işi</span></div></article>
   </div>
  </div>
  </div>
@@ -230,12 +256,12 @@ a{color:inherit;text-decoration:none}
 .go a:hover span{transform:translate(6px,-6px)}
 </style>
 <nav class="wrap go" aria-label="Diğer sayfalar">
-  <a href="/setup" class="spot rv"><strong>Setup</strong><span>↗</span></a>
-  <a href="/links" class="spot rv" data-d="1"><strong>Links</strong><span>↗</span></a>
+  <a href="/setup" class="spot rv"><strong lang="en">Setup</strong><span>↗</span></a>
+  <a href="/links" class="spot rv" data-d="1"><strong lang="en">Links</strong><span>↗</span></a>
 </nav>
 
 <style>
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:32px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(260px,34%)),1fr));gap:12px;margin-top:32px}
 .form label{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .3s}
 .form label:focus-within{border-color:var(--em)}
 .form label span{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;margin-bottom:8px}
@@ -260,16 +286,15 @@ a{color:inherit;text-decoration:none}
   </form>
 </section>
 
-<footer style="max-width:1400px;margin:14vh auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:28px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase">
-  <span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/setup">Setup</a><a href="/links">Links</a></span><span>Adana, TR</span>
+<footer style="max-width:1400px;margin:14vh auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:28px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase">
+  <span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span>
 </footer>
-<script src="land.js"></script>
-<script src="site.js"></script>
-<script src="film.js"></script>
-<script src="lab.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="pcb3d.js"></script>
-<script src="lab3d.js"></script>
+<script src="/land.js"></script>
+<script src="/site.js"></script>
+<script src="/scene.js"></script>
+<script src="/works.js"></script>
+<script src="/lab.js"></script>
+<script src="/lab3d.js"></script>
 <script src="/schema.js"></script>
 </body>
 </html>

@@ -1,7 +1,14 @@
 {
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/link", "destination": "/links", "permanent": true },
+    { "source": "/hub", "destination": "/links", "permanent": true },
+    { "source": "/linktree", "destination": "/links", "permanent": true },
+    { "source": "/vcard", "destination": "/card", "permanent": true },
+    { "source": "/sistem", "destination": "/setup", "permanent": true },
+    { "source": "/journey", "destination": "/#kim", "permanent": false },
+    { "source": "/(linkedin|in|li)", "destination": "https://www.linkedin.com/in/mustafa-kemal-g%C3%B6%C3%A7er-41409b255/", "permanent": false }
   ],
   "headers": [
     {
@@ -11,6 +18,10 @@
         { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
       ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ]
 }

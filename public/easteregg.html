@@ -17,7 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070807">
 <!-- /og -->
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/shared.css">
+<meta name="robots" content="noindex">
 <style>
 main{padding-top:6vh}
 .egg{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
@@ -58,7 +61,7 @@ main{padding-top:6vh}
 </style>
 </head>
 <body>
-<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/">Çık</a></span></nav>
+<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/">Çık</a><a class="lang" href="/en/easteregg" hreflang="en" lang="en" data-lang>EN</a></span></nav>
 <main class="wrap">
   <h1 class="title" style="animation:up .9s var(--ease) both">Buldun<span>.</span></h1>
   <div class="egg">
@@ -81,7 +84,7 @@ main{padding-top:6vh}
   </div>
 </main>
 <footer class="foot"><span>© 2026 Muskz</span><span>Bunu kimseye söyleme</span></footer>
-<script src="site.js"></script>
+<script src="/site.js"></script>
 <script>
 // ---------- Netleri bağla ----------
 var store={get:function(k){try{return localStorage.getItem(k);}catch(_){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(_){}}};
@@ -174,7 +177,8 @@ var store={get:function(k){try{return localStorage.getItem(k);}catch(_){return n
 // ---------- Terminal ----------
 (function(){
   var out=document.getElementById('out'),inp=document.getElementById('in'),hist=[],hi=0,start=Date.now();
-  var LAB_URL='https://homelab.tailf2dea4.ts.net/status';
+  var URLS=['/api/status','https://homelab.tailf2dea4.ts.net/status'];
+  function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
   var C={
     help:'whoami    kim olduğum\nprojects  projeler\nstack     kullandığım araçlar\nhomelab   sunucunun şu anki durumu\nnico      asistanım\nplay      netleri bağla oyunu\nuptime    bu oturum ne kadar açık\nclear     ekranı temizle\nexit      ana sayfaya dön',
     whoami:'Mustafa Kemal Göçer. Elektrik-elektronik mühendisi, full-stack geliştirici. Adana.',
@@ -191,7 +195,7 @@ var store={get:function(k){try{return localStorage.getItem(k);}catch(_){return n
   function dur(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'g '+h+'s':h?h+'s '+m+'dk':m+'dk';}
   function homelab(){
     print('thinkcentre okunuyor...');
-    fetch(LAB_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+    get(URLS[0]).catch(function(){return get(URLS[1]);}).then(function(j){
       var s=(j.services||[]).map(function(x){return '  '+(x.up?'●':'○')+' '+x.name;}).join('\n');
       print('host     '+(j.host||'thinkcentre')+'\nuptime   '+dur(j.uptime||0)+'\ncpu      '+Math.round(j.cpu)+'%'+(j.ram?'\nram      '+j.ram.used.toFixed(1)+' / '+j.ram.total+' GB':'')+(j.temp!=null?'\nısı      '+Math.round(j.temp)+'°C':'')+(s?'\nservisler\n'+s:''),'em');
     }).catch(function(){print('Sunucuya şu an ulaşılamıyor.');});

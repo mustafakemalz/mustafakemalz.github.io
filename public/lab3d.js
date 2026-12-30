@@ -1,10 +1,20 @@
 // Lab bölümündeki iki Three.js sahnesi: akıllı ev maketi ve Nico ağ haritası.
 // Sadece ekranda görünürken çizilir. Hareket azaltma açıksa tek kare çizilir.
 (function(){
-  var T=window.THREE;if(!T)return;
+  var lab=document.querySelector('.lab3d');if(!lab)return;
+  var EN=document.documentElement.lang==='en';
+  document.documentElement.classList.add('has3d');
+  // Three.js 600 KB: sayfa açılırken değil, bölüme yaklaşınca yüklenir
+  var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
+    var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.onload=main;s.onerror=function(){document.documentElement.classList.remove('has3d');};document.head.appendChild(s);
+  },{rootMargin:'1200px'});
+  io.observe(lab);
+
+function main(){
+  var T=window.THREE;
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EM=0x10b981,INK=0xecefec;
-  document.documentElement.classList.add('has3d');
 
   function stage(id,setup){
     var box=document.getElementById(id);if(!box)return;
@@ -27,10 +37,10 @@
     var faint=new T.LineBasicMaterial({color:INK,transparent:true,opacity:.28}),
         lit=new T.LineBasicMaterial({color:EM});
     var H=1.3,rooms=[
-      {n:'Salon',d:'Işıklar ve hareket sensörü',x0:-3,x1:0,z0:-2,z1:2,dev:[-1.4,.4]},
-      {n:'Mutfak',d:'Akıllı priz ve enerji ölçümü',x0:0,x1:3,z0:-2,z1:0,dev:[1.6,-1.1]},
-      {n:'Yatak odası',d:'Sıcaklık ve nem',x0:0,x1:1.8,z0:0,z1:2,dev:[.9,1.2]},
-      {n:'Çalışma',d:'Homelab ve ağ',x0:1.8,x1:3,z0:0,z1:2,dev:[2.4,.9]}
+      {n:EN?'Living room':'Salon',d:EN?'Lights and motion sensor':'Işıklar ve hareket sensörü',x0:-3,x1:0,z0:-2,z1:2,dev:[-1.4,.4]},
+      {n:EN?'Kitchen':'Mutfak',d:EN?'Smart plug and energy metering':'Akıllı priz ve enerji ölçümü',x0:0,x1:3,z0:-2,z1:0,dev:[1.6,-1.1]},
+      {n:EN?'Bedroom':'Yatak odası',d:EN?'Temperature and humidity':'Sıcaklık ve nem',x0:0,x1:1.8,z0:0,z1:2,dev:[.9,1.2]},
+      {n:EN?'Study':'Çalışma',d:EN?'Homelab and network':'Homelab ve ağ',x0:1.8,x1:3,z0:0,z1:2,dev:[2.4,.9]}
     ];
     function boxLines(x0,x1,y0,y1,z0,z1,mat){
       var g=new T.BoxGeometry(x1-x0,y1-y0,z1-z0),l=new T.LineSegments(new T.EdgesGeometry(g),mat);
@@ -88,7 +98,7 @@
   stage('nico3d',function(box,R){
     var scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100),net=new T.Group();
     cam.position.set(0,1.2,9.5);cam.lookAt(0,0,0);scene.add(net);
-    var names=['homelab','muskzbot','ESP32 · salon','ESP32 · mutfak','Pi · kapı','telefon','ESP32 · bahçe','sensör hub'];
+    var names=EN?['homelab','muskzbot','ESP32 · living room','ESP32 · kitchen','Pi · door','phone','ESP32 · garden','sensor hub']:['homelab','muskzbot','ESP32 · salon','ESP32 · mutfak','Pi · kapı','telefon','ESP32 · bahçe','sensör hub'];
     var nodes=[{n:'Nico',p:new T.Vector3(0,0,0),hub:1}];
     for(var i=0;i<names.length;i++){
       var y=1-(i+.5)/names.length*2,r=Math.sqrt(1-y*y),a=i*2.39996;
@@ -144,4 +154,5 @@
       }
     };
   });
+}
 })();
