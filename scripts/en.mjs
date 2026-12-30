@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const COMMON = [
   ['>İş<', '>Work<'],
   ['>İletişim<', '>Contact<'],
+  ['aria-label="Ana sayfa"', 'aria-label="Home"'],
 ];
 const FOOT = [['>Ana sayfa<', '>Home<']];
 

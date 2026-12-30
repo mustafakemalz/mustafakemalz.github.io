@@ -19,7 +19,10 @@
 <!-- /og -->
 <meta name="claude:search" content="Mustafa Kemal Göçer'in dijital kartviziti. Siyah zemin üstünde zümrüt yeşili devre yollarıyla bir kart; fareyle eğiliyor, tıklayınca arkasındaki QR koda dönüyor. Kişilere ekleme düğmesi ve bağlantılar altta.">
 <link rel="stylesheet" href="/style.css">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="muskz">
 <link rel="stylesheet" href="/shared.css">
 <link rel="canonical" href="https://muskz.tech/card">
 <link rel="alternate" hreflang="tr" href="https://muskz.tech/card">
@@ -71,7 +74,7 @@ main{min-height:calc(100svh - 140px);display:flex;flex-direction:column;align-it
 </style>
 </head>
 <body>
-<nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="/card" aria-current="page">Kart</a></span><a class="lang" href="/en/card" hreflang="en" lang="en" data-lang>EN</a></nav>
+<nav class="nav"><a class="brand" href="/"><img class="lg" src="/logo.svg" alt="" width="28" height="28"><span>muskz<span style="color:var(--em)">.</span>tech</span></a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is"><i class="ic is"></i><b>İş</b></a><a href="/setup" lang="en"><i class="ic setup"></i><b>Setup</b></a><a href="/links" lang="en"><i class="ic links"></i><b>Links</b></a><a href="/card" aria-current="page"><i class="ic card"></i><b>Kart</b></a></span><a class="lang" href="/en/card" hreflang="en" lang="en" data-lang>EN</a><a class="hub" href="/" aria-label="Ana sayfa"><img class="lg" src="/logo.svg" alt="" width="28" height="28"></a></nav>
 <main>
   <div class="stage" id="stage">
     <div class="card" id="card" tabindex="0" role="button" aria-label="Kartı çevir">
@@ -86,7 +89,7 @@ main{min-height:calc(100svh - 140px);display:flex;flex-direction:column;align-it
         </svg>
         <div class="glare"></div>
         <div class="in">
-          <div class="top"><span>muskz.tech</span><div class="chip"></div></div>
+          <div class="top"><span style="display:inline-flex;align-items:center;gap:9px"><img class="lg" src="/logo.svg" alt="" width="28" height="28">muskz.tech</span><div class="chip"></div></div>
           <div>
             <p class="name">Muskz<span>/</span></p>
             <p class="who"><b>Mustafa Kemal Göçer</b><em>Elektrik-Elektronik Mühendisi · Full-stack geliştirici</em></p>

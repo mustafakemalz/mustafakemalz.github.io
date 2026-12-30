@@ -98,14 +98,14 @@ function main(){
   stage('nico3d',function(box,R){
     var scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100),net=new T.Group();
     cam.position.set(0,1.2,9.5);cam.lookAt(0,0,0);scene.add(net);
-    var names=EN?['homelab','muskzbot','ESP32 · living room','ESP32 · kitchen','Pi · door','phone','ESP32 · garden','sensor hub']:['homelab','muskzbot','ESP32 · salon','ESP32 · mutfak','Pi · kapı','telefon','ESP32 · bahçe','sensör hub'];
+    var names=EN?['homelab','muskzbot','ESP32 · living room','ESP32 · kitchen','phone','sensor hub']:['homelab','muskzbot','ESP32 · salon','ESP32 · mutfak','telefon','sensör hub'];
     var nodes=[{n:'Nico',p:new T.Vector3(0,0,0),hub:1}];
     for(var i=0;i<names.length;i++){
       var y=1-(i+.5)/names.length*2,r=Math.sqrt(1-y*y),a=i*2.39996;
       nodes.push({n:names[i],p:new T.Vector3(Math.cos(a)*r*3.4,y*2.4,Math.sin(a)*r*3.4)});
     }
     var edges=[];for(i=1;i<nodes.length;i++)edges.push([0,i]);
-    [[1,2],[1,4],[3,4],[1,8],[8,7],[5,6]].forEach(function(e){edges.push(e);});
+    [[1,2],[1,4],[3,4],[1,6],[6,3]].forEach(function(e){edges.push(e);});
     var lp=[];edges.forEach(function(e){var a=nodes[e[0]].p,b=nodes[e[1]].p;lp.push(a.x,a.y,a.z,b.x,b.y,b.z);});
     var lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lp,3));
     net.add(new T.LineSegments(lg,new T.LineBasicMaterial({color:INK,transparent:true,opacity:.16})));

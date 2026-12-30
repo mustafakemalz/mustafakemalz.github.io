@@ -32,7 +32,7 @@
   '@media(max-width:640px){.sch-block{left:16px;right:16px;bottom:calc(var(--dock,0px) + 68px)}}';
   document.head.appendChild(css);
 
-  var btn=document.createElement('button');btn.type='button';btn.className='sch-btn';btn.textContent=EN?'Schematic · S':'Şema · S';btn.setAttribute('aria-pressed','false');
+  var btn=document.createElement('button');btn.type='button';btn.className='sch-btn';btn.textContent=(EN?'Schematic':'Şema')+(matchMedia('(pointer:coarse)').matches?'':' · S');btn.setAttribute('aria-pressed','false');
   btn.addEventListener('click',toggle);(document.querySelector('footer')||document.body).appendChild(btn);
 
   var path=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')||'/';
