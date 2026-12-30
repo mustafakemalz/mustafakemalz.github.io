@@ -6,7 +6,7 @@
 
 **Personal site of Mustafa Kemal Göçer (Muskz). Electrical & electronics engineer and full-stack developer in Adana, Turkey.**
 
-Black, white and one emerald `#10B981`. The home page opens with the work: three case studies with real screenshots. The scroll film now has its own page.
+Black, white and one emerald `#10B981`. On the home page the dotted Earth leads to the work: its points fly from Adana to Dammam, build a real project screenshot, scatter into a crosshair, then into a 61-key keyboard. The longer scroll film has its own page.
 
 [Live site](https://muskz.tech) · [Links](https://muskz.tech/links) · [Card](https://muskz.tech/card) · [Setup](https://muskz.tech/setup)
 
@@ -85,7 +85,7 @@ The Turkish pages are the only source for text. After the build, `scripts/en.mjs
 
 ## Credits
 
-Land data: [Natural Earth](https://www.naturalearthdata.com/). The previews in this README are frames rendered from the site's own drawing code.
+Coding and keyboard clips: [Mixkit 1728](https://mixkit.co/free-stock-video/software-developer-working-on-code-screen-close-up-1728/) and [51609](https://mixkit.co/free-stock-video/fingers-pressing-the-backlit-gaming-keyboard-51609/), Mixkit Stock Video Free License. Land data: [Natural Earth](https://www.naturalearthdata.com/). The previews in this README are frames rendered from the site's own drawing code.
 
 ---
 

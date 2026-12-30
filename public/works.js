@@ -9,28 +9,6 @@
 
   // Her çizici (sütun, satır, sütun sayısı, zaman) alır; 0-1 parlaklık döner, 2 ve üstü zümrüttür.
   var DRAW={
-    // FragStat: maç grafiği ve üzerinde gezen nişangâh
-    frag:function(c,r,C,t){
-      var f=function(x){return 13+Math.sin(x*.31)*3.2+Math.sin(x*.83+1)*2.2-x/C*4;};
-      var hx=Math.round((Math.sin(t*.5)*.5+.5)*(C-13)+6),hy=Math.round(f(hx));
-      var dx=Math.abs(c-hx),dy=Math.abs(r-hy),d=Math.hypot(c-hx,r-hy);
-      if((dx===0&&dy>1&&dy<6)||(dy===0&&dx>1&&dx<6)||(d>3.4&&d<4.4))return 3;
-      var y=Math.round(f(c));
-      if(r===y)return 1;
-      if(r>y&&r<ROWS-2)return .16+.16*(1-(r-y)/16)*(c%2);
-      return 0;
-    },
-    // OpenController: %60 klavye; sırayla basılan tuş ve çevresine yayılan ışık
-    keys:function(c,r,C,t){
-      var kw=4,kh=4,cols=Math.floor((C-4)/kw),x=c-Math.floor((C-cols*kw)/2),y=r-3,row=Math.floor(y/kh);
-      if(x<0||y<0||row>4||x>=cols*kw)return 0;
-      var k=Math.floor(x/kw),a=Math.floor(cols*.28),b=Math.floor(cols*.72),sp=row===4&&k>=a&&k<b;
-      if(y%kh===kh-1||(x%kw===kw-1&&!(sp&&k<b-1)))return 0;
-      var n=Math.floor(t*1.5),pk=Math.floor(hash(n)*cols),pr=Math.floor(hash(n+50)*4),ph=t*1.5-n;
-      if(k===pk&&row===pr)return 3;
-      var d=Math.hypot(k-pk,(row-pr)*1.2),w=Math.exp(-Math.pow((d-ph*9)/1.3,2))*(1-ph);
-      return .3+.65*w;
-    },
     // ClipHunt: akan sohbet yoğunluğu; tepe noktası dikey kadraja girince yakalanır
     clip:function(c,r,C,t){
       var o=Math.floor(t*5),i=c+o,ph=i%46,pk=Math.exp(-Math.pow((ph-23)/4.2,2));

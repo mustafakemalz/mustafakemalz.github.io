@@ -27,15 +27,15 @@
 <nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is" aria-current="true">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="/#iletisim">İletişim</a></span><a class="lang" href="/en/opencontroller" hreflang="en" lang="en" data-lang>EN</a></nav>
 <main>
 <header class="wrap"><div class="top">
-  <h1 class="hd" lang="en">OpenController</h1>
+  <h1 class="title" lang="en" style="font-size:clamp(38px,8.6vw,132px)">OpenController<span>/</span></h1>
   <p class="lead">Oyuncu faresi ve klavyesi için açık kaynak tek ayar paneli.</p>
   <div class="btns"><a class="b pri" href="https://github.com/mustafakemalz/opencontroller" target="_blank" rel="noopener">Kodu gör ↗</a><a class="b" href="https://github.com/mustafakemalz/opencontroller/releases/latest" target="_blank" rel="noopener">Windows için indir ↗</a></div>
   <dl class="meta"><div><dt>Tür</dt><dd>Açık kaynak, MIT</dd></div><div><dt>Yaptığım</dt><dd>Protokol çözümü, sürücüler, arayüz</dd></div><div><dt>Kullandıklarım</dt><dd>Electron, WebHID, JavaScript</dd></div></dl>
 </div>
-<div class="wk big cover"><div class="col"><div class="t-ink"><canvas data-work="keys" aria-hidden="true"></canvas></div><div class="tall t-sag"><img class="shl fr" src="/work/opencontroller.webp" alt="" width="1200" height="750"></div><div class="t-oli"><img class="shr fr" src="/work/opencontroller-2.webp" alt="" width="1200" height="764"></div></div></div></header>
-<section class="pap blk" style="margin-top:clamp(56px,9vh,110px)"><div class="wrap">
-<div class="sp"><h2>Sorun</h2><div><p>Her markanın kendi ayar programı ya da sitesi var. Fare için birini, klavye için ötekini açıyorsun. Üreticiler cihazla nasıl konuşulduğunu da yayınlamıyor.</p></div></div>
-<div class="sp"><h2>Nasıl çözdüm</h2><div><dl class="dec"><div><dt>Protokolü kendim çözdüm</dt><dd>Üreticinin ayar sayfası cihaza paket yollarken araya bir kaydedici koydum. Hangi ayarın hangi baytı değiştirdiğini böyle buldum.</dd></div><div><dt>Cihazla doğrudan konuşuyor</dt><dd>DPI, tuş hassasiyeti ve ışık ayarları ham USB HID paketleriyle gidiyor. Ayar cihazın belleğinde kaldığı için program kapanınca kaybolmuyor.</dd></div><div><dt>Sınırı baştan koydum</dt><dd>Aygıt yazılımı güncelleme komutu hiç göndermiyor. Yanlış bir paket en fazla ayarı bozmalı, cihazı değil.</dd></div><div><dt>Test ekranı</dt><dd>Klavyenin 61 tuşu ve farenin bütün düğmeleri tek tek denenebiliyor.</dd></div></dl></div></div>
+<div class="scr" data-dots="/work/opencontroller.webp,/work/opencontroller-2.webp"><img src="/work/opencontroller.webp" alt="OpenController ana ekranı: bağlı fare ve klavye" width="1200" height="750"></div></header>
+<section class="wrap">
+<div class="sp"><h2>Sorun<span>/</span></h2><div><p>Her markanın kendi ayar programı ya da sitesi var. Fare için birini, klavye için ötekini açıyorsun. Üreticiler cihazla nasıl konuşulduğunu da yayınlamıyor.</p></div></div>
+<div class="sp"><h2>Nasıl çözdüm<span>/</span></h2><div><dl class="dec"><div><dt>Protokolü kendim çözdüm</dt><dd>Üreticinin ayar sayfası cihaza paket yollarken araya bir kaydedici koydum. Hangi ayarın hangi baytı değiştirdiğini böyle buldum.</dd></div><div><dt>Cihazla doğrudan konuşuyor</dt><dd>DPI, tuş hassasiyeti ve ışık ayarları ham USB HID paketleriyle gidiyor. Ayar cihazın belleğinde kaldığı için program kapanınca kaybolmuyor.</dd></div><div><dt>Sınırı baştan koydum</dt><dd>Aygıt yazılımı güncelleme komutu hiç göndermiyor. Yanlış bir paket en fazla ayarı bozmalı, cihazı değil.</dd></div><div><dt>Test ekranı</dt><dd>Klavyenin 61 tuşu ve farenin bütün düğmeleri tek tek denenebiliyor.</dd></div></dl></div></div>
 <pre class="code"><code><u>// ATK fare: her paketin son baytı sağlama toplamı</u>
 _calcChecksum(bytes16) {
   let sum = 8; <u>// rapor numarası da toplama giriyor</u>
@@ -43,14 +43,14 @@ _calcChecksum(bytes16) {
   return (85 - (sum &amp; 255)) &amp; 255;
 }</code></pre>
 <p class="cap2">Projedeki fare sürücüsünden. Bu bayt yanlışsa paket geçersiz.</p>
-<div class="two"><img class="shot" src="/work/opencontroller.webp" alt="OpenController ana ekranı: bağlı fare ve klavye" width="1200" height="750"><img class="shot" src="/work/opencontroller-2.webp" alt="OpenController ayar ve tuş test ekranı" width="1200" height="764" loading="lazy"></div>
-<div class="sp" style="margin-top:clamp(48px,8vh,96px)"><h2>Sonuç</h2><div><p>v0.1.0 GitHub'da. Şu an iki cihazı destekliyor: ATK MAD R fare ve Wraith W60 klavye. Hâlâ deneysel, yeni cihaz eklemek için rehberi hazır.</p></div></div>
-</div></section>
-<section class="wrap" style="padding-top:clamp(56px,10vh,120px);padding-bottom:clamp(56px,10vh,120px)"><a class="nx" href="/ridge-axis"><span><small>Sıradaki proje</small><span class="hd" lang="en">Ridge Axis</span></span><span class="circ" aria-hidden="true">→</span></a></section>
+<div class="sp"><h2>Sonuç<span>/</span></h2><div><p>v0.1.0 GitHub'da. Şu an iki cihazı destekliyor: ATK MAD R fare ve Wraith W60 klavye. Hâlâ deneysel, yeni cihaz eklemek için rehberi hazır.</p></div></div>
+</section>
+<section class="wrap"><a class="nx" href="/ridge-axis"><small>Sıradaki proje</small><b lang="en">Ridge Axis<span>/</span></b></a></section>
 </main>
-<footer class="foot" style="margin-top:0"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
+<footer class="foot"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
 <script src="/site.js"></script>
-<script src="/works.js"></script>
+<script src="/dots.js"></script>
+<script src="/wave.js"></script>
 <script src="/schema.js"></script>
 </body>
 </html>

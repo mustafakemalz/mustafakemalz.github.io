@@ -23,18 +23,9 @@
 <link rel="alternate" hreflang="tr" href="https://muskz.tech/">
 <link rel="alternate" hreflang="en" href="https://muskz.tech/en">
 <style>
-.hero{min-height:min(860px,calc(100svh - 130px));display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:40px}
-.hero .hd{font-size:clamp(46px,9.6vw,150px);line-height:1.02}
-.hero .lead{margin-top:clamp(20px,4vh,36px);max-width:40ch}
-.hero .btns{margin-top:clamp(22px,4vh,36px)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--em);animation:pulse 2.4s infinite}
-.who{display:grid;grid-template-columns:1.5fr 1fr;gap:28px clamp(28px,5vw,88px);margin-top:clamp(28px,5vh,56px)}
-.who ul{list-style:none;font-size:17px}
-.who li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
-.who li .mute{text-align:right}
-.who .use{margin-top:22px;color:var(--mute);font-size:17px;max-width:52ch}
-@media(max-width:760px){.who{grid-template-columns:1fr}.hero{min-height:calc(100svh - var(--dock) - 130px);padding-top:28px;padding-bottom:28px}.hero .hd{font-size:clamp(44px,14vw,96px)}}
-@media(max-height:480px){.hero{min-height:0}.hero .hd{font-size:min(9.6vw,20vh)}}
+.nav{position:fixed;left:0;right:0}
+.sec{padding-top:14vh}
+@media(max-width:760px){.sec{padding-top:11vh}}
 .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:32px}
 .node{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
 .node svg{width:64px;height:64px;color:var(--mute);transition:color .4s}
@@ -51,6 +42,12 @@
 .node b{margin:0;font-size:18px}
 .node p{margin-top:4px;max-width:none}
 }
+
+/* İkonların çizimi kutularının içinde farklı yerden başlıyor; hepsi aynı hizaya çekilir */
+.node{justify-content:flex-start;gap:40px;min-height:0}
+.node b{margin-top:0}
+.node svg{margin-left:-8px}.node:nth-child(2) svg{margin-left:-14px}.node:nth-child(n+3) svg{margin-left:-10px}
+@media(max-width:760px){.node{gap:16px}.node:nth-child(n) svg{margin-left:-6px}}
 .lab3d{display:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-top:12px}
 .has3d .lab3d{display:grid}
 .lab3d figure{position:relative;margin:0;height:clamp(360px,46vw,520px);overflow:hidden;touch-action:pan-y}
@@ -76,6 +73,15 @@
 .lp-svc li{border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 .lp-svc li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mute);margin-right:8px;vertical-align:1px}
 .lp-svc li.up:before{background:var(--em)}
+
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14vh}
+.go a{display:flex;justify-content:space-between;align-items:flex-end;min-height:220px;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .4s}
+.go a:hover{border-color:var(--em)}
+.go strong{font-family:var(--mono);font-size:clamp(36px,6vw,72px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
+.go span{font-family:var(--mono);font-size:28px;color:var(--em);transition:transform .5s var(--ease)}
+.go a:hover span{transform:translate(6px,-6px)}
+@media(max-width:760px){.go{grid-template-columns:1fr 1fr;gap:8px;margin-top:11vh}.go a{min-height:120px;padding:18px}.go strong{font-size:clamp(26px,8vw,44px)}.go span{font-size:20px}}
+
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(260px,34%)),1fr));gap:12px;margin-top:32px}
 .form label{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .3s}
 .form label:focus-within{border-color:var(--em)}
@@ -90,47 +96,54 @@
 .form button:disabled{opacity:.5;cursor:wait}
 #form-status{font-family:var(--mono);font-size:13px;color:var(--mute)}
 @media(max-width:760px){.form{gap:8px;margin-top:20px}.form button{width:100%}}
-.pap .form label{background:#f6f8f7}.pap .form button{color:#fff}.pap .form button:hover{filter:none;background:var(--ink)}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<canvas id="world" aria-hidden="true"></canvas>
 <nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="#iletisim">İletişim</a></span><a class="lang" href="/en" hreflang="en" lang="en" data-lang>EN</a></nav>
-<header class="wrap hero">
-  <h1 class="hd"><i>Gündüz</i> <span class="clip"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/kart.jpg"><img src="/gif/kart.webp" alt="" width="336" height="210"></picture></span> <i>kart,</i><br><span><i>gece</i> <span class="clip"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/yaz.jpg"><img src="/gif/yaz.webp" alt="" width="336" height="210"></picture></span> <i>kod.</i></span></h1>
-  <p class="lead">Ben Mustafa Kemal Göçer. Adana'da elektrik-elektronik mühendisi ve full-stack geliştiriciyim.</p>
-  <div class="btns"><a class="b pri" href="#is">İşlere bak ↓</a><a class="b" href="#iletisim"><span class="dot"></span>Freelance işe açık</a><a class="b" href="/film">Filmi izle</a></div>
+<header class="hero">
+  <div class="orb" aria-hidden="true"><img src="/globe.svg" alt=""></div>
+  <h1>Muskz<span>/</span></h1>
+  <p class="lead">Mustafa Kemal Göçer. Gündüz donanım, gece web. Adana'dan.</p>
+  <div class="btns"><a class="b" href="#iletisim"><span class="dot"></span>Freelance işe açık</a><a class="b" href="/film">Filmi izle</a></div>
 </header>
 
-<section id="is" class="pap blk"><div class="wrap">
-  <h2 class="hd rv">Seçilmiş işler<br><span><i>üçü de</i> <span class="clip"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/isler.jpg"><img src="/gif/isler.webp" alt="" width="336" height="210" loading="lazy"></picture></span> <i>yayında</i></span></h2>
-  <div class="wks">
-    <a class="wk big" href="/ridge-axis"><div class="col"><div class="tall t-amb"><img class="ph1" src="/work/ridgeaxis-m.webp" alt="" width="520" height="1040" loading="lazy"><img class="ph2" src="/work/ridgeaxis-ar-m.webp" alt="" width="520" height="1040" loading="lazy"></div><div class="t-san"><img class="shl fr" src="/work/ridgeaxis.webp" alt="" width="1200" height="750" loading="lazy"></div><div class="t-nig"><img class="shr fr" src="/work/ridgeaxis-ar.webp" alt="" width="1200" height="750" loading="lazy"></div></div><h3 lang="en">Ridge Axis</h3><p>Suudi Arabistan'daki bir taahhüt firmasının İngilizce ve Arapça sitesi.</p></a>
-    <a class="wk" href="/fragstat"><div class="col"><div class="wide2 t-min"><img class="stat fr" src="/work/fragstat.webp" alt="" width="1200" height="750" loading="lazy"></div><div class="t-san"><img class="ov fr" src="/work/fragstat-overlay.webp" alt="" width="465" height="82" loading="lazy"></div><div class="t-ink"><canvas data-work="frag" aria-hidden="true"></canvas></div></div><h3 lang="en">FragStat</h3><p>CS2 oyuncuları için FACEIT istatistikleri ve yayın overlay'i.</p></a>
-    <a class="wk" href="/opencontroller"><div class="col"><div class="t-ink"><canvas data-work="keys" aria-hidden="true"></canvas></div><div class="tall t-sag"><img class="shl fr" src="/work/opencontroller.webp" alt="" width="1200" height="750" loading="lazy"></div><div class="t-oli"><img class="shr fr" src="/work/opencontroller-2.webp" alt="" width="1200" height="764" loading="lazy"></div></div><h3 lang="en">OpenController</h3><p>Oyuncu faresi ve klavyesi için açık kaynak tek ayar paneli.</p></a>
-  </div>
-</div></section>
+<div id="is">
+  <section class="st"><div class="pin">
+    <div class="tx"><h2 lang="en">Ridge Axis<span>/</span></h2><p>Dammam'daki bir taahhüt firmasının sitesi. İngilizce ve Arapça.</p><div class="btns"><a class="b pri" href="/ridge-axis">Nasıl yaptım →</a><a class="b" href="https://ridgeaxis.co" target="_blank" rel="noopener">ridgeaxis.co ↗</a></div></div>
+    <a class="scr" href="/ridge-axis" data-dots="/work/ridgeaxis.webp,/work/ridgeaxis-ar.webp"><img src="/work/ridgeaxis.webp" alt="Ridge Axis sitesinin ana sayfası" width="1200" height="750"></a>
+  </div></section>
+  <section class="st"><div class="pin">
+    <div class="tx"><h2 lang="en">FragStat<span>/</span></h2><p>CS2 oyuncuları için FACEIT istatistikleri ve yayın overlay'i.</p><div class="btns"><a class="b pri" href="/fragstat">Nasıl yaptım →</a><a class="b" href="https://faceitoverlay.vercel.app/?nickname=donk666" target="_blank" rel="noopener">Canlı dene ↗</a></div></div>
+    <a class="scr" href="/fragstat" data-dots="/work/fragstat.webp"><img src="/work/fragstat.webp" alt="FragStat oyuncu sayfası: ELO, K/D ve maç grafiği" width="1200" height="750"></a>
+  </div></section>
+  <section class="st"><div class="pin">
+    <div class="tx"><h2 lang="en" class="tight">OpenController<span>/</span></h2><p>Oyuncu faresi ve klavyesi için açık kaynak tek ayar paneli.</p><div class="btns"><a class="b pri" href="/opencontroller">Nasıl yaptım →</a><a class="b" href="https://github.com/mustafakemalz/opencontroller" target="_blank" rel="noopener">Kodu gör ↗</a></div></div>
+    <a class="scr" href="/opencontroller" data-dots="/work/opencontroller.webp,/work/opencontroller-2.webp"><img src="/work/opencontroller.webp" alt="OpenController ana ekranı: bağlı fare ve klavye" width="1200" height="750"></a>
+  </div></section>
+</div>
 
-<section id="diger" class="wrap" style="padding-top:clamp(72px,12vh,140px);padding-bottom:clamp(72px,12vh,140px)">
-  <h2 class="hd rv">Diğer işler<br><span>müşteri işi ve yan projeler</span></h2>
-  <ul class="rows">
-<li><a class="row" href="https://github.com/mustafakemalz/spiderman-remastered-turkce-yama" target="_blank" rel="noopener"><span class="n">01</span><div><b lang="en">Spider-Man TR</b><p>Marvel's Spider-Man Remastered için Türkçe yama kurucusu. DLL enjekte etmez, oyunun kendi dil dosyalarıyla çalışır.</p></div><canvas data-work="web" aria-hidden="true"></canvas><span class="circ" aria-hidden="true">↗</span></a></li>
-<li><div class="row"><span class="n">02</span><div><b>Envanter Sistemi</b><p>Bir müşteri için barkodlu stok ve envanter yönetim sistemi. İlk büyük freelance işim.</p></div><canvas data-work="code" aria-hidden="true"></canvas></div></li>
-<li><div class="row"><span class="n">03</span><div><b lang="en">ClipHunt</b><p>Kick sohbetindeki yoğunluktan öne çıkan anları bulup dikey klip üretir. Geliştiriliyor.</p></div><canvas data-work="clip" aria-hidden="true"></canvas></div></li>
-  </ul>
+<section class="wrap sec">
+  <h2 class="title rv" id="diger">Diğer<span>/</span></h2>
+  <div class="bento">
+    <a class="card spot rv" href="https://github.com/mustafakemalz/spiderman-remastered-turkce-yama" target="_blank" rel="noopener"><canvas data-work="web" aria-hidden="true"></canvas><h3 lang="en">Spider-Man TR<span class="go-out" aria-hidden="true">↗</span></h3><p>Marvel's Spider-Man Remastered için Türkçe yama kurucusu. DLL enjekte etmez, oyunun kendi dil dosyalarıyla çalışır.</p></a>
+    <article class="card spot rv"><canvas data-work="code" aria-hidden="true"></canvas><h3>Envanter Sistemi</h3><p>Bir müşteri için barkodlu stok ve envanter yönetim sistemi. İlk büyük freelance işim.</p></article>
+    <article class="card spot rv"><canvas data-work="clip" aria-hidden="true"></canvas><h3 lang="en">ClipHunt</h3><p>Kick sohbetindeki yoğunluktan öne çıkan anları bulup dikey klip üretir. Geliştiriliyor.</p></article>
+  </div>
 </section>
 
-<section id="kim" class="wrap" style="border-top:1px solid var(--line);padding-top:clamp(72px,12vh,140px)">
-  <h2 class="hd rv">Mustafa <span class="clip"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/ben.jpg"><img src="/gif/ben.webp" alt="" width="336" height="210" loading="lazy"></picture></span><br><span>Kemal Göçer</span></h2>
+<section id="kim" class="wrap sec">
+  <h2 class="duo rv">Mustafa <span class="clip" data-dots="/gif/ben-1.jpg,/gif/ben-2.jpg,/gif/ben-3.jpg"><img src="/gif/ben-1.jpg" alt="" width="480" height="300"></span><br><span>Kemal Göçer</span></h2>
   <div class="who">
-    <div><p class="lead">Gündüz Elman Otomasyon'da Ar-Ge tarafında donanım ve gömülü yazılım geliştiriyorum. Akşamları <em>full-stack web</em> ve masaüstü uygulamaları yapıyorum.</p>
+    <div><p class="lead">Gündüz Elman Otomasyon'da Ar-Ge tarafında donanım ve gömülü yazılım geliştiriyorum. Akşamları <span class="clip" data-dots="/gif/kod.jpg,/gif/kod.mp4"><img src="/gif/kod.jpg" alt="" width="480" height="300"></span> <em>full-stack web</em> ve masaüstü uygulamaları yapıyorum.</p>
     <p class="use">React, Next.js, TypeScript, Node.js, Supabase, PostgreSQL, Electron, Tauri, ESP32, STM32, Raspberry Pi, Altium</p></div>
     <ul><li><span>Elman Otomasyon</span><span class="mute">Ar-Ge yazılım ve otomasyon</span></li><li><span>Statu.co</span><span class="mute">Front-end, Web3 arayüzleri</span></li><li><span>ISKAR Teknoloji</span><span class="mute">Ar-Ge stajı, PCB tasarımı</span></li><li><span>Çukurova Üniversitesi</span><span class="mute">Elektrik-Elektronik Mühendisliği</span></li></ul>
   </div>
 </section>
 
-<section id="lab" class="wrap" style="padding-top:clamp(96px,16vh,190px);padding-bottom:clamp(72px,12vh,140px)">
-  <h2 class="hd rv">Evdeki lab<br><span><i>7/24</i> <span class="clip"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/masa.jpg"><img src="/gif/masa.webp" alt="" width="336" height="210" loading="lazy"></picture></span> <i>açık</i></span></h2>
+<section id="lab" class="wrap sec">
+  <h2 class="duo rv">Evdeki lab<br><span>7/24 <span class="clip" data-dots="/gif/masa-1.jpg,/gif/masa-3.jpg,/gif/masa-2.jpg"><img src="/gif/masa-1.jpg" alt="" width="480" height="300"></span> açık</span></h2>
   <div class="lab">
     <div class="node spot rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="12" width="48" height="14" rx="2"/><rect x="8" y="34" width="48" height="14" rx="2"/><circle cx="16" cy="19" r="2" fill="currentColor"/><circle cx="16" cy="41" r="2" fill="currentColor"/><path class="d" d="M32 26v8"/></svg><div><b>Homelab</b><p>Evdeki ThinkCentre'da botlar, veritabanları ve 7/24 çalışan kişisel asistanım duruyor.</p></div></div>
     <div class="node spot rv" data-d="1"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="22" y="22" width="20" height="20" rx="2"/><path d="M27 22v-8M37 22v-8M27 42v8M37 42v8M22 27h-8M22 37h-8M42 27h8M42 37h8"/><path class="d" d="M50 14l6-6"/></svg><div><b>IoT</b><p>ESP32 ve Raspberry Pi ile sensörleri ağa bağlayıp deniyorum.</p></div></div>
@@ -143,7 +156,7 @@
   </div>
   <div id="labpanel" class="panel rv" data-state="off" style="margin-top:12px;padding:24px;font-family:var(--mono);font-size:13px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px">
-      <span style="font-size:15px;text-transform:uppercase;letter-spacing:.04em"><i class="lp-dot"></i><span data-lp="host">thinkcentre</span></span>
+      <span style="font-size:15px;letter-spacing:.02em"><i class="lp-dot"></i><span data-lp="host">thinkcentre</span></span>
       <span class="mute" data-lp="state">Bağlantı yok</span>
     </div>
     <div class="lp-grid">
@@ -156,23 +169,30 @@
   </div>
 </section>
 
-<section id="iletisim" class="pap blk"><div class="wrap">
-  <h2 class="hd rv">Bir işin mi var?<br><span><i>Adana'dan</i> <span class="clip"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/dunya.jpg"><img src="/gif/dunya.webp" alt="" width="336" height="210" loading="lazy"></picture></span> <i>her yere</i></span></h2>
-  <form id="contact" class="form">
+<nav class="wrap go" aria-label="Diğer sayfalar">
+  <a href="/setup" class="spot rv"><strong lang="en">Setup</strong><span>↗</span></a>
+  <a href="/links" class="spot rv" data-d="1"><strong lang="en">Links</strong><span>↗</span></a>
+</nav>
+
+<section id="iletisim" class="wrap sec">
+  <h2 class="title rv">Yaz <span class="clip" data-dots="/gif/klavye.jpg,/gif/klavye.mp4"><img src="/gif/klavye.jpg" alt="" width="480" height="300"></span><span class="s">/</span></h2>
+  <form id="contact" class="form rv">
     <label><span>Ad</span><input type="text" name="ad" autocomplete="name" maxlength="100" required></label>
     <label><span>E-posta</span><input type="email" name="eposta" autocomplete="email" maxlength="200" required></label>
     <label class="full"><span>Proje</span><textarea name="mesaj" maxlength="4000" required></textarea></label>
     <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row"><button type="submit">Gönder →</button><p id="form-status" role="status"></p></div>
   </form>
-</div></section>
-<footer class="foot" style="margin-top:0"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
+</section>
+
+<footer class="foot"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
+<script src="/land.js"></script>
 <script src="/site.js"></script>
-<script src="/home.js"></script>
+<script src="/world.js"></script>
+<script src="/dots.js"></script>
 <script src="/works.js"></script>
 <script src="/lab.js"></script>
 <script src="/lab3d.js"></script>
-<script src="/wave.js"></script>
 <script src="/schema.js"></script>
 </body>
 </html>

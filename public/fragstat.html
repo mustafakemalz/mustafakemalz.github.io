@@ -27,23 +27,24 @@
 <nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is" aria-current="true">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="/#iletisim">İletişim</a></span><a class="lang" href="/en/fragstat" hreflang="en" lang="en" data-lang>EN</a></nav>
 <main>
 <header class="wrap"><div class="top">
-  <h1 class="hd" lang="en">FragStat</h1>
+  <h1 class="title" lang="en" style="font-size:clamp(38px,8.6vw,132px)">FragStat<span>/</span></h1>
   <p class="lead">CS2 oyuncuları için FACEIT istatistikleri ve yayın overlay'i.</p>
   <div class="btns"><a class="b pri" href="https://faceitoverlay.vercel.app/?nickname=donk666" target="_blank" rel="noopener">Canlı dene ↗</a></div>
   <dl class="meta"><div><dt>Tür</dt><dd>Kendi projem</dd></div><div><dt>Yaptığım</dt><dd>Tasarım ve kodun tamamı</dd></div><div><dt>Kullandıklarım</dt><dd>JavaScript, FACEIT API, OBS</dd></div></dl>
 </div>
-<div class="wk big cover"><div class="col"><div class="wide2 t-min"><img class="stat fr" src="/work/fragstat.webp" alt="" width="1200" height="750"></div><div class="t-san"><img class="ov fr" src="/work/fragstat-overlay.webp" alt="" width="465" height="82"></div><div class="t-ink"><canvas data-work="frag" aria-hidden="true"></canvas></div></div></div></header>
-<section class="pap blk" style="margin-top:clamp(56px,9vh,110px)"><div class="wrap">
-<div class="sp"><h2>Sorun</h2><div><p>Oyuncu son formunu tek ekranda görmek istiyor. Yayıncı da aynı bilgiyi izleyiciye göstermek istiyor, ama yayının üstünde koca bir sayfaya yer yok.</p></div></div>
-<div class="sp"><h2>Nasıl çözdüm</h2><div><dl class="dec"><div><dt>Tek sayfa, iki görünüm</dt><dd>Aynı adres overlay modunda açılınca arka plan saydam oluyor ve geriye yalnızca küçük bir şerit kalıyor. OBS'e tarayıcı kaynağı olarak ekleniyor.</dd></div><div><dt>Ayarlar linkin içinde</dt><dd>Renk, saydamlık ve hangi bilgilerin görüneceği linke yazılıyor. Hesap açmak ya da bir şey kaydetmek gerekmiyor.</dd></div><div><dt>Kendi kendine yenileniyor</dt><dd>Overlay dakikada bir güncel ELO ve son beş maçı çekiyor. Yayın sırasında dokunmaya gerek yok.</dd></div><div><dt>Çerçeve kullanmadım</dt><dd>Tek HTML dosyası ve düz JavaScript. Kurulum ya da derleme adımı yok.</dd></div></dl></div></div>
-<div class="two"><img class="shot" src="/work/fragstat.webp" alt="FragStat oyuncu sayfası: ELO, K/D ve maç grafiği" width="1200" height="750"><div class="stage2"><img src="/work/fragstat-overlay.webp" alt="FragStat yayın şeridi: seviye, ELO ve son beş maç" width="465" height="82" loading="lazy"></div></div>
-<div class="sp" style="margin-top:clamp(48px,8vh,96px)"><h2>Sonuç</h2><div><p>Yayında ve ücretsiz. Son 20 maçın kazanma oranı, K/D, kafadan vuruş yüzdesi ve ELO grafiği tek ekranda.</p></div></div>
-</div></section>
-<section class="wrap" style="padding-top:clamp(56px,10vh,120px);padding-bottom:clamp(56px,10vh,120px)"><a class="nx" href="/opencontroller"><span><small>Sıradaki proje</small><span class="hd" lang="en">OpenController</span></span><span class="circ" aria-hidden="true">→</span></a></section>
+<div class="scr" data-dots="/work/fragstat.webp"><img src="/work/fragstat.webp" alt="FragStat oyuncu sayfası: ELO, K/D ve maç grafiği" width="1200" height="750"></div></header>
+<section class="wrap">
+<div class="sp"><h2>Sorun<span>/</span></h2><div><p>Oyuncu son formunu tek ekranda görmek istiyor. Yayıncı da aynı bilgiyi izleyiciye göstermek istiyor, ama yayının üstünde koca bir sayfaya yer yok.</p></div></div>
+<div class="sp"><h2>Nasıl çözdüm<span>/</span></h2><div><dl class="dec"><div><dt>Tek sayfa, iki görünüm</dt><dd>Aynı adres overlay modunda açılınca arka plan saydam oluyor ve geriye yalnızca küçük bir şerit kalıyor. OBS'e tarayıcı kaynağı olarak ekleniyor.</dd></div><div><dt>Ayarlar linkin içinde</dt><dd>Renk, saydamlık ve hangi bilgilerin görüneceği linke yazılıyor. Hesap açmak ya da bir şey kaydetmek gerekmiyor.</dd></div><div><dt>Kendi kendine yenileniyor</dt><dd>Overlay dakikada bir güncel ELO ve son beş maçı çekiyor. Yayın sırasında dokunmaya gerek yok.</dd></div><div><dt>Çerçeve kullanmadım</dt><dd>Tek HTML dosyası ve düz JavaScript. Kurulum ya da derleme adımı yok.</dd></div></dl></div></div>
+<figure class="pane" style="margin-top:clamp(40px,7vh,80px)"><img src="/work/fragstat-overlay.webp" alt="FragStat yayın şeridi: seviye, ELO ve son beş maç" width="465" height="82" loading="lazy"></figure>
+<div class="sp"><h2>Sonuç<span>/</span></h2><div><p>Yayında ve ücretsiz. Son 20 maçın kazanma oranı, K/D, kafadan vuruş yüzdesi ve ELO grafiği tek ekranda.</p></div></div>
+</section>
+<section class="wrap"><a class="nx" href="/opencontroller"><small>Sıradaki proje</small><b lang="en">OpenController<span>/</span></b></a></section>
 </main>
-<footer class="foot" style="margin-top:0"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
+<footer class="foot"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
 <script src="/site.js"></script>
-<script src="/works.js"></script>
+<script src="/dots.js"></script>
+<script src="/wave.js"></script>
 <script src="/schema.js"></script>
 </body>
 </html>
