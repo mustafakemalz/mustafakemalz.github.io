@@ -24,8 +24,8 @@
 <link rel="alternate" hreflang="en" href="https://muskz.tech/en">
 <style>
 .nav{position:fixed;left:0;right:0}
-.sec{padding-top:14vh}
-@media(max-width:760px){.sec{padding-top:11vh}}
+.sec{padding-top:clamp(72px,11vh,120px)}
+@media(max-width:760px){.sec{padding-top:76px}}
 .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:32px}
 .node{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
 .node svg{width:64px;height:64px;color:var(--mute);transition:color .4s}
@@ -74,14 +74,6 @@
 .lp-svc li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mute);margin-right:8px;vertical-align:1px}
 .lp-svc li.up:before{background:var(--em)}
 
-.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14vh}
-.go a{display:flex;justify-content:space-between;align-items:flex-end;min-height:220px;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .4s}
-.go a:hover{border-color:var(--em)}
-.go strong{font-family:var(--mono);font-size:clamp(36px,6vw,72px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
-.go span{font-family:var(--mono);font-size:28px;color:var(--em);transition:transform .5s var(--ease)}
-.go a:hover span{transform:translate(6px,-6px)}
-@media(max-width:760px){.go{grid-template-columns:1fr 1fr;gap:8px;margin-top:11vh}.go a{min-height:120px;padding:18px}.go strong{font-size:clamp(26px,8vw,44px)}.go span{font-size:20px}}
-
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(260px,34%)),1fr));gap:12px;margin-top:32px}
 .form label{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .3s}
 .form label:focus-within{border-color:var(--em)}
@@ -105,24 +97,25 @@
 <header class="hero">
   <div class="orb" aria-hidden="true"><img src="/globe.svg" alt=""></div>
   <h1>Muskz<span>/</span></h1>
-  <p class="lead">Mustafa Kemal Göçer. Gündüz donanım, gece web. Adana'dan.</p>
-  <div class="btns"><a class="b" href="#iletisim"><span class="dot"></span>Freelance işe açık</a><a class="b" href="/film">Filmi izle</a></div>
+  <p class="lead">Mustafa Kemal Göçer. Elektrik-elektronik mühendisi ve full-stack geliştirici.</p>
+  <div class="btns"><a class="b pri" href="#is">Projeler ↓</a><a class="b" href="#iletisim"><span class="dot"></span>Freelance işe açık</a></div>
 </header>
 
-<div id="is">
-  <section class="st"><div class="pin">
+<div id="is" class="proj"><div class="pin">
+  <section class="st">
     <div class="tx"><h2 lang="en">Ridge Axis<span>/</span></h2><p>Dammam'daki bir taahhüt firmasının sitesi. İngilizce ve Arapça.</p><div class="btns"><a class="b pri" href="/ridge-axis">Nasıl yaptım →</a><a class="b" href="https://ridgeaxis.co" target="_blank" rel="noopener">ridgeaxis.co ↗</a></div></div>
     <a class="scr" href="/ridge-axis" data-dots="/work/ridgeaxis.webp,/work/ridgeaxis-ar.webp"><img src="/work/ridgeaxis.webp" alt="Ridge Axis sitesinin ana sayfası" width="1200" height="750"></a>
-  </div></section>
-  <section class="st"><div class="pin">
+  </section>
+  <section class="st">
     <div class="tx"><h2 lang="en">FragStat<span>/</span></h2><p>CS2 oyuncuları için FACEIT istatistikleri ve yayın overlay'i.</p><div class="btns"><a class="b pri" href="/fragstat">Nasıl yaptım →</a><a class="b" href="https://faceitoverlay.vercel.app/?nickname=donk666" target="_blank" rel="noopener">Canlı dene ↗</a></div></div>
     <a class="scr" href="/fragstat" data-dots="/work/fragstat.webp"><img src="/work/fragstat.webp" alt="FragStat oyuncu sayfası: ELO, K/D ve maç grafiği" width="1200" height="750"></a>
-  </div></section>
-  <section class="st"><div class="pin">
+  </section>
+  <section class="st">
     <div class="tx"><h2 lang="en" class="tight">OpenController<span>/</span></h2><p>Oyuncu faresi ve klavyesi için açık kaynak tek ayar paneli.</p><div class="btns"><a class="b pri" href="/opencontroller">Nasıl yaptım →</a><a class="b" href="https://github.com/mustafakemalz/opencontroller" target="_blank" rel="noopener">Kodu gör ↗</a></div></div>
     <a class="scr" href="/opencontroller" data-dots="/work/opencontroller.webp,/work/opencontroller-2.webp"><img src="/work/opencontroller.webp" alt="OpenController ana ekranı: bağlı fare ve klavye" width="1200" height="750"></a>
-  </div></section>
-</div>
+  </section>
+  <div class="idx" lang="en"><button type="button">Ridge Axis</button><button type="button">FragStat</button><button type="button">OpenController</button></div>
+</div></div>
 
 <section class="wrap sec">
   <h2 class="title rv" id="diger">Diğer<span>/</span></h2>
@@ -169,13 +162,11 @@
   </div>
 </section>
 
-<nav class="wrap go" aria-label="Diğer sayfalar">
-  <a href="/setup" class="spot rv"><strong lang="en">Setup</strong><span>↗</span></a>
-  <a href="/links" class="spot rv" data-d="1"><strong lang="en">Links</strong><span>↗</span></a>
-</nav>
 
-<section id="iletisim" class="wrap sec">
-  <h2 class="title rv">Yaz <span class="clip" data-dots="/gif/klavye.jpg,/gif/klavye.mp4"><img src="/gif/klavye.jpg" alt="" width="480" height="300"></span><span class="s">/</span></h2>
+<section id="iletisim" class="wrap sec talk">
+  <div><h2 class="title rv">Yaz <span class="clip" data-dots="/gif/klavye.jpg,/gif/klavye.mp4"><img src="/gif/klavye.jpg" alt="" width="480" height="300"></span><span class="s">/</span></h2>
+    <p class="lead">Bir işin, projen ya da sorun varsa yaz.</p>
+    <div class="btns" lang="en"><a class="b" href="https://www.linkedin.com/in/mustafa-kemal-göçer-41409b255" target="_blank" rel="noopener">LinkedIn ↗</a><a class="b" href="https://github.com/mustafakemalz" target="_blank" rel="noopener">GitHub ↗</a></div></div>
   <form id="contact" class="form rv">
     <label><span>Ad</span><input type="text" name="ad" autocomplete="name" maxlength="100" required></label>
     <label><span>E-posta</span><input type="email" name="eposta" autocomplete="email" maxlength="200" required></label>

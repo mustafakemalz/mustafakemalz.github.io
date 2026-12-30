@@ -7,7 +7,7 @@
 
   list.forEach(function(box,idx){
     var urls=box.dataset.dots.split(','),small=box.classList.contains('clip'),wait=small?3200:4800,DUR=small?1.3:1.7;
-    var src=[],cur=0,seen=false,busy=false,timer=0,first=true;
+    var src=[],cur=0,seen=false,busy=false,timer=0,first=true,held=false;
     var cv=document.createElement('canvas'),g=cv.getContext('2d'),base=box.querySelector('img');
     cv.setAttribute('aria-hidden','true');box.appendChild(cv);
 
@@ -28,7 +28,10 @@
     function next(){
       clearTimeout(timer);if(!seen||busy)return;
       var to=(cur+1)%urls.length,a=load(cur),b=load(to);
-      if(box.dataset.hold==='1'||!a.ok||!b.ok){timer=setTimeout(next,400);return;}
+      // Sahne görüntüyü daha yeni kurduysa önce rahatça bakılsın, dalga sonra başlasın
+      if(box.dataset.hold==='1'){held=true;timer=setTimeout(next,300);return;}
+      if(held){held=false;timer=setTimeout(next,wait);return;}
+      if(!a.ok||!b.ok){timer=setTimeout(next,400);return;}
       if(b.video)b.el.play().catch(function(){});
       run(a,b,to);
     }
@@ -57,7 +60,7 @@
     }
     new IntersectionObserver(function(e){
       seen=e[0].isIntersecting;clearTimeout(timer);var o=src[cur];
-      if(seen){load(0);load(urls.length>1?1:0);if(o&&o.video)o.el.play().catch(function(){});timer=setTimeout(next,first?700+idx*150:wait);first=false;}
+      if(seen){load(0);load(urls.length>1?1:0);if(o&&o.video)o.el.play().catch(function(){});timer=setTimeout(next,first&&small?700+idx*150:wait);first=false;}
       else if(o&&o.video)o.el.pause();
     },{threshold:.35}).observe(box);
   });

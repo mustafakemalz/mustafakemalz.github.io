@@ -6,7 +6,7 @@
   var root=document.documentElement,orb=document.querySelector('.orb'),secs=[].slice.call(document.querySelectorAll('.st'));
   if(!orb||secs.length!==3||!window.LAND||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   root.classList.add('world');
-  var EN=root.lang==='en',cv=document.getElementById('world'),ctx=cv.getContext('2d');
+  var proj=document.querySelector('.proj'),pin=proj.querySelector('.pin'),tabs=[].slice.call(proj.querySelectorAll('.idx button')),tx=secs.map(function(e){return e.querySelector('.tx');}),cv=document.getElementById('world'),ctx=cv.getContext('2d');
   var scr=secs.map(function(s){return s.querySelector('.scr');}),D=Math.min(2,devicePixelRatio||1);
   var RAD=Math.PI/180,L=window.LAND,N=L.length/2,W=0,H=0,V=0,T=[],P=[],segs=[],i;
   var lat=new Float32Array(N),lon=new Float32Array(N),seed=new Float32Array(N),rank=new Uint16Array(N);
@@ -19,7 +19,7 @@
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
   function hash(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
   var q3=[0,0,0];
-  function proj(la,lo,la0,lo0){var cl=Math.cos(la),d=lo-lo0;q3[0]=cl*Math.sin(d);q3[1]=-(Math.cos(la0)*Math.sin(la)-Math.sin(la0)*cl*Math.cos(d));q3[2]=Math.sin(la0)*Math.sin(la)+Math.cos(la0)*cl*Math.cos(d);}
+  function ball(la,lo,la0,lo0){var cl=Math.cos(la),d=lo-lo0;q3[0]=cl*Math.sin(d);q3[1]=-(Math.cos(la0)*Math.sin(la)-Math.sin(la0)*cl*Math.cos(d));q3[2]=Math.sin(la0)*Math.sin(la)+Math.cos(la0)*cl*Math.cos(d);}
 
   // Dünyadaki sıra (kuzeyden güneye) her şeklin satır sırasına eşlenir; noktalar uçarken birbirine dolanmaz
   (function(){var o=[];for(i=0;i<N;i++)o.push(i);o.sort(function(a,b){return Math.round((lat[b]-lat[a])*30)||(lon[a]-lon[b]);});o.forEach(function(id,k){rank[id]=k;});})();
@@ -46,14 +46,16 @@
   });
 
   function layout(){
-    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;
-    segs=[];
-    secs.forEach(function(s,k){
-      V=s.firstElementChild.offsetHeight;T[k]=s.getBoundingClientRect().top+scrollY;P[k]=Math.max(1,s.offsetHeight-V);
-      if(k)segs[segs.length-1].b=T[k]-V*.08;
-      segs.push({a:T[k]+P[k]*(k?.14:.3),b:T[k]+P[k]*(k?.52:.62),A:k*2,B:k*2+1});
-      segs.push({a:T[k]+P[k]+V*.06,b:T[k]+P[k]+V,A:k*2+1,B:k*2+2});
-    });
+    var w=cv.clientWidth,h=cv.clientHeight;
+    if(w!==W||h!==H){W=w;H=h;cv.width=W*D;cv.height=H*D;} // ölçü değişmediyse tuvali silme
+
+    // Üç proje aynı sabit sahnede: her birine kaydırmanın üçte biri düşer
+    V=pin.offsetHeight;var top=proj.getBoundingClientRect().top+scrollY,q=Math.max(1,(proj.offsetHeight-V)/3);segs=[];
+    for(var k=0;k<3;k++){
+      T[k]=top+k*q;P[k]=q;
+      segs.push({a:T[k]+q*(k?.14:.24),b:T[k]+q*(k?.44:.54),A:k*2,B:k*2+1});
+      segs.push(k<2?{a:T[k]+q*.84,b:T[k]+q*1.02,A:k*2+1,B:k*2+2}:{a:T[k]+q+V*.06,b:T[k]+q+V*.9,A:5,B:6});
+    }
   }
   function resize(){if(cv.clientWidth!==W||cv.clientHeight!==H)layout();}
 
@@ -76,7 +78,7 @@
   function pose(k,i,o){
     var r,n,p,d;
     if(k===0){
-      proj(lat[i],lon[i],G.la,G.lo);o[4]=0;
+      ball(lat[i],lon[i],G.la,G.lo);o[4]=0;
       if(q3[2]<.02){o[0]=G.x+(seed[i]-.5)*G.w*1.5;o[1]=G.y+(seed[(i+7)%N]-.5)*G.w;o[2]=1.5;o[3]=0;return;}
       o[0]=G.x+q3[0]*G.R;o[1]=G.y+q3[1]*G.R;o[2]=(1+1.5*q3[2])*lerp(1,1.9,G.e);o[3]=.3+.66*q3[2];
       if(G.e>0){d=Math.hypot((o[0]-G.x)/(G.w*.66),(o[1]-G.y)/(G.h*(H>W?.62:.85)));o[3]*=lerp(1,1-seg(d,.62,1.05),G.e);}
@@ -102,7 +104,7 @@
   }
 
   function mark(p,name,al,pulse,below){
-    proj(p[0],p[1],G.la,G.lo);if(q3[2]<.08||al<=0)return;
+    ball(p[0],p[1],G.la,G.lo);if(q3[2]<.08||al<=0)return;
     var x=G.x+q3[0]*G.R,y=G.y+q3[1]*G.R;al*=seg(q3[2],.08,.3);
     ctx.globalAlpha=al*(1-pulse);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,5+pulse*24,0,7);ctx.stroke();
     ctx.globalAlpha=al;ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();
@@ -110,7 +112,7 @@
     ctx.globalAlpha=al*.75;ctx.fillRect(x+10,ty-12,w+10,18);ctx.globalAlpha=al;ctx.fillStyle='#ecefec';ctx.fillText(name,x+15,ty+2);ctx.fillStyle='#10B981';
   }
 
-  var s=-1,prev=0;
+  var s=-1,prev=0,drawn=false;
   function frame(ms){
     requestAnimationFrame(frame);
     now=ms/1000;var gap=Math.min(.25,Math.max(0,now-prev)),kf=1-Math.exp(-gap*10),i,j;prev=now;
@@ -124,7 +126,10 @@
     // Ekran görüntüsü, noktalar yerine oturunca üstlerinde belirir
     var full=-1;
     scr.forEach(function(e,k){
-      var o=seg(s,T[k]+P[k]*(k?.46:.56),T[k]+P[k]*(k?.62:.72))*(1-seg(s,T[k]+P[k]+V*.03,T[k]+P[k]+V*.16));
+      var u=(s-T[k])/P[k],o=seg(u,k?.4:.5,k?.52:.62)*(k<2?1-seg(u,.82,.9):1-seg(s,T[k]+P[k]+V*.03,T[k]+P[k]+V*.16));
+      var w=(k?seg(u,-.02,.08):1)*(k<2?1-seg(u,.88,.97):1),wt=w.toFixed(3);
+      if(tx[k]._o!==wt){tx[k]._o=wt;tx[k].style.opacity=wt;tx[k].style.visibility=w>0?'visible':'hidden';}
+      var act=(k===0||u>=0)&&(k===2||u<1);if(tabs[k]._a!==act){tabs[k]._a=act;act?tabs[k].setAttribute('aria-current','true'):tabs[k].removeAttribute('aria-current');}
       if(o===1)full=k;var v=o.toFixed(3);
       if(e._o!==v){e._o=v;e.style.opacity=v;e.style.visibility=o>0?'visible':'hidden';e.dataset.hold=o===1?'':'1';}
     });
@@ -132,6 +137,7 @@
     ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
     if(full>=0&&(t===0||t===1))return; // noktalar görüntünün altında, çizmeye gerek yok
 
+    if(!drawn){drawn=true;root.classList.add('drawn');} // ilk kareye kadar yedek dünya resmi görünür
     if(from===0){
       var ro=orb.getBoundingClientRect(),r1=R[0],e=ease(seg(s,V*.12,T[0]+P[0]*.05)),m=Math.min(ro.width,ro.height);
       var ds=((spin-MID[1]+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
@@ -167,7 +173,7 @@
       if(go>0&&on>0){
         var pts=[],om=Math.acos(Math.sin(AD[0])*Math.sin(DM[0])+Math.cos(AD[0])*Math.cos(DM[0])*Math.cos(AD[1]-DM[1]));
         for(var a=0;a<=40;a++){var u=a/40,f1=Math.sin((1-u)*om),f2=Math.sin(u*om),X=f1*Math.cos(AD[0])*Math.cos(AD[1])+f2*Math.cos(DM[0])*Math.cos(DM[1]),Y=f1*Math.cos(AD[0])*Math.sin(AD[1])+f2*Math.cos(DM[0])*Math.sin(DM[1]),Z=f1*Math.sin(AD[0])+f2*Math.sin(DM[0]);
-          proj(Math.atan2(Z,Math.hypot(X,Y)),Math.atan2(Y,X),G.la,G.lo);pts.push([G.x+q3[0]*G.R,G.y+q3[1]*G.R-Math.sin(u*Math.PI)*G.R*.07]);}
+          ball(Math.atan2(Z,Math.hypot(X,Y)),Math.atan2(Y,X),G.la,G.lo);pts.push([G.x+q3[0]*G.R,G.y+q3[1]*G.R-Math.sin(u*Math.PI)*G.R*.07]);}
         ctx.globalAlpha=on*.9;ctx.lineWidth=2;ctx.beginPath();var end=Math.floor(go*40);for(a=0;a<=end;a++)a?ctx.lineTo(pts[a][0],pts[a][1]):ctx.moveTo(pts[a][0],pts[a][1]);ctx.stroke();
         if(go===1){var pp=pts[Math.floor((now*.45%1)*40)];ctx.globalAlpha=on;ctx.fillStyle='#ecefec';ctx.beginPath();ctx.arc(pp[0],pp[1],3.5,0,7);ctx.fill();ctx.fillStyle='#10B981';}
         mark(DM,'Dammam',on*seg(go,.9,1),ph,true);
@@ -177,6 +183,7 @@
     ctx.globalAlpha=1;
   }
 
+  tabs.forEach(function(b,k){b.addEventListener('click',function(){scrollTo(0,T[k]+P[k]*.68);});});
   layout();addEventListener('resize',resize);requestAnimationFrame(frame);
   addEventListener('load',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
     layout();var h=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(h){h.scrollIntoView();s=-1;}
