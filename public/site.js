@@ -115,7 +115,7 @@
     var i=as.indexOf(e.target.closest('a'));if(i<0)return;aim(i);
     try{sessionStorage.setItem('dock',[x,w].join());}catch(_){}
   },true);
-  hub.addEventListener('click',function(e){if(new URL(hub.href).pathname===location.pathname){e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'});}});
+  hub.addEventListener('click',function(e){if(new URL(hub.href).pathname===location.pathname){e.preventDefault();if(window.lenis)window.lenis.scrollTo(0,{duration:calm?0:1.1});else scrollTo({top:0,behavior:calm?'auto':'smooth'});}});
 
   function start(){
     cur=as.findIndex(function(a){return a.hasAttribute('aria-current');});
@@ -126,4 +126,17 @@
   }
   start();addEventListener('resize',function(){on=false;aim(cur);});
   addEventListener('pageshow',function(e){if(e.persisted){on=false;aim(cur);}});
+})();
+
+// Masaüstünde tekerlek kaydırması Lenis ile yumuşar. Telefonda ve "hareketi azalt"ta tarayıcının kendi kaydırması kalır.
+(function(){
+  if(!window.Lenis||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none), (pointer: coarse)').matches)return;
+  var n=new Lenis({lerp:.08,wheelMultiplier:.95,anchors:false});window.lenis=n;
+  (function raf(t){n.raf(t);requestAnimationFrame(raf);})(performance.now());
+  // Sayfa içi bağlantılar da yumuşak kaysın; adres çubuğundaki # da güncellensin
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+    var h=a.getAttribute('href');if(h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;
+    e.preventDefault();n.scrollTo(t,{duration:1.15});history.pushState(null,'',h);
+  });
 })();

@@ -75,6 +75,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--em);outline-offset:
 /* Büyük harfli başlıkta Ş'nin çengeli ve İ'nin noktası kesilmesin */
 .title{padding:.12em 0 .2em;margin:-.12em 0 -.2em}
 
+/* Yumuşak kaydırma (Lenis, masaüstü) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
