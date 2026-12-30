@@ -6,7 +6,7 @@
 
 **Personal site of Mustafa Kemal Göçer (Muskz). Electrical & electronics engineer and full-stack developer in Adana, Turkey.**
 
-Black, white and one emerald `#10B981`. One scroll-driven film from orbit down to a circuit board, then into code.
+Black, white and one emerald `#10B981`. The home page opens with the work: three case studies with real screenshots. The scroll film now has its own page.
 
 [Live site](https://muskz.tech) · [Links](https://muskz.tech/links) · [Card](https://muskz.tech/card) · [Setup](https://muskz.tech/setup)
 
@@ -16,7 +16,7 @@ Black, white and one emerald `#10B981`. One scroll-driven film from orbit down t
 
 ## The film
 
-The home page is one long scene. As you scroll, the same set of points, the Earth's landmasses from Natural Earth data, travels through every stage. No video files are used. Each frame is drawn live on a single `<canvas>`.
+`/film` is one long scene. As you scroll, the same set of points, the Earth's landmasses from Natural Earth data, travels through every stage. No video files are used. Each frame is drawn live on a single `<canvas>`.
 
 <img src="./.github/assets/v2/film-strip.png" alt="Seven stages of the scroll film: space, Earth, Adana, grid, PCB, code, terrain" width="100%" />
 
@@ -52,7 +52,9 @@ The Lab section is about the work I do at home: homelab, IoT, smart assistants a
 
 | Route | Page |
 | --- | --- |
-| `/` | Home: the film, work, projects, lab, contact form |
+| `/` | Home: intro, three selected projects, other work, lab, contact form |
+| `/ridge-axis`, `/fragstat`, `/opencontroller` | Case studies: problem, solution, result |
+| `/film` | The scroll film |
 | `/links` | All links on one page |
 | `/card` | Digital business card. It tilts with the mouse, flips to a QR code and can be saved to contacts (`.vcf`) |
 | `/setup` | Equipment |

@@ -45,3 +45,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--em);outline-offset:
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Başlıklar bütün sayfalarda düz yazı tipiyle */
+.title,.ln strong{font-family:var(--sans)!important;font-weight:500!important;text-transform:none!important;letter-spacing:-.055em!important}
+.title{line-height:1!important}

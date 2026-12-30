@@ -260,5 +260,5 @@
       if(t){t.scrollIntoView();p=-1;}
     });
   });
-  if(hint)hint.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('kim');if(t){t.scrollIntoView();p=-1;}});
+  if(hint)hint.addEventListener('click',function(e){var t=document.getElementById('kim');if(t){e.preventDefault();t.scrollIntoView();p=-1;}});
 })();

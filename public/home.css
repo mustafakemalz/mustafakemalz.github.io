@@ -1,0 +1,91 @@
+/* Ana sayfa ve proje sayfaları: büyük düz başlıklar, satır arası klipler, koyu ve açık bölümler */
+:root{--paper:#e9ecea;--ink:#0b0d0b;--soft:#59615c}
+.nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{font-family:var(--sans);font-weight:500;font-size:clamp(38px,7.2vw,112px);line-height:1.08;letter-spacing:-.05em;text-wrap:balance}
+.hd>span{color:var(--mute)}
+.hd i{font-style:normal}
+.clip{display:inline-block;height:.84em;aspect-ratio:16/10;vertical-align:-.1em;margin:0 .06em;border-radius:.08em;overflow:hidden;background:#141714}
+.clip img{display:block;width:100%;height:100%;object-fit:cover}
+.pap{background:var(--paper);color:var(--ink);--mute:var(--soft);--line:#cdd3cf;--fg:var(--ink);--em:#08704d}
+.blk{padding:clamp(72px,12vh,140px) 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.b{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid #3a423c;border-radius:10px;font-size:16px;transition:background .25s,color .25s,border-color .25s}
+.pap .b{border-color:#9aa39d}
+.b.pri{background:var(--em);border-color:var(--em);color:#04140d;font-weight:600}
+@media(hover:hover){.b:hover{border-color:var(--em);color:var(--em)}.b.pri:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}}
+
+/* Proje kartları: kolaj kapak, altında isim ve tek cümle */
+.wks{display:grid;grid-template-columns:1fr 1fr;gap:56px 28px;margin-top:clamp(36px,6vh,64px)}
+.wk{display:block;min-width:0}
+.wk.big{grid-column:1/-1}
+.wk h3{font-weight:500;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.035em;line-height:1.2;margin-top:18px;color:var(--soft)}
+.wk p{font-size:clamp(18px,1.75vw,25px);letter-spacing:-.025em;line-height:1.28;font-weight:500;margin-top:2px;max-width:44ch;text-wrap:pretty}
+.col{display:grid;overflow:hidden;border-radius:10px;gap:0;aspect-ratio:4/3;grid-template:1fr 1fr/1fr 1fr;isolation:isolate}
+.big .col{aspect-ratio:21/10;grid-template:1fr 1fr/1.05fr 1fr}
+.col>div{position:relative;overflow:hidden;min-width:0;min-height:0}
+.col img{position:absolute;display:block;height:auto;transition:transform .8s var(--ease)}
+.col canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tall{grid-row:span 2}.wide2{grid-column:span 2}
+.t-amb{background:#f0a63c}.t-san{background:#f3e0c4}.t-nig{background:#0d1420}.t-min{background:#bfe8d5}.t-ink{background:#0b0d0b}.t-sag{background:#cfd8c4}.t-oli{background:#2c3a26}
+.fr{border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ph1,.ph2{width:39%;border-radius:22px;border:5px solid #0a0a0a;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.ph1{left:9%;top:11%}.ph2{right:9%;top:25%}
+.shl{left:8%;top:12%;width:104%}
+.shr{right:8%;top:12%;width:104%}
+.t-sag .shl{width:172%;top:16%}
+.ov{left:9%;top:50%;width:82%;translate:0 -50%;border-radius:14px}
+.stat{left:7%;top:10%;width:86%}
+@media(hover:hover){.wk:hover .col img{transform:scale(1.025)}}
+#pill{position:fixed;left:0;top:0;z-index:60;padding:13px 20px;border-radius:99px;background:rgba(11,13,11,.82);color:#ecefec;font-size:16px;letter-spacing:-.01em;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+#pill.on{opacity:1}
+
+/* Diğer işler: numaralı satırlar */
+.rows{margin-top:clamp(28px,5vh,56px);list-style:none}
+.rows li+li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:56px 1fr 190px 56px;gap:20px;align-items:center;padding:26px 0}
+.row .n{align-self:start;padding-top:10px;color:var(--mute);font-size:17px;font-variant-numeric:tabular-nums}
+.row b{display:block;font-weight:500;font-size:clamp(28px,4.4vw,64px);letter-spacing:-.045em;line-height:1.08}
+.row p{color:var(--mute);font-size:17px;margin-top:8px;max-width:56ch;text-wrap:pretty}
+.row canvas{width:190px;height:96px;display:block}
+.circ{width:56px;height:56px;border:1px solid #3a423c;border-radius:50%;display:grid;place-items:center;font-size:18px;transition:background .25s,color .25s,border-color .25s}
+@media(hover:hover){a.row:hover .circ{background:var(--em);border-color:var(--em);color:#04140d}}
+
+/* Proje sayfası */
+.top{padding:clamp(48px,9vh,110px) 0 clamp(36px,6vh,64px)}
+.top .lead{margin-top:24px;max-width:34ch}
+.top .btns{margin-top:28px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);margin-top:clamp(36px,6vh,64px);padding-top:20px}
+.meta dt{color:var(--mute);font-size:15px}.meta dd{font-size:18px;letter-spacing:-.015em;margin-top:2px}
+.shot{display:block;width:100%;height:auto;border-radius:10px}
+.sp{display:grid;grid-template-columns:1fr 1.6fr;gap:24px clamp(28px,5vw,88px)}
+.sp+.sp{margin-top:clamp(48px,8vh,96px)}
+.sp h2{font-weight:500;font-size:clamp(28px,3.6vw,52px);letter-spacing:-.045em;line-height:1.1}
+.sp p{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:60ch;text-wrap:pretty}
+.sp p+p,.sp p+dl,.sp dl+p{margin-top:20px}
+.dec>div{padding:20px 0;border-top:1px solid var(--line)}
+.dec>div:last-child{padding-bottom:0}
+.dec dt{font-size:clamp(20px,1.8vw,25px);font-weight:500;letter-spacing:-.03em}
+.dec dd{margin-top:6px;font-size:18px;line-height:1.5;color:var(--soft);max-width:60ch;text-wrap:pretty}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:clamp(40px,7vh,80px);align-items:start}
+.code{margin-top:clamp(40px,7vh,80px);background:var(--ink);color:#ecefec;border-radius:10px;padding:clamp(18px,2.4vw,34px);overflow-x:auto;font-family:var(--mono);font-size:clamp(13px,1.2vw,16px);line-height:1.7;tab-size:2}
+.code u{text-decoration:none;color:#8b938d}
+.cap2{color:var(--soft);font-size:15px;margin-top:12px}
+.stage2{background:#bfe8d5;border-radius:10px;padding:9% 12%}
+.stage2 img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.nx{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.nx:hover .hd{color:var(--em)}
+.nx small{display:block;font-size:17px;color:var(--mute);margin-bottom:6px}
+
+@media(max-width:760px){
+.wks{grid-template-columns:1fr;gap:40px}
+.big .col,.col{aspect-ratio:1/1}
+.big .col{grid-template:1.35fr 1fr/1fr 1fr}
+.big .col .tall{grid-row:auto;grid-column:1/-1}
+.big .ph1,.big .ph2{width:36%;border-width:4px;border-radius:18px}
+.row{grid-template-columns:28px 1fr 44px;gap:12px;padding:20px 0}
+.row .n{padding-top:4px;font-size:15px}
+.row canvas{grid-column:2;grid-row:2;width:100%;max-width:200px;height:84px}
+.circ{width:44px;height:44px;grid-column:3;grid-row:1;align-self:start}
+.meta{grid-template-columns:1fr;gap:14px}
+.sp,.two{grid-template-columns:1fr}
+}
