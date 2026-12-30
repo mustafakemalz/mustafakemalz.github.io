@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070807">
+<meta name="theme-color" content="#0b1a27">
 <!-- /og -->
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -33,21 +33,21 @@ main{padding-top:6vh}
 .gm p.mute{font-size:15px;max-width:52ch}
 .board{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bd-edge{fill:#0b0d0b;stroke:#232823;stroke-width:.04}
-.bd-dot{fill:#232823}
-.tr{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.26;stroke:#ecefec;opacity:.85}
+.bd-edge{fill:#122636;stroke:#2d485c;stroke-width:.04}
+.bd-dot{fill:#2d485c}
+.tr{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.26;stroke:#eaf1f5;opacity:.85}
 .tr.ok{stroke:var(--em);opacity:1}
-.pad{fill:#0b0d0b;stroke:#4a564c;stroke-width:.06}
-.pad.ok{stroke:var(--em);fill:#062a1d}
-.net{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.2px;fill:#9aa39c;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pad.ok+.net{fill:#ecefec}
+.pad{fill:#122636;stroke:#54707f;stroke-width:.06}
+.pad.ok{stroke:var(--em);fill:#3a1a08}
+.net{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.2px;fill:#b9c7d1;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pad.ok+.net{fill:#eaf1f5}
 .gm-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .stat{display:flex;gap:22px;font-family:var(--mono);font-size:13px;color:var(--mute)}
 .stat b{display:block;color:var(--fg);font-size:20px;font-weight:500}
 .btn{font:inherit;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .btn[hidden]{display:none}
-@media(hover:hover){.btn:hover{background:var(--em);color:#04140d;border-color:var(--em)}}
-.btn:active,.btn:focus-visible{background:var(--em);color:#04140d;border-color:var(--em);outline:none}
+@media(hover:hover){.btn:hover{background:var(--em);color:#210e04;border-color:var(--em)}}
+.btn:active,.btn:focus-visible{background:var(--em);color:#210e04;border-color:var(--em);outline:none}
 .won{font-family:var(--mono);font-size:14px;color:var(--em);min-height:1.5em}
 .term{font-family:var(--mono);font-size:14px;line-height:1.85;padding:24px;min-height:420px;max-height:80vh;overflow:auto;cursor:text}
 .term .bar{display:flex;gap:8px;margin:-8px 0 20px}
@@ -66,11 +66,11 @@ main{padding-top:6vh}
 <body>
 <nav class="nav solo"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/">Çık</a></span><a class="lang" href="/en/easteregg" hreflang="en" lang="en" data-lang>EN</a></nav>
 <main class="wrap">
-  <h1 class="title" style="animation:up .9s var(--ease) both">Buldun<span>.</span></h1>
+  <h1 class="title" style="animation:up .9s var(--ease) both">Buldun</h1>
   <div class="egg">
     <section class="panel gm" id="game" aria-label="Netleri bağla oyunu">
       <div class="gm-top"><span>Kart <b id="lvl">1</b> / 3</span><span>En iyi <b id="best">—</b></span></div>
-      <h2>Netleri bağla<span>/</span></h2>
+      <h2>Netleri bağla</h2>
       <p class="mute">Aynı isimli iki pad'i bir yolla birleştir. Yollar birbirini kesemez. Bir pad'den sürüklemeye başla.</p>
       <div class="board" id="board"><svg id="svg" aria-hidden="true"></svg></div>
       <p class="won" id="won" aria-live="polite"></p>

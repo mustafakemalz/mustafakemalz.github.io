@@ -20,7 +20,7 @@
         var y=-.6+.2*Math.sin(x*1.6+wz*.9+now*.3)*Math.cos(wz*.35-now*.12)+.07*Math.sin(x*5+wz*2);
         var sx=W/2+x/zd*W*.42,sy=H*.5-y/zd*H*.7;if(sx<-4||sx>W+4)continue;
         var a=fade*Math.min(1,1.3/zd)*.5,s=Math.max(1,2.2/zd);
-        g.fillStyle=y>-.42&&(c*7+r*3)%9===0?'rgba(16,185,129,'+Math.min(1,a*2).toFixed(2)+')':'rgba(236,239,236,'+a.toFixed(2)+')';
+        g.fillStyle=y>-.42&&(c*7+r*3)%9===0?'rgba(255,122,61,'+Math.min(1,a*2).toFixed(2)+')':'rgba(201,224,238,'+a.toFixed(2)+')';
         g.fillRect(sx-s/2,sy-s/2,s,s);
       }
     }

@@ -6,7 +6,7 @@
 
 **Personal site of Mustafa Kemal Göçer (Muskz). Electrical & electronics engineer and full-stack developer in Adana, Turkey.**
 
-Black, white and one emerald `#10B981`. On the home page the dotted Earth leads to the work: its points fly from Adana to Dammam, build a real project screenshot, scatter into a crosshair, then into a 61-key keyboard. The longer scroll film has its own page.
+Night-ocean blue `#0B1A27` and one beanie orange `#FF7A3D`. The home page opens with a draggable dotted Earth and a line from Adana to a client in Dammam, then three projects in panels that widen when you point at them. The longer scroll film has its own page.
 
 [Live site](https://muskz.tech) · [Links](https://muskz.tech/links) · [Card](https://muskz.tech/card) · [Setup](https://muskz.tech/setup)
 
@@ -48,8 +48,6 @@ The Lab section is about the work I do at home: homelab, IoT, smart assistants a
 
 ## Pages
 
-<img src="./.github/assets/v2/sitemap.png" alt="Site map: home, links, card, setup, easteregg, 404" width="100%" />
-
 | Route | Page |
 | --- | --- |
 | `/` | Home: intro, three selected projects, other work, lab, contact form |
@@ -64,7 +62,7 @@ The Lab section is about the work I do at home: homelab, IoT, smart assistants a
 ## Stack
 
 - Plain HTML, CSS and JavaScript, with no framework
-- Canvas 2D for the film, the board and the project screens; Three.js r128 (loaded on demand) for the two Lab scenes
+- Canvas 2D for the globe and the film; Three.js r128 (loaded on demand) for the two Lab scenes
 - Supabase for the contact form (insert-only table, locked with row-level security)
 - Python + Tailscale Funnel for the homelab status endpoint
 - Built with Vite and deployed by Vercel on every push to `main`

@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070807">
+<meta name="theme-color" content="#0b1a27">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/shared.css">
@@ -30,8 +30,8 @@
 .film-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #film-cv{display:none;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
 .film-on #film-cv{display:block}
-.cap{--edge:max(var(--gut),calc((100vw - 1368px)/2));position:absolute;visibility:hidden;opacity:0;will-change:opacity,transform}
-.cap::before{content:"";position:absolute;inset:-22% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(7,8,7,.88),rgba(7,8,7,.6) 55%,transparent)}
+.cap{--edge:max(var(--gut),0px);position:absolute;visibility:hidden;opacity:0;will-change:opacity,transform}
+.cap::before{content:"";position:absolute;inset:-22% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(11,26,39,.88),rgba(11,26,39,.6) 55%,transparent)}
 .c-l{left:var(--edge);bottom:12vh}
 .c-r{right:var(--edge);bottom:12vh;text-align:right}
 .c-text{max-width:min(620px,90vw)}
@@ -40,18 +40,18 @@
 .big{font-family:var(--mono);font-size:clamp(56px,12vw,180px);line-height:.88;letter-spacing:-.06em;font-weight:700;text-transform:uppercase}
 .big.mid{font-size:1em}
 .big.em{word-spacing:-.3em}
-.c-text::before{background:radial-gradient(closest-side,rgba(7,8,7,.96),rgba(7,8,7,.86) 65%,transparent)}
+.c-text::before{background:radial-gradient(closest-side,rgba(11,26,39,.96),rgba(11,26,39,.86) 65%,transparent)}
 .big span,.big.em{color:var(--em)}
 .sub{margin-top:20px;font-size:clamp(18px,2vw,24px);line-height:1.35}
 .c-r .sub{margin-left:auto;max-width:30ch}
 .sub.mono{font-family:var(--mono);font-size:14px;color:var(--mute)}
 .say{font-size:clamp(24px,3vw,40px);line-height:1.18;letter-spacing:-.025em;text-wrap:pretty}
 .say em{font-style:normal;color:var(--em)}
-#film-skip{position:absolute;right:max(var(--gut),calc((100vw - 1368px)/2));bottom:24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mute);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(7,8,7,.8);transition:opacity .4s,color .3s,border-color .3s}
+#film-skip{position:absolute;right:max(var(--gut),0px);bottom:24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mute);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(11,26,39,.8);transition:opacity .4s,color .3s,border-color .3s}
 #film-skip:hover{color:var(--em);border-color:var(--em)}
 .film-line{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
 #film-bar{height:100%;background:var(--em);transform-origin:left;transform:scaleX(0)}
-@media(max-height:560px){.cap .big{font-size:min(12vw,27vh)}.c-board .big{font-size:min(7.5vw,20vh)}.c-text::before,.c-code::before{inset:-40px -32px;background:linear-gradient(transparent,rgba(7,8,7,.93) 25%,rgba(7,8,7,.93) 78%,transparent)}.c-l,.c-r{bottom:9vh}.c-r{bottom:20vh}.c-board{bottom:auto}.c-end{bottom:auto;top:30vh}.sub{margin-top:10px}#film-skip{bottom:12px}}
+@media(max-height:560px){.cap .big{font-size:min(12vw,27vh)}.c-board .big{font-size:min(7.5vw,20vh)}.c-text::before,.c-code::before{inset:-40px -32px;background:linear-gradient(transparent,rgba(11,26,39,.93) 25%,rgba(11,26,39,.93) 78%,transparent)}.c-l,.c-r{bottom:9vh}.c-r{bottom:20vh}.c-board{bottom:auto}.c-end{bottom:auto;top:30vh}.sub{margin-top:10px}#film-skip{bottom:12px}}
 @media(max-width:760px) and (orientation:portrait){
 #film{height:500vh}
 .c-l,.c-r{bottom:calc(var(--dock) + 76px)}
@@ -60,7 +60,7 @@
 .big{font-size:clamp(56px,19vw,120px)}
 .sub{margin-top:14px}
 .say{font-size:clamp(23px,6.4vw,32px)}
-.c-text::before,.c-code::before{inset:-56px -40px;background:linear-gradient(transparent,rgba(7,8,7,.93) 22%,rgba(7,8,7,.93) 80%,transparent)}
+.c-text::before,.c-code::before{inset:-56px -40px;background:linear-gradient(transparent,rgba(11,26,39,.93) 22%,rgba(11,26,39,.93) 80%,transparent)}
 #film-skip{bottom:calc(var(--dock) + 12px)}
 .film-line{display:none}
 }
@@ -82,7 +82,7 @@
       <div class="film-line"><div id="film-bar"></div></div>
     </div>
   </div>
-  <div id="hero-static" style="max-width:1400px;margin:0 auto;padding:14vh var(--gut) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:center">
+  <div id="hero-static" style="max-width:none;margin:0 auto;padding:14vh var(--gut) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:center">
     <div style="animation:up .9s cubic-bezier(.2,.7,.2,1) both">
       <h1 style="font-family:var(--mono);font-size:clamp(60px,13.5vw,190px);line-height:.85;letter-spacing:-.06em;font-weight:700;text-transform:uppercase">Muskz<span style="color:var(--em)">/</span></h1>
       <p style="margin-top:28px;font-size:clamp(18px,2vw,24px);max-width:26ch;line-height:1.35">Mustafa Kemal Göçer. Full-stack geliştirici ve elektronik mühendisi.</p>
@@ -92,7 +92,7 @@
         <img src="/globe.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%">
         <div style="position:absolute;left:53.4%;top:38%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--em);box-shadow:0 0 0 8px var(--emd);animation:pulse 3s ease-in-out infinite"></div>
       </div>
-      <div style="position:absolute;left:58%;top:30%;font-family:var(--mono);font-size:12px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);background:rgba(15,17,15,.9);border-radius:6px;pointer-events:none;transition:opacity .4s;white-space:nowrap">ADANA, TR<br><span style="color:var(--mute)">37.00°N 35.32°E</span></div>
+      <div style="position:absolute;left:58%;top:30%;font-family:var(--mono);font-size:12px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);background:rgba(18,38,54,.9);border-radius:6px;pointer-events:none;transition:opacity .4s;white-space:nowrap">ADANA, TR<br><span style="color:var(--mute)">37.00°N 35.32°E</span></div>
     </div>
   </div>
 </main>

@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070807">
+<meta name="theme-color" content="#0b1a27">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/shared.css">
@@ -23,43 +23,16 @@
 <link rel="alternate" hreflang="tr" href="https://muskz.tech/">
 <link rel="alternate" hreflang="en" href="https://muskz.tech/en">
 <style>
-.nav{position:fixed;left:0;right:0}
-.sec{padding-top:clamp(72px,11vh,120px)}
-@media(max-width:760px){.sec{padding-top:76px}}
-.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:32px}
-.node{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
-.node svg{width:64px;height:64px;color:var(--mute);transition:color .4s}
-.node:hover svg{color:var(--em)}
-.node svg .d{stroke-dasharray:4 4;animation:dash 1.6s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-16}}
-.node b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;margin-top:28px}
-.node p{color:var(--mute);font-size:15px;margin-top:8px;max-width:30ch}
-@media(max-width:760px){
-.lab{grid-template-columns:1fr;gap:0;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-.node{min-height:0;flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:16px;padding:18px;background:none;border:0;border-radius:0}
-.node+.node{border-top:1px solid var(--line)}
-.node svg{flex:none;width:40px;height:40px;color:var(--em)}
-.node b{margin:0;font-size:18px}
-.node p{margin-top:4px;max-width:none}
-}
-
-/* İkonların çizimi kutularının içinde farklı yerden başlıyor; hepsi aynı hizaya çekilir */
-.node{justify-content:flex-start;gap:40px;min-height:0}
-.node b{margin-top:0}
-.node svg{margin-left:-8px}.node:nth-child(2) svg{margin-left:-14px}.node:nth-child(n+3) svg{margin-left:-10px}
-@media(max-width:760px){.node{gap:16px}.node:nth-child(n) svg{margin-left:-6px}}
-.lab3d{display:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-top:12px}
-.has3d .lab3d{display:grid}
-.lab3d figure{position:relative;margin:0;height:clamp(360px,46vw,520px);overflow:hidden;touch-action:pan-y}
-.lab3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lab3d figcaption{position:absolute;left:24px;bottom:20px;right:24px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
-.lab3d figcaption b{font-size:22px;font-weight:500;letter-spacing:-.02em}
-.lab3d figcaption .mute{font-size:15px}
+.nav{position:absolute;left:0;right:0;background:none}
+.sec{padding-top:clamp(80px,13vh,160px)}
+.labrow figcaption{position:absolute;left:24px;bottom:20px;right:24px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.labrow figcaption b{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.labrow figcaption .mute{font-size:15px}
 .l3-tag{position:absolute;left:0;top:0;translate:-50% -100%;font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap;pointer-events:none;transition:color .3s;opacity:.55}
 .l3-tag.on{color:var(--em);opacity:1}
 .l3-tag.hub{font-size:13px}
 #home3d .l3-tag{opacity:0;transition:opacity .3s}#home3d .l3-tag.on{opacity:1}
-@media(max-width:760px){.lab3d figure{height:340px}.lab3d figcaption{left:18px;bottom:16px}#nico3d .l3-tag:not(.on){opacity:0}#labpanel{padding:18px!important}.lp-grid{grid-template-columns:1fr 1fr!important}}
+
 .lp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:10px;vertical-align:1px;opacity:.5}
 #labpanel[data-state="on"] .lp-dot{background:var(--em);opacity:1;animation:pulse 2.4s infinite}
 .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;padding:20px 0}
@@ -83,7 +56,7 @@
 .form .full{grid-column:1/-1}
 .form .hp{position:absolute;left:-9999px}
 .form .row{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.form button{background:var(--em);color:#04140d;border:0;border-radius:10px;padding:18px 28px;font-family:var(--mono);font-size:14px;text-transform:uppercase;font-weight:600;cursor:pointer;transition:filter .3s}
+.form button{background:var(--em);color:#210e04;border:0;border-radius:10px;padding:18px 28px;font-family:var(--mono);font-size:14px;text-transform:uppercase;font-weight:600;cursor:pointer;transition:filter .3s}
 .form button:hover{filter:brightness(1.12)}
 .form button:disabled{opacity:.5;cursor:wait}
 #form-status{font-family:var(--mono);font-size:13px;color:var(--mute)}
@@ -92,7 +65,6 @@
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<canvas id="world" aria-hidden="true"></canvas>
 <nav class="nav"><a href="/">muskz<span style="color:var(--em)">.</span>tech</a><span class="clock" data-clock>Adana</span><span class="menu"><a href="#is">İş</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="#iletisim">İletişim</a></span><a class="lang" href="/en" hreflang="en" lang="en" data-lang>EN</a></nav>
 <header class="hero">
   <div class="orb" aria-hidden="true"><img src="/globe.svg" alt=""></div>
@@ -101,52 +73,46 @@
   <div class="btns"><a class="b pri" href="#is">Projeler ↓</a><a class="b" href="#iletisim"><span class="dot"></span>Freelance işe açık</a></div>
 </header>
 
-<div id="is" class="proj"><div class="pin">
-  <section class="st">
-    <div class="tx"><h2 lang="en">Ridge Axis<span>/</span></h2><p>Dammam'daki bir taahhüt firmasının sitesi. İngilizce ve Arapça.</p><div class="btns"><a class="b pri" href="/ridge-axis">Nasıl yaptım →</a><a class="b" href="https://ridgeaxis.co" target="_blank" rel="noopener">ridgeaxis.co ↗</a></div></div>
-    <a class="scr" href="/ridge-axis" data-dots="/work/ridgeaxis.webp,/work/ridgeaxis-ar.webp"><img src="/work/ridgeaxis.webp" alt="Ridge Axis sitesinin ana sayfası" width="1200" height="750"></a>
-  </section>
-  <section class="st">
-    <div class="tx"><h2 lang="en">FragStat<span>/</span></h2><p>CS2 oyuncuları için FACEIT istatistikleri ve yayın overlay'i.</p><div class="btns"><a class="b pri" href="/fragstat">Nasıl yaptım →</a><a class="b" href="https://faceitoverlay.vercel.app/?nickname=donk666" target="_blank" rel="noopener">Canlı dene ↗</a></div></div>
-    <a class="scr" href="/fragstat" data-dots="/work/fragstat.webp"><img src="/work/fragstat.webp" alt="FragStat oyuncu sayfası: ELO, K/D ve maç grafiği" width="1200" height="750"></a>
-  </section>
-  <section class="st">
-    <div class="tx"><h2 lang="en" class="tight">OpenController<span>/</span></h2><p>Oyuncu faresi ve klavyesi için açık kaynak tek ayar paneli.</p><div class="btns"><a class="b pri" href="/opencontroller">Nasıl yaptım →</a><a class="b" href="https://github.com/mustafakemalz/opencontroller" target="_blank" rel="noopener">Kodu gör ↗</a></div></div>
-    <a class="scr" href="/opencontroller" data-dots="/work/opencontroller.webp,/work/opencontroller-2.webp"><img src="/work/opencontroller.webp" alt="OpenController ana ekranı: bağlı fare ve klavye" width="1200" height="750"></a>
-  </section>
-  <div class="idx" lang="en"><button type="button">Ridge Axis</button><button type="button">FragStat</button><button type="button">OpenController</button></div>
-</div></div>
-
-<section class="wrap sec">
-  <h2 class="title rv" id="diger">Diğer<span>/</span></h2>
-  <div class="bento">
-    <a class="card spot rv" href="https://github.com/mustafakemalz/spiderman-remastered-turkce-yama" target="_blank" rel="noopener"><canvas data-work="web" aria-hidden="true"></canvas><h3 lang="en">Spider-Man TR<span class="go-out" aria-hidden="true">↗</span></h3><p>Marvel's Spider-Man Remastered için Türkçe yama kurucusu. DLL enjekte etmez, oyunun kendi dil dosyalarıyla çalışır.</p></a>
-    <article class="card spot rv"><canvas data-work="code" aria-hidden="true"></canvas><h3>Envanter Sistemi</h3><p>Bir müşteri için barkodlu stok ve envanter yönetim sistemi. İlk büyük freelance işim.</p></article>
-    <article class="card spot rv"><canvas data-work="clip" aria-hidden="true"></canvas><h3 lang="en">ClipHunt</h3><p>Kick sohbetindeki yoğunluktan öne çıkan anları bulup dikey klip üretir. Geliştiriliyor.</p></article>
-  </div>
+<section id="is" class="fan">
+  <article class="fp on"><button class="fh" type="button" aria-expanded="true" aria-label="Ridge Axis" lang="en"></button><div class="fi">
+    <img src="/work/ridgeaxis.webp" alt="Ridge Axis sitesinin ana sayfası" width="1600" height="1000">
+    <div class="fb"><h2 lang="en">Ridge Axis</h2><div class="fd"><p>Dammam'daki bir taahhüt firmasının sitesi. İngilizce ve Arapça.</p><div class="num"><div><b>3 gün</b><span>başından yayına</span></div></div><div class="btns"><a class="b pri" href="/ridge-axis">Nasıl yaptım →</a><a class="b" href="https://ridgeaxis.co" target="_blank" rel="noopener">ridgeaxis.co ↗</a></div></div></div>
+  </div></article>
+  <article class="fp"><button class="fh" type="button" aria-expanded="false" aria-label="FragStat" lang="en"></button><div class="fi">
+    <img src="/work/fragstat.webp" alt="FragStat oyuncu sayfası: ELO, K/D ve maç grafiği" width="1600" height="1000">
+    <div class="fb"><h2 lang="en">FragStat</h2><div class="fd"><p>CS2 oyuncuları için FACEIT istatistikleri ve yayın overlay'i.</p><div class="num"><div><b>10.000+</b><span>kullanıcı</span></div><div><b>50+</b><span>yayıncı</span></div></div><div class="btns"><a class="b pri" href="/fragstat">Nasıl yaptım →</a><a class="b" href="https://faceitoverlay.vercel.app/?nickname=donk666" target="_blank" rel="noopener">Canlı dene ↗</a></div></div></div>
+  </div></article>
+  <article class="fp"><button class="fh" type="button" aria-expanded="false" aria-label="OpenController" lang="en"></button><div class="fi">
+    <img src="/work/opencontroller.webp" alt="OpenController ana ekranı: bağlı fare ve klavye" width="1600" height="1000">
+    <div class="fb"><h2 lang="en">OpenController</h2><div class="fd"><p>Oyuncu faresi ve klavyesi için açık kaynak tek ayar paneli.</p><div class="num"><div><b>MIT</b><span>açık kaynak</span></div></div><div class="btns"><a class="b pri" href="/opencontroller">Nasıl yaptım →</a><a class="b" href="https://github.com/mustafakemalz/opencontroller" target="_blank" rel="noopener">Kodu gör ↗</a></div></div></div>
+  </div></article>
+</section>
+<section class="wrap more" aria-label="Diğer işler">
+  <a href="https://github.com/mustafakemalz/spiderman-remastered-turkce-yama" target="_blank" rel="noopener"><h3 lang="en">Spider-Man TR<span aria-hidden="true">↗</span></h3><p>Marvel's Spider-Man Remastered için Türkçe yama kurucusu. DLL enjekte etmez, oyunun kendi dil dosyalarıyla çalışır.</p></a>
+  <article><h3>Envanter Sistemi</h3><p>Bir müşteri için barkodlu stok ve envanter yönetim sistemi. İlk büyük freelance işim.</p></article>
+  <article><h3 lang="en">ClipHunt</h3><p>Kick sohbetindeki yoğunluktan öne çıkan anları bulup dikey klip üretir. Geliştiriliyor.</p></article>
 </section>
 
 <section id="kim" class="wrap sec">
-  <h2 class="duo rv">Mustafa <span class="clip" data-dots="/gif/ben-1.jpg,/gif/ben-2.jpg,/gif/ben-3.jpg"><img src="/gif/ben-1.jpg" alt="" width="480" height="300"></span><br><span>Kemal Göçer</span></h2>
+  <h2 class="name">Mustafa<span class="me" aria-hidden="true"><i><img src="/gif/ben.webp" alt="" width="800" height="700"></i></span><br>Kemal Göçer</h2>
   <div class="who">
-    <div><p class="lead">Gündüz Elman Otomasyon'da Ar-Ge tarafında donanım ve gömülü yazılım geliştiriyorum. Akşamları <span class="clip" data-dots="/gif/kod.jpg,/gif/kod.mp4"><img src="/gif/kod.jpg" alt="" width="480" height="300"></span> <em>full-stack web</em> ve masaüstü uygulamaları yapıyorum.</p>
+    <div><p class="lead">Gündüz Elman Otomasyon'da Ar-Ge tarafında donanım ve gömülü yazılım geliştiriyorum. Akşamları <span class="clip" aria-hidden="true"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/kod.jpg"><img src="/gif/kod.webp" alt="" width="400" height="250"></picture></span> <em>full-stack web</em> ve masaüstü uygulamaları yapıyorum.</p>
     <p class="use">React, Next.js, TypeScript, Node.js, Supabase, PostgreSQL, Electron, Tauri, ESP32, STM32, Raspberry Pi, Altium</p></div>
     <ul><li><span>Elman Otomasyon</span><span class="mute">Ar-Ge yazılım ve otomasyon</span></li><li><span>Statu.co</span><span class="mute">Front-end, Web3 arayüzleri</span></li><li><span>ISKAR Teknoloji</span><span class="mute">Ar-Ge stajı, PCB tasarımı</span></li><li><span>Çukurova Üniversitesi</span><span class="mute">Elektrik-Elektronik Mühendisliği</span></li></ul>
   </div>
 </section>
 
 <section id="lab" class="wrap sec">
-  <h2 class="duo rv">Evdeki lab<br><span>7/24 <span class="clip" data-dots="/gif/masa-1.jpg,/gif/masa-3.jpg,/gif/masa-2.jpg"><img src="/gif/masa-1.jpg" alt="" width="480" height="300"></span> açık</span></h2>
+  <h2 class="h">Evdeki lab 7/24 <span class="clip" aria-hidden="true"><img class="pan" src="/gif/masa.jpg" alt="" width="600" height="375"></span> açık</h2>
   <div class="lab">
-    <div class="node spot rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="12" width="48" height="14" rx="2"/><rect x="8" y="34" width="48" height="14" rx="2"/><circle cx="16" cy="19" r="2" fill="currentColor"/><circle cx="16" cy="41" r="2" fill="currentColor"/><path class="d" d="M32 26v8"/></svg><div><b>Homelab</b><p>Evdeki ThinkCentre'da botlar, veritabanları ve 7/24 çalışan kişisel asistanım duruyor.</p></div></div>
-    <div class="node spot rv" data-d="1"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="22" y="22" width="20" height="20" rx="2"/><path d="M27 22v-8M37 22v-8M27 42v8M37 42v8M22 27h-8M22 37h-8M42 27h8M42 37h8"/><path class="d" d="M50 14l6-6"/></svg><div><b>IoT</b><p>ESP32 ve Raspberry Pi ile sensörleri ağa bağlayıp deniyorum.</p></div></div>
-    <div class="node spot rv" data-d="2"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="44" height="30" rx="4"/><path d="M22 44l-4 8 12-8"/><path class="d" d="M20 26h24M20 33h14"/></svg><div><b>Akıllı asistanlar</b><p>Kendi notlarım ve araçlarımla çalışan kişisel asistanlar yapıyorum.</p></div></div>
-    <div class="node spot rv" data-d="3"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 30L32 12l22 18v22H10z"/><rect x="26" y="36" width="12" height="16"/><path class="d" d="M44 8a10 10 0 0 1 10 10"/></svg><div><b>Akıllı ev</b><p>Evdeki cihazları tek bir yerden yöneten sistemler geliştiriyorum.</p></div></div>
+    <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="12" width="48" height="14" rx="2"/><rect x="8" y="34" width="48" height="14" rx="2"/><circle cx="16" cy="19" r="2" fill="currentColor"/><circle cx="16" cy="41" r="2" fill="currentColor"/><path class="d" d="M32 26v8"/></svg><div><b>Homelab</b><p>Evdeki ThinkCentre'da botlar, veritabanları ve 7/24 çalışan kişisel asistanım duruyor.</p></div></div>
+    <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="22" y="22" width="20" height="20" rx="2"/><path d="M27 22v-8M37 22v-8M27 42v8M37 42v8M22 27h-8M22 37h-8M42 27h8M42 37h8"/><path class="d" d="M50 14l6-6"/></svg><div><b>IoT</b><p>ESP32 ve Raspberry Pi ile sensörleri ağa bağlayıp deniyorum.</p></div></div>
+    <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="44" height="30" rx="4"/><path d="M22 44l-4 8 12-8"/><path class="d" d="M20 26h24M20 33h14"/></svg><div><b>Akıllı asistanlar</b><p>Kendi notlarım ve araçlarımla çalışan kişisel asistanlar yapıyorum.</p></div></div>
+    <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 30L32 12l22 18v22H10z"/><rect x="26" y="36" width="12" height="16"/><path class="d" d="M44 8a10 10 0 0 1 10 10"/></svg><div><b>Akıllı ev</b><p>Evdeki cihazları tek bir yerden yöneten sistemler geliştiriyorum.</p></div></div>
   </div>
-  <div class="lab3d">
+  <div class="labrow">
     <figure id="home3d" class="panel rv"><canvas aria-hidden="true"></canvas><figcaption><b>Akıllı ev</b><span class="mute" data-home>Salon · Işıklar ve hareket sensörü</span></figcaption></figure>
     <figure id="nico3d" class="panel rv" data-d="1"><canvas aria-hidden="true"></canvas><figcaption><b>Nico</b><span class="mute">Asistanım ve konuştuğu cihazlar</span></figcaption></figure>
-  </div>
   <div id="labpanel" class="panel rv" data-state="off" style="margin-top:12px;padding:24px;font-family:var(--mono);font-size:13px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px">
       <span style="font-size:15px;letter-spacing:.02em"><i class="lp-dot"></i><span data-lp="host">thinkcentre</span></span>
@@ -160,28 +126,26 @@
     </div>
     <ul class="lp-svc" data-lp="services"></ul>
   </div>
+  </div>
 </section>
 
-
-<section id="iletisim" class="wrap sec talk">
-  <div><h2 class="title rv">Yaz <span class="clip" data-dots="/gif/klavye.jpg,/gif/klavye.mp4"><img src="/gif/klavye.jpg" alt="" width="480" height="300"></span><span class="s">/</span></h2>
+<section id="iletisim" class="talk"><div class="wrap in">
+  <div><h2 class="h">Yaz <span class="clip" aria-hidden="true"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/klavye.jpg"><img src="/gif/klavye.webp" alt="" width="400" height="250"></picture></span></h2>
     <p class="lead">Bir işin, projen ya da sorun varsa yaz.</p>
     <div class="btns" lang="en"><a class="b" href="https://www.linkedin.com/in/mustafa-kemal-göçer-41409b255" target="_blank" rel="noopener">LinkedIn ↗</a><a class="b" href="https://github.com/mustafakemalz" target="_blank" rel="noopener">GitHub ↗</a></div></div>
-  <form id="contact" class="form rv">
+  <form id="contact" class="form">
     <label><span>Ad</span><input type="text" name="ad" autocomplete="name" maxlength="100" required></label>
     <label><span>E-posta</span><input type="email" name="eposta" autocomplete="email" maxlength="200" required></label>
     <label class="full"><span>Proje</span><textarea name="mesaj" maxlength="4000" required></textarea></label>
     <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row"><button type="submit">Gönder →</button><p id="form-status" role="status"></p></div>
   </form>
-</section>
+</div></section>
 
 <footer class="foot"><span>© 2026 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
 <script src="/land.js"></script>
 <script src="/site.js"></script>
-<script src="/world.js"></script>
-<script src="/dots.js"></script>
-<script src="/works.js"></script>
+<script src="/home.js"></script>
 <script src="/lab.js"></script>
 <script src="/lab3d.js"></script>
 <script src="/schema.js"></script>
