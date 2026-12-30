@@ -5,8 +5,8 @@
 @font-face{font-family:"JetBrains Mono Variable";font-style:normal;font-display:swap;font-weight:100 800;src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Bricolage Grotesque Variable";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:"Bricolage Grotesque Variable";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--head:"Bricolage Grotesque Variable","Inter Variable",sans-serif;--ink:#210e04;--mono:"JetBrains Mono Variable",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:"Inter Variable","Helvetica Neue",ui-sans-serif,system-ui,sans-serif;--mute:#93a7b5}
-:root:root[data-theme],:root:root:not([data-theme]){--mute:#93a7b5}
+:root{--emt:#609ce4;--head:"Bricolage Grotesque Variable","Inter Variable",sans-serif;--ink:#ffffff;--mono:"JetBrains Mono Variable",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:"Inter Variable","Helvetica Neue",ui-sans-serif,system-ui,sans-serif;--mute:#a3a3a3}
+:root:root[data-theme],:root:root:not([data-theme]){--mute:#a3a3a3}
 
 :root{--gut:max(16px,3.6vw,env(safe-area-inset-left),env(safe-area-inset-right));--dock:0px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -16,7 +16,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-c
 .nav .menu a{position:relative;transition:color .3s}
 .nav .menu a:hover,.nav .menu a[aria-current]{color:var(--fg)}
 .nav .menu a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--em)}
-.nav .lang{grid-column:4;color:var(--em);transition:color .3s}
+.nav .lang{grid-column:4;color:var(--emt);transition:color .3s}
 .nav .lang:hover{color:var(--fg)}
 .clock{color:var(--mute);font-variant-numeric:tabular-nums}
 .foot,body>footer{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
@@ -29,10 +29,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-c
 .nav{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
 .nav>a{min-height:44px;min-width:44px;display:flex;align-items:center}
 .nav .lang{justify-content:flex-end}
-.nav:not(.solo) .menu{position:fixed;justify-self:stretch;left:var(--gut);right:var(--gut);bottom:max(12px,calc(env(safe-area-inset-bottom) - 8px));display:flex;gap:0;padding:4px;background:#122636;border:1px solid #2d485c;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.6);pointer-events:auto;font-size:12px;letter-spacing:0}
-.nav:not(.solo) .menu a{flex:1 1 auto;min-height:46px;padding:0 4px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#b9c7d1}
-.nav:not(.solo) .menu a:active{background:#233b4d}
-.nav:not(.solo) .menu a[aria-current]{background:var(--em);color:#210e04}
+.nav:not(.solo) .menu{position:fixed;justify-self:stretch;left:var(--gut);right:var(--gut);bottom:max(12px,calc(env(safe-area-inset-bottom) - 8px));display:flex;gap:0;padding:4px;background:#111111;border:1px solid #333333;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.6);pointer-events:auto;font-size:12px;letter-spacing:0}
+.nav:not(.solo) .menu a{flex:1 1 auto;min-height:46px;padding:0 4px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#cccccc}
+.nav:not(.solo) .menu a:active{background:#262626}
+.nav:not(.solo) .menu a[aria-current]{background:var(--em);color:#ffffff}
 .nav:not(.solo) .menu a[aria-current]::after{display:none}
 body:has(input:focus,textarea:focus) .nav:not(.solo) .menu{display:none}
 .foot,body>footer{margin-top:11vh!important;padding-bottom:calc(var(--dock) + 24px)!important}

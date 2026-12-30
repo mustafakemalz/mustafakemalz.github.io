@@ -7,15 +7,15 @@
   var RAD=Math.PI/180,L=window.LAND,N=L.length/2,D=Math.min(2,devicePixelRatio||1),S=0,i;
   var la=new Float32Array(N),lo=new Float32Array(N);for(i=0;i<N;i++){la[i]=L[2*i]*RAD;lo[i]=L[2*i+1]*RAD;}
   var AD=[37*RAD,35.32*RAD],LA0=.5,LO0=36*RAD;
-  var INK=[];for(i=0;i<32;i++)INK.push('rgba(201,224,238,'+(i/31).toFixed(3)+')');
+  var INK=[];for(i=0;i<32;i++)INK.push('rgba(230,230,230,'+(i/31).toFixed(3)+')');
   var q=[0,0,0],c0,s0,spin=0,vel=0,drag=null,seen=true,run=false,prev=0;
   function ball(a,o,lo0){var c=Math.cos(a),d=o-lo0;q[0]=c*Math.sin(d);q[1]=-(c0*Math.sin(a)-s0*c*Math.cos(d));q[2]=s0*Math.sin(a)+c0*c*Math.cos(d);}
 
   function size(){var w=orb.clientWidth;if(w===S)return;S=w;cv.width=cv.height=S*D;draw(performance.now()/1000);}
   function city(p,name,lo0,R){
     ball(p[0],p[1],lo0);var al=Math.min(1,Math.max(0,(q[2]-.12)*4));if(!al)return;var x=S/2+q[0]*R,y=S/2+q[1]*R;
-    g.globalAlpha=al;g.fillStyle='#ff7a3d';g.beginPath();g.arc(x,y,S*.006+1.5,0,7);g.fill();
-    g.font='600 '+Math.round(Math.max(13,S*.019))+'px "Inter Variable",sans-serif';g.lineJoin='round';g.lineWidth=5;g.strokeStyle='#0b1a27';g.fillStyle='#eaf1f5';
+    g.globalAlpha=al;g.fillStyle='#1c71d8';g.beginPath();g.arc(x,y,S*.006+1.5,0,7);g.fill();
+    g.font='600 '+Math.round(Math.max(13,S*.019))+'px "Inter Variable",sans-serif';g.lineJoin='round';g.lineWidth=5;g.strokeStyle='#000000';g.fillStyle='#ffffff';
     g.textAlign='center';g.strokeText(name,x,y-S*.022);g.fillText(name,x,y-S*.022);g.globalAlpha=1;
   }
   function draw(t){

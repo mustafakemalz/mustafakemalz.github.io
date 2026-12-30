@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1a27">
+<meta name="theme-color" content="#000000">
 <!-- /og -->
 <meta name="claude:search" content="Mustafa Kemal Göçer'in dijital kartviziti. Siyah zemin üstünde zümrüt yeşili devre yollarıyla bir kart; fareyle eğiliyor, tıklayınca arkasındaki QR koda dönüyor. Kişilere ekleme düğmesi ve bağlantılar altta.">
 <link rel="stylesheet" href="/style.css">
@@ -29,22 +29,22 @@ main{min-height:calc(100svh - 140px);display:flex;flex-direction:column;align-it
 .stage{width:min(600px,100%);perspective:1400px}
 .card{position:relative;width:100%;aspect-ratio:1.6;transform-style:preserve-3d;cursor:pointer;outline:none}
 .card.flip{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #2d485c;background:linear-gradient(140deg,#16303f,#0d1f2e 70%);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,122,61,.06)}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #333333;background:linear-gradient(140deg,#171717,#080808 70%);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(28,113,216,.06)}
 .back{transform:rotateY(180deg)}
 /* Safari backface-visibility'yi her zaman uygulamıyor: görünmeyen yüz ayrıca gizlenir */
 .card:not(.rev) .back,.card.rev .front{visibility:hidden}
 .face svg.pcb{position:absolute;inset:0;width:100%;height:100%}
-.pcb path{fill:none;stroke:#233b4d;stroke-width:1.4}
+.pcb path{fill:none;stroke:#262626;stroke-width:1.4}
 .pcb .run{stroke:var(--em);stroke-width:1.6;stroke-dasharray:24 400;animation:run 5s linear infinite}
 .pcb .run:nth-of-type(2n){animation-duration:7s;animation-delay:-2s}
 .pcb .run:nth-of-type(3n){animation-duration:6s;animation-delay:-4s}
-.pcb circle{fill:#0b1a27;stroke:#2d485c;stroke-width:1.2}
+.pcb circle{fill:#000000;stroke:#333333;stroke-width:1.2}
 @keyframes run{from{stroke-dashoffset:424}to{stroke-dashoffset:0}}
 .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.09),transparent 45%);mix-blend-mode:screen}
 .in{position:absolute;inset:0;padding:clamp(18px,5%,32px);display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:clamp(10px,2.2vw,13px);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
-.chip{width:clamp(34px,8vw,48px);aspect-ratio:1.25;border-radius:6px;background:linear-gradient(135deg,#2d485c,#122636);border:1px solid #3a5265;position:relative}
-.chip::before,.chip::after{content:"";position:absolute;left:18%;right:18%;top:32%;height:1px;background:#54707f;box-shadow:0 6px 0 #54707f}
+.chip{width:clamp(34px,8vw,48px);aspect-ratio:1.25;border-radius:6px;background:linear-gradient(135deg,#333333,#111111);border:1px solid #474747;position:relative}
+.chip::before,.chip::after{content:"";position:absolute;left:18%;right:18%;top:32%;height:1px;background:#616161;box-shadow:0 6px 0 #616161}
 .chip::after{top:18%;bottom:18%;left:50%;width:1px;height:auto;right:auto;box-shadow:none}
 .name{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:-.06em;line-height:.85;font-size:clamp(44px,12vw,84px)}
 .name span{color:var(--em)}
@@ -52,10 +52,10 @@ main{min-height:calc(100svh - 140px);display:flex;flex-direction:column;align-it
 .who b{font-weight:500}
 .who em{font-style:normal;color:var(--mute);display:block}
 .bot{display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:clamp(10px,2.2vw,13px);color:var(--mute)}
-.live{display:inline-flex;align-items:center;gap:8px;color:var(--em)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--emt)}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--em);animation:pulse 2.4s infinite}
 .back .in{flex-direction:row;align-items:center;gap:clamp(16px,5%,36px)}
-.qr{flex:none;width:clamp(110px,34%,200px);aspect-ratio:1;background:#eaf1f5;border-radius:10px;padding:8px;display:grid;place-items:center;color:#0b1a27;font-family:var(--mono);font-size:12px}
+.qr{flex:none;width:clamp(110px,34%,200px);aspect-ratio:1;background:#ffffff;border-radius:10px;padding:8px;display:grid;place-items:center;color:#000000;font-family:var(--mono);font-size:12px}
 .qr svg{width:100%;height:100%;display:block}
 .blist{display:flex;flex-direction:column;gap:clamp(6px,1.6vw,12px);font-family:var(--mono);font-size:clamp(12px,2.6vw,16px);min-width:0}
 .blist b{display:block;font-size:11px;color:var(--mute);font-weight:400;text-transform:uppercase;letter-spacing:.04em}
@@ -63,9 +63,9 @@ main{min-height:calc(100svh - 140px);display:flex;flex-direction:column;align-it
 @media(pointer:coarse){.blist{gap:0}.blist a{min-height:44px;display:flex;flex-direction:column;justify-content:center;line-height:1.35}}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .btn{font:inherit;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-height:44px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.btn.pri{border-color:var(--em);color:var(--em)}
-@media(hover:hover){.btn:hover{background:var(--em);color:#210e04;border-color:var(--em)}}
-.btn:active,.btn:focus-visible{background:var(--em);color:#210e04;border-color:var(--em);outline:none}
+.btn.pri{border-color:var(--em);color:var(--emt)}
+@media(hover:hover){.btn:hover{background:var(--em);color:#ffffff;border-color:var(--em)}}
+.btn:active,.btn:focus-visible{background:var(--em);color:#ffffff;border-color:var(--em);outline:none}
 .hint{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:center}
 @media (prefers-reduced-motion: reduce){.pcb .run{animation:none;stroke-dasharray:none;opacity:.5}}
 </style>
@@ -143,7 +143,7 @@ main{min-height:calc(100svh - 140px);display:flex;flex-direction:column;align-it
     const q=qrcode(0,'M');q.addData('https://muskz.tech');q.make();
     const n=q.getModuleCount();let d='';
     for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';
-    box.innerHTML='<svg viewBox="-1 -1 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges" aria-label="muskz.tech QR kodu"><path fill="#0b1a27" d="'+d+'"/></svg>';
+    box.innerHTML='<svg viewBox="-1 -1 '+(n+2)+' '+(n+2)+'" shape-rendering="crispEdges" aria-label="muskz.tech QR kodu"><path fill="#000000" d="'+d+'"/></svg>';
   }
 
   // Kişilere ekle: vCard dosyası

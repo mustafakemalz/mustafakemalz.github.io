@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1a27">
+<meta name="theme-color" content="#000000">
 <!-- /og -->
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -48,7 +48,7 @@ main{min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   function fit(){if(c.width===Math.round(c.clientWidth*d)&&P.length)return;c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);P=[];var n=Math.round(innerWidth*innerHeight/9000);for(var i=0;i<n;i++)P.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.25*d,vy:(Math.random()-.5)*.25*d,g:Math.random()<.04});}
   fit();addEventListener('resize',fit);addEventListener('pointermove',function(e){m.x=e.clientX*d;m.y=e.clientY*d;});
-  (function f(){x.clearRect(0,0,c.width,c.height);for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-m.x,dy=p.y-m.y,r=Math.hypot(dx,dy);if(r<120*d){p.vx+=dx/r*.12;p.vy+=dy/r*.12;}p.vx*=.98;p.vy*=.98;p.x+=p.vx+(Math.random()-.5)*.05;p.y+=p.vy;if(p.x<0)p.x+=c.width;if(p.x>c.width)p.x-=c.width;if(p.y<0)p.y+=c.height;if(p.y>c.height)p.y-=c.height;x.fillStyle=p.g?'#ff7a3d':'rgba(201,224,238,.28)';var s=(p.g?3:2)*d;x.fillRect(p.x,p.y,s,s);}requestAnimationFrame(f);})();
+  (function f(){x.clearRect(0,0,c.width,c.height);for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-m.x,dy=p.y-m.y,r=Math.hypot(dx,dy);if(r<120*d){p.vx+=dx/r*.12;p.vy+=dy/r*.12;}p.vx*=.98;p.vy*=.98;p.x+=p.vx+(Math.random()-.5)*.05;p.y+=p.vy;if(p.x<0)p.x+=c.width;if(p.x>c.width)p.x-=c.width;if(p.y<0)p.y+=c.height;if(p.y>c.height)p.y-=c.height;x.fillStyle=p.g?'#1c71d8':'rgba(230,230,230,.28)';var s=(p.g?3:2)*d;x.fillRect(p.x,p.y,s,s);}requestAnimationFrame(f);})();
 })();
 </script>
 <script src="/schema.js"></script>

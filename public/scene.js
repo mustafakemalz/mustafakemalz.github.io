@@ -170,26 +170,26 @@
   function drawBoard(on,live,dt){
     ctx.lineJoin=ctx.lineCap='round';ctx.lineWidth=1;
     for(var l=3;l>=0;l--){
-      if(view.ex>.02){path(EDGE,l);ctx.fillStyle='rgba(11,26,39,'+(.5*on*view.ex).toFixed(3)+')';ctx.fill();} // üst katman alttakini hafifçe örter
-      ctx.strokeStyle='rgba(201,224,238,'+(LA[l]*on).toFixed(3)+')';
+      if(view.ex>.02){path(EDGE,l);ctx.fillStyle='rgba(0,0,0,'+(.5*on*view.ex).toFixed(3)+')';ctx.fill();} // üst katman alttakini hafifçe örter
+      ctx.strokeStyle='rgba(230,230,230,'+(LA[l]*on).toFixed(3)+')';
       ctx.beginPath();lines.forEach(function(q){if(q.l===l)trace(q.p,l);});ctx.stroke(); // katman başına tek çizim
       if(live>0){
-        ctx.strokeStyle='rgba(255,122,61,'+(live*on).toFixed(3)+')';ctx.lineWidth=narrow?1.4:2;
+        ctx.strokeStyle='rgba(28,113,216,'+(live*on).toFixed(3)+')';ctx.lineWidth=narrow?1.4:2;
         ctx.beginPath();nets.forEach(function(n){if(n.l===l){var d=n.u*(n.tot+7);pulse(n,d-7,d);}});ctx.stroke();
         ctx.lineWidth=1;
       }
     }
     if(view.ex>.05){ // via'lar katmanları birbirine bağlar
-      ctx.strokeStyle='rgba(255,122,61,'+(.55*on*view.ex).toFixed(3)+')';ctx.setLineDash([2,4]);
+      ctx.strokeStyle='rgba(28,113,216,'+(.55*on*view.ex).toFixed(3)+')';ctx.setLineDash([2,4]);
       vias.forEach(function(v){bproj(v[0],v[1],0);var x=o2[0],y=o2[1];bproj(v[0],v[1],3);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(o2[0],o2[1]);ctx.stroke();});ctx.setLineDash([]);
-      if(!narrow){ctx.font='500 11px "JetBrains Mono Variable",ui-monospace,monospace';ctx.textBaseline='middle';ctx.fillStyle='rgba(201,224,238,'+(.6*on*view.ex).toFixed(3)+')';
+      if(!narrow){ctx.font='500 11px "JetBrains Mono Variable",ui-monospace,monospace';ctx.textBaseline='middle';ctx.fillStyle='rgba(230,230,230,'+(.6*on*view.ex).toFixed(3)+')';
         for(l=0;l<4;l++){bproj(BW+1.4,BH-1,l);ctx.fillText(NAME[l],o2[0],o2[1]);}}
     }
     nets.forEach(function(n){n.u+=dt*n.v*(30/Math.max(18,n.tot));if(n.u>1.5)n.u=0;});
   }
 
   // Renkler önceden hazır: karede binlerce kez renk metni üretilmez
-  var INKS=[],last=-1;for(i=0;i<64;i++)INKS.push('rgba(201,224,238,'+(i/63).toFixed(3)+')');for(i=0;i<32;i++)INKS.push('rgba(255,122,61,'+(i/31).toFixed(3)+')');
+  var INKS=[],last=-1;for(i=0;i<64;i++)INKS.push('rgba(230,230,230,'+(i/63).toFixed(3)+')');for(i=0;i<32;i++)INKS.push('rgba(28,113,216,'+(i/31).toFixed(3)+')');
   var tmp=[0,0,0,0,0],p=-1,q=0,prev=0;
   function frame(ms){
     requestAnimationFrame(frame);
@@ -202,7 +202,7 @@
     ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);
 
     var sa=1-seg(p,.25,.42);
-    if(sa>0)for(i=0;i<stars.length;i++){var st=stars[i],z=1+p*3*st[2];ctx.fillStyle='rgba(201,224,238,'+(sa*(.15+.45*st[2])).toFixed(3)+')';ctx.fillRect((st[0]-.5)*W*z+W/2,(st[1]-.5)*H*z+H/2,1+st[2]*1.2,1+st[2]*1.2);}
+    if(sa>0)for(i=0;i<stars.length;i++){var st=stars[i],z=1+p*3*st[2];ctx.fillStyle='rgba(230,230,230,'+(sa*(.15+.45*st[2])).toFixed(3)+')';ctx.fillRect((st[0]-.5)*W*z+W/2,(st[1]-.5)*H*z+H/2,1+st[2]*1.2,1+st[2]*1.2);}
 
     var mG=seg(p,.47,.58),mC=seg(p,.75,.84),mT=seg(p,.9,1);
     setView(ease(seg(p,.57,.68)),ease(seg(p,.6,.7))*(1-ease(seg(p,.73,.79))));
@@ -238,8 +238,8 @@
     // Adana işareti
     var mk=seg(p,.18,.25)*(1-seg(p,.46,.5));
     if(mk>0&&mG<=0){var aq=proj(AD.lat,AD.lon,lat0,lon0);if(aq[2]>0){var ax=gcx+aq[0]*R,ay=gcy+aq[1]*R,ph=(now%2.4)/2.4;
-      ctx.strokeStyle='rgba(255,122,61,'+(mk*(1-ph)).toFixed(2)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ax,ay,6+ph*30,0,7);ctx.stroke();
-      ctx.fillStyle='rgba(255,122,61,'+mk.toFixed(2)+')';ctx.beginPath();ctx.arc(ax,ay,5+seg(p,.24,.45)*5,0,7);ctx.fill();}}
+      ctx.strokeStyle='rgba(28,113,216,'+(mk*(1-ph)).toFixed(2)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ax,ay,6+ph*30,0,7);ctx.stroke();
+      ctx.fillStyle='rgba(28,113,216,'+mk.toFixed(2)+')';ctx.beginPath();ctx.arc(ax,ay,5+seg(p,.24,.45)*5,0,7);ctx.fill();}}
 
     caps.forEach(function(c){var a=+c.dataset.in,b=+c.dataset.out,f=.03,o=ease(Math.min(seg(p,a,a+f),1-seg(p,b-f,b)));
       c.style.opacity=o.toFixed(3);c.style.transform='translateY('+((1-o)*(p<a+f?20:-20)).toFixed(1)+'px)';c.style.visibility=o>0?'visible':'hidden';});

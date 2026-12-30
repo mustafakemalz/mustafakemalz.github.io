@@ -14,7 +14,7 @@
 function main(){
   var T=window.THREE;
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EM=0xff7a3d,INK=0xeaf1f5;
+  var EM=0x1c71d8,INK=0xffffff;
 
   function stage(id,setup){
     var box=document.getElementById(id);if(!box)return;
@@ -121,7 +121,7 @@ function main(){
     var dg=new T.BufferGeometry();dg.setAttribute('position',new T.Float32BufferAttribute(dust,3));
     scene.add(new T.Points(dg,new T.PointsMaterial({color:INK,size:1.4,sizeAttenuation:false,transparent:true,opacity:.25})));
     // Paketler: rastgele kenarlarda iki yönde akar, varınca hedef nokta parlar
-    var pk=[],pg=new T.SphereGeometry(.045,10,8),pm=new T.MeshBasicMaterial({color:0xffc09f});
+    var pk=[],pg=new T.SphereGeometry(.045,10,8),pm=new T.MeshBasicMaterial({color:0x8eb8ec});
     function launch(q){q.e=edges[Math.floor(Math.random()*edges.length)];q.dir=Math.random()<.5;q.u=0;q.v=.35+Math.random()*.5;q.wait=Math.random()*1.5;}
     for(i=0;i<18;i++){var q={m:new T.Mesh(pg,pm)};launch(q);q.u=Math.random();net.add(q.m);pk.push(q);}
     var W=1,H=1,mx=0,my=0,prev=0,tv=new T.Vector3();
