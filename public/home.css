@@ -38,6 +38,8 @@
 .fp.on .fh{display:none}
 .fb{padding:20px 22px 24px}
 .fb h2{font-family:var(--head);font-weight:650;font-size:clamp(20px,1.5vw,32px);letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
+.fp:not(.on) .fb{padding-left:16px;padding-right:10px}
+.fp:not(.on) .fb h2{font-size:clamp(13px,1.05vw,22px)}
 .fd{display:grid;grid-template-columns:1fr auto auto;gap:16px clamp(24px,3vw,64px);align-items:end;margin-top:6px;transition:opacity .35s .15s,visibility 0s}
 .fp:not(.on) .fd{opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
 .fd p{font-size:clamp(17px,1.25vw,23px);line-height:1.4;max-width:36ch;color:#cccccc;text-wrap:pretty}
