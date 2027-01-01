@@ -3,8 +3,7 @@
 // {"host":"thinkcentre","uptime":123456,"cpu":12.5,"ram":{"used":5.1,"total":16},
 //  "temp":48,"services":[{"name":"hermes","up":true}]}
 (function(){
-  // Önce sitenin kendi /api/status adresi, yoksa doğrudan sunucu
-  var URLS=['/api/status','https://homelab.tailf2dea4.ts.net/status'],EN=document.documentElement.lang==='en';
+  var EN=document.documentElement.lang==='en';
   var el=document.getElementById('labpanel');if(!el)return;
   function q(k){return el.querySelector('[data-lp="'+k+'"]');}
   var spark=q('spark'),hist=[];
@@ -34,6 +33,6 @@
   }
   function off(){el.dataset.state='off';q('state').textContent=EN?'Offline':'Bağlantı yok';}
   function get(u){var c=new AbortController();setTimeout(function(){c.abort();},8000);return fetch(u,{cache:'no-store',signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json();});}
-  function tick(){get(URLS[0]).catch(function(){return get(URLS[1]);}).then(show).catch(off);}
+  function tick(){get('/api/status').then(show).catch(off);}
   tick();setInterval(tick,15000);
 })();

@@ -6,7 +6,7 @@
   document.documentElement.classList.add('has3d');
   // Three.js 600 KB: sayfa açılırken değil, bölüme yaklaşınca yüklenir
   var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
-    var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.integrity='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';s.crossOrigin='anonymous';
     s.onload=main;s.onerror=function(){document.documentElement.classList.remove('has3d');};document.head.appendChild(s);
   },{rootMargin:'1200px'});
   io.observe(lab);

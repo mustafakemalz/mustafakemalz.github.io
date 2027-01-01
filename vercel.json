@@ -2,26 +2,93 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/link", "destination": "/links", "permanent": true },
-    { "source": "/hub", "destination": "/links", "permanent": true },
-    { "source": "/linktree", "destination": "/links", "permanent": true },
-    { "source": "/vcard", "destination": "/card", "permanent": true },
-    { "source": "/sistem", "destination": "/setup", "permanent": true },
-    { "source": "/journey", "destination": "/#kim", "permanent": false },
-    { "source": "/(linkedin|in|li)", "destination": "https://www.linkedin.com/in/mustafa-kemal-g%C3%B6%C3%A7er-41409b255/", "permanent": false }
+    {
+      "source": "/link",
+      "destination": "/links",
+      "permanent": true
+    },
+    {
+      "source": "/hub",
+      "destination": "/links",
+      "permanent": true
+    },
+    {
+      "source": "/linktree",
+      "destination": "/links",
+      "permanent": true
+    },
+    {
+      "source": "/vcard",
+      "destination": "/card",
+      "permanent": true
+    },
+    {
+      "source": "/sistem",
+      "destination": "/setup",
+      "permanent": true
+    },
+    {
+      "source": "/journey",
+      "destination": "/#kim",
+      "permanent": false
+    },
+    {
+      "source": "/(linkedin|in|li)",
+      "destination": "https://www.linkedin.com/in/mustafa-kemal-g%C3%B6%C3%A7er-41409b255/",
+      "permanent": false
+    }
   ],
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://rnczxbjasvjskncjbusj.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
       "source": "/api/(.*)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
-        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type"
+        }
       ]
     },
     {
       "source": "/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

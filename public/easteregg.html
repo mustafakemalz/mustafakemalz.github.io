@@ -184,7 +184,6 @@ var store={get:function(k){try{return localStorage.getItem(k);}catch(_){return n
 // ---------- Terminal ----------
 (function(){
   var out=document.getElementById('out'),inp=document.getElementById('in'),hist=[],hi=0,start=Date.now();
-  var URLS=['/api/status','https://homelab.tailf2dea4.ts.net/status'];
   function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
   var C={
     help:'whoami    kim olduğum\nprojects  projeler\nstack     kullandığım araçlar\nhomelab   sunucunun şu anki durumu\nnico      asistanım\nplay      netleri bağla oyunu\nuptime    bu oturum ne kadar açık\nclear     ekranı temizle\nexit      ana sayfaya dön',
@@ -202,7 +201,7 @@ var store={get:function(k){try{return localStorage.getItem(k);}catch(_){return n
   function dur(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'g '+h+'s':h?h+'s '+m+'dk':m+'dk';}
   function homelab(){
     print('thinkcentre okunuyor...');
-    get(URLS[0]).catch(function(){return get(URLS[1]);}).then(function(j){
+    get('/api/status').then(function(j){
       var s=(j.services||[]).map(function(x){return '  '+(x.up?'●':'○')+' '+x.name;}).join('\n');
       print('host     '+(j.host||'thinkcentre')+'\nuptime   '+dur(j.uptime||0)+'\ncpu      '+Math.round(j.cpu)+'%'+(j.ram?'\nram      '+j.ram.used.toFixed(1)+' / '+j.ram.total+' GB':'')+(j.temp!=null?'\nısı      '+Math.round(j.temp)+'°C':'')+(s?'\nservisler\n'+s:''),'em');
     }).catch(function(){print('Sunucuya şu an ulaşılamıyor.');});
