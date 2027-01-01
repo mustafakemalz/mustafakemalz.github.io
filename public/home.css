@@ -194,3 +194,23 @@ html:not(.has3d) .labrow figure{display:none}
 .hero .lead{margin-top:14px;font-size:20px}.hero .btns{margin-top:18px}
 .orb{left:50%;right:auto;top:calc(50% - 130px);width:min(92vw,46vh);translate:-50% -50%}
 }
+
+/* GitHub katkıları: kare ızgara yerine noktalar. Nokta büyüdükçe o gün çok çalışılmış demek */
+.gh-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.gh{position:relative;margin-top:clamp(18px,3vh,36px);-webkit-user-select:none;user-select:none}
+.gh canvas{display:block;width:100%;touch-action:pan-y}
+.gh-tip{position:absolute;left:0;top:0;z-index:2;pointer-events:none;padding:7px 11px;border-radius:9px;background:#111111;border:1px solid #2a2a2a;color:#ffffff;font-family:var(--mono);font-size:12px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.gh-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 24px;flex-wrap:wrap;margin-top:clamp(16px,2.6vh,30px);padding-top:18px;border-top:1px solid var(--line)}
+.gh-nums{display:flex;gap:clamp(20px,3.4vw,60px);flex-wrap:wrap}
+.gh-nums b{display:block;font-family:var(--head);font-weight:650;font-size:clamp(26px,2.5vw,44px);letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
+.gh-nums span{display:block;margin-top:5px;font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+.gh-legend{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.gh-legend i{display:block;border-radius:50%;background:#1d1d20}
+.gh-legend i:nth-of-type(1){width:5px;height:5px}
+.gh-legend i:nth-of-type(2){width:8px;height:8px;background:#173a66}
+.gh-legend i:nth-of-type(3){width:11px;height:11px;background:#1c5bb4}
+.gh-legend i:nth-of-type(4){width:14px;height:14px;background:#1c71d8}
+.gh-legend i:nth-of-type(5){width:18px;height:18px;background:#9cc6ff}
+.gh-link{font-family:var(--mono);font-size:14px;color:var(--emt);padding:10px 0;white-space:nowrap;transition:color .3s}
+@media(hover:hover){.gh-link:hover{color:var(--fg)}}
+@media(max-width:760px){.gh-nums{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;width:100%}.gh-foot{gap:6px}.gh-nums b{font-size:24px}.gh-legend{display:none}.gh-link{margin-left:auto}}
