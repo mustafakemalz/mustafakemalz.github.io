@@ -51,7 +51,7 @@ The Lab section is about the work I do at home: homelab, IoT, smart assistants a
 | Route | Page |
 | --- | --- |
 | `/` | Home: intro, three selected projects, other work, lab, contact form |
-| `/ridge-axis`, `/fragstat`, `/opencontroller` | Case studies: problem, solution, result |
+| `/ridge-axis`, `/fragstat`, `/opencontroller`, `/streamdoro` | Case studies: problem, solution, result |
 | `/film` | The scroll film |
 | `/links` | All links on one page |
 | `/card` | Digital business card. It tilts with the mouse, flips to a QR code and can be saved to contacts (`.vcf`) |
@@ -87,4 +87,4 @@ Coding and keyboard clips: [Mixkit 1728](https://mixkit.co/free-stock-video/soft
 
 ---
 
-<div align="center"><sub>© 2026 Muskz · Adana, TR</sub></div>
+<div align="center"><sub>© 2027 Muskz · Adana, TR</sub></div>

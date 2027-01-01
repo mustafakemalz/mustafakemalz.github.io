@@ -37,7 +37,7 @@
 
   var path=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')||'/';
   block=document.createElement('div');block.className='sch-block';block.setAttribute('aria-hidden','true');
-  block.innerHTML='<span>'+(EN?'Project':'Proje')+'</span><span><b>muskz.tech</b></span><span>'+(EN?'Sheet':'Sayfa')+'</span><span><b></b></span><span>'+(EN?'Drawn by':'Çizen')+'</span><span><b>M. K. Göçer</b></span><span>Rev</span><span><b>A · 2026</b></span>';
+  block.innerHTML='<span>'+(EN?'Project':'Proje')+'</span><span><b>muskz.tech</b></span><span>'+(EN?'Sheet':'Sayfa')+'</span><span><b></b></span><span>'+(EN?'Drawn by':'Çizen')+'</span><span><b>M. K. Göçer</b></span><span>Rev</span><span><b>A · 2027</b></span>';
   block.querySelectorAll('b')[1].textContent=path;
   document.body.appendChild(block);
 

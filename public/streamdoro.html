@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Streamdoro — muskz.tech</title>
+<meta name="description" content="Streamdoro: yayıncılar için Pomodoro sayacı, OBS overlay'i ve piksel maskot.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="muskz.tech">
+<meta property="og:title" content="Streamdoro — muskz.tech">
+<meta property="og:description" content="Streamdoro: yayıncılar için Pomodoro sayacı, OBS overlay'i ve piksel maskot.">
+<meta property="og:url" content="https://muskz.tech/streamdoro">
+<meta property="og:image" content="https://muskz.tech/og/streamdoro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="muskz">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/home.css">
+<link rel="canonical" href="https://muskz.tech/streamdoro">
+<link rel="alternate" hreflang="tr" href="https://muskz.tech/streamdoro">
+<link rel="alternate" hreflang="en" href="https://muskz.tech/en/fragstat">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="/"><img class="lg" src="/logo.svg" alt="" width="28" height="28"><span>muskz<span style="color:var(--em)">.</span>tech</span></a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is" aria-current="true"><i class="ic is"></i><b>İş</b></a><a href="/setup" lang="en"><i class="ic setup"></i><b>Setup</b></a><a href="/links" lang="en"><i class="ic links"></i><b>Links</b></a><a href="/#iletisim"><i class="ic mail"></i><b>İletişim</b></a></span><a class="lang" href="/en/streamdoro" hreflang="en" lang="en" data-lang>EN</a><a class="hub" href="/" aria-label="Ana sayfa"><img class="lg" src="/logo.svg" alt="" width="28" height="28"></a></nav>
+<main>
+<header class="wrap"><div class="top">
+  <h1 class="title" lang="en" style="font-size:clamp(38px,8.6vw,132px)">Streamdoro</h1>
+  <p class="lead">Yayıncılar için Pomodoro sayacı: OBS overlay'i ve piksel maskot.</p>
+  <div class="btns"><a class="b pri" href="https://streamdoro.app" target="_blank" rel="noopener">Canlı dene ↗</a></div>
+  <dl class="meta"><div><dt>Tür</dt><dd>Kendi projem</dd></div><div><dt>Yaptığım</dt><dd>Tasarım, arayüz ve maskotlar</dd></div><div><dt>Kullandıklarım</dt><dd>Next.js, WebSocket, OBS</dd></div></dl>
+</div>
+<div class="scr"><img src="/work/streamdoro.webp" alt="Streamdoro ana sayfası: yayıncılar için Pomodoro sayacı" width="1600" height="1000"></div></header>
+<section class="wrap">
+<div class="sp"><h2>Sorun</h2><div><p>Yayında 25 dakikalık odak bloğu çabuk kayboluyor. Ekranda sayacı gösteren bir şey yoksa yayıncı her seferinde elle kuruyor; izleyici de tempoyu bilmiyor. Study With Me yayınlarında ikisi de aynı saatte mola vermek istiyor.</p></div></div>
+<div class="sp"><h2>Nasıl çözdüm</h2><div><dl class="dec"><div><dt>Sayaç panoda, ekranda overlay</dt><dd>Pomodoro'yu panoda başlatıyorsun. OBS'deki tarayıcı kaynağı aynı oturumu gösteriyor. Bağlantı WebSocket üzerinden kuruluyor, overlay'i yenilemeye gerek kalmıyor.</dd></div><div><dt>Maskot saf CSS</dt><dd>Yanında takılan piksel arkadaş kedi ya da domates. Çizimi CSS ile yapıldı: odaklanırken dizüstünde kod yazıyor, molada kahve içiyor, uzun molada uyuyor. Ekstra işlemci yükü yok.</dd></div><div><dt>Ayarlar overlay adresinde</dt><dd>Tema, dil ve maskot seçimi overlay linkinin içinde geliyor. OBS'ye 320 × 120'lik tarayıcı kaynağı olarak ekleniyor, arka planı saydam.</dd></div><div><dt>Altı tema, altı dil</dt><dd>Sayaç yayının havasına göre altı temadan birini kullanıyor ve altı dilde çalışıyor. 25/5 döngüsü kendiliğinden ilerliyor: odak ve mola sırayla geliyor.</dd></div></dl></div></div>
+<figure class="pane" style="margin-top:clamp(40px,7vh,80px)"><img src="/work/streamdoro-overlay.webp" alt="Streamdoro OBS overlay'i: piksel kedi ve 24:56 sayacı" width="814" height="220" loading="lazy"></figure>
+<div class="sp"><h2>Sonuç</h2><div><div class="num"><div><b>6</b><span>tema</span></div><div><b>6</b><span>dil</span></div><div><b>0%</b><span>ekstra CPU</span></div></div><p>streamdoro.app'da yayında ve ücretsiz. Kurulacak bir şey yok: pano, overlay ve maskot tarayıcıda çalışıyor; geliştirmeye devam ediyorum.</p></div></div>
+</section>
+<section class="wrap"><a class="nx" href="/ridge-axis"><small>Sıradaki proje</small><b lang="en">Ridge Axis</b></a></section>
+</main>
+<footer class="foot"><span>© 2027 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
+<script src="/vendor/lenis.min.js"></script>
+<script src="/site.js"></script>
+<script src="/schema.js"></script>
+</body>
+</html>

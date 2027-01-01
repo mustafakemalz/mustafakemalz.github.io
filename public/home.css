@@ -29,8 +29,8 @@
 /* Projeler: yan yana üç panel, seçilen genişler. Genişlik değişirken içerik yerinden oynamaz */
 .fan{container-type:inline-size;display:flex;gap:12px;padding:0 var(--gut)}
 .fp{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:16px;background:var(--panel);transition:flex-grow .6s var(--ease)}
-.fp.on{flex-grow:4.6}
-.fi{width:calc((100cqw - 24px)*.69697)}
+.fp.on{flex-grow:5.4}
+.fi{width:calc((100cqw - 36px)*.64286)}
 .fp img{display:block;width:100%;height:clamp(300px,60vh,820px);object-fit:cover;object-position:left top;transition:opacity .5s}
 .fp:not(.on) img{opacity:.55}
 .fh{position:absolute;inset:0;z-index:2;width:100%;background:none;border:0;cursor:pointer;border-radius:16px}
