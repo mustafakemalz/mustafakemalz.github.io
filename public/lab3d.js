@@ -28,7 +28,8 @@ function main(){
     (function loop(){requestAnimationFrame(loop);if(seen&&!calm)S.draw(performance.now()/1000);})();
   }
   function tag(box,txt,cls){var d=document.createElement('span');d.className='l3-tag'+(cls?' '+cls:'');d.textContent=txt;box.appendChild(d);return d;}
-  function place(el,v,cam,w,h){var p=v.clone().project(cam);el.style.transform='translate('+((p.x+1)/2*w).toFixed(1)+'px,'+((1-p.y)/2*h).toFixed(1)+'px)';el.style.opacity=p.z<1?'':'0';}
+  // Etiket kutunun kenarından taşmaz
+  function place(el,v,cam,w,h){var p=v.clone().project(cam),t=el._w||(el._w=el.offsetWidth/2+8);el.style.transform='translate('+Math.max(t,Math.min(w-t,(p.x+1)/2*w)).toFixed(1)+'px,'+((1-p.y)/2*h).toFixed(1)+'px)';el.style.opacity=p.z<1?'':'0';}
 
   // ---------- Akıllı ev maketi ----------
   stage('home3d',function(box,R){

@@ -31,8 +31,8 @@
 .labrow figcaption{position:absolute;left:24px;bottom:20px;right:24px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
 .labrow figcaption b{font-size:22px;font-weight:500;letter-spacing:-.02em}
 .labrow figcaption .mute{font-size:15px}
-.l3-tag{position:absolute;left:0;top:0;translate:-50% -100%;font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap;pointer-events:none;transition:color .3s;opacity:.55}
-.l3-tag.on{color:var(--em);opacity:1}
+.l3-tag{position:absolute;left:0;top:0;translate:-50% -100%;font-family:var(--mono);font-size:12px;line-height:1;padding:3px 5px;border-radius:4px;color:#c4c4c4;background:rgba(17,17,17,.78);white-space:nowrap;pointer-events:none;transition:color .3s}
+.l3-tag.on{color:#8eb8ec}
 .l3-tag.hub{font-size:13px}
 #home3d .l3-tag{opacity:0;transition:opacity .3s}#home3d .l3-tag.on{opacity:1}
 
@@ -40,12 +40,16 @@
 #labpanel[data-state="on"] .lp-dot{background:var(--em);opacity:1;animation:pulse 2.4s infinite}
 .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;padding:20px 0}
 .lp-v{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em;margin-top:6px;transition:color .4s}
-#labpanel[data-state="off"] .lp-v{color:var(--mute)}
+#labpanel:not([data-state="on"]) .lp-v{color:var(--mute)}
+.lp-v{white-space:nowrap}.lp-v small{font-size:.56em;letter-spacing:0;color:var(--mute);margin-left:.45em}
+/* Yanıt beklerken çubuklar hattı yoklar */
+#labpanel[data-state="wait"] .lp-spark i{animation:yokla 1.5s calc(var(--n)*45ms) ease-in-out infinite}
+@keyframes yokla{0%,55%,100%{height:4%}25%{height:62%}}
 .lp-spark{display:flex;align-items:flex-end;gap:2px;height:28px;margin-top:10px}
 .lp-spark i{flex:1;background:var(--em);opacity:.55;min-height:1px;transition:height .6s}
 .lp-bar{height:3px;background:var(--line);margin-top:12px;border-radius:2px;overflow:hidden}
 .lp-bar i{display:block;height:100%;width:0;background:var(--em);transition:width .8s}
-.lp-svc{list-style:none;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.lp-svc{list-style:none;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:16px;min-height:88px;align-content:flex-start}
 .lp-svc li{border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 .lp-svc li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mute);margin-right:8px;vertical-align:1px}
 .lp-svc li.up:before{background:var(--em)}
@@ -68,6 +72,7 @@
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
 <nav class="nav"><a class="brand" href="/"><img class="lg" src="/logo.svg" alt="" width="28" height="28"><span>muskz<span style="color:var(--em)">.</span>tech</span></a><span class="clock" data-clock>Adana</span><span class="menu"><a href="#is"><i class="ic is"></i><b>İş</b></a><a href="/setup" lang="en"><i class="ic setup"></i><b>Setup</b></a><a href="/links" lang="en"><i class="ic links"></i><b>Links</b></a><a href="#iletisim"><i class="ic mail"></i><b>İletişim</b></a></span><a class="lang" href="/en" hreflang="en" lang="en" data-lang>EN</a><a class="hub" href="/" aria-label="Ana sayfa"><img class="lg" src="/logo.svg" alt="" width="28" height="28"></a></nav>
 <header class="hero">
   <div class="orb" aria-hidden="true"><img src="/globe.svg" alt=""></div>
@@ -76,6 +81,7 @@
   <div class="btns"><a class="b pri" href="#is">Projeler ↓</a><a class="b" href="#iletisim"><span class="dot"></span>Freelance işe açık</a></div>
 </header>
 
+<main id="icerik" class="hm" tabindex="-1">
 <section id="is" class="fan">
   <article class="fp on"><button class="fh" type="button" aria-expanded="true" aria-label="Ridge Axis" lang="en"></button><div class="fi">
     <img src="/work/ridgeaxis.webp" alt="Ridge Axis sitesinin ana sayfası" width="1600" height="1000">
@@ -103,9 +109,9 @@
 <section id="kim" class="wrap sec">
   <h2 class="name">Mustafa<span class="me" aria-hidden="true"><i><img src="/gif/ben.webp" alt="" width="800" height="700"></i></span><br>Kemal Göçer</h2>
   <div class="who">
-    <div><p class="lead">Gündüz Elman Otomasyon'da Ar-Ge tarafında donanım ve gömülü yazılım geliştiriyorum. Akşamları <span class="clip" aria-hidden="true"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/kod.jpg"><img src="/gif/kod.webp" alt="" width="400" height="250"></picture></span> <em>full-stack web</em> ve masaüstü uygulamaları yapıyorum.</p>
+    <div><p class="lead">Gündüz Elman Otomasyon'da <span style="white-space:nowrap">Ar-Ge</span> tarafında donanım ve gömülü yazılım geliştiriyorum. Akşamları <span class="clip" aria-hidden="true"><picture><source media="(prefers-reduced-motion:reduce)" srcset="/gif/kod.jpg"><img src="/gif/kod.webp" alt="" width="400" height="250"></picture></span> <a class="tx" href="#is">full-stack web</a> ve masaüstü uygulamaları yapıyorum.</p>
     <p class="use">React, Next.js, TypeScript, Node.js, Supabase, PostgreSQL, Electron, Tauri, ESP32, STM32, Raspberry Pi, Altium</p></div>
-    <ul><li><span>Elman Otomasyon</span><span class="mute">Ar-Ge yazılım ve otomasyon</span></li><li><span>Statu.co</span><span class="mute">Front-end, Web3 arayüzleri</span></li><li><span>ISKAR Teknoloji</span><span class="mute">Ar-Ge stajı, PCB tasarımı</span></li><li><span>Çukurova Üniversitesi</span><span class="mute">Elektrik-Elektronik Mühendisliği</span></li></ul>
+    <ol class="yol"><li class="now"><b>Elman Otomasyon</b><span class="y">2026’dan beri</span><span class="mute">Ar-Ge yazılım ve otomasyon</span></li><li><b>ISKAR Teknoloji</b><span class="y">2025</span><span class="mute">Ar-Ge stajı, PCB tasarımı</span></li><li><b>Statu.co</b><span class="y">2024</span><span class="mute">Front-end, Web3 arayüzleri</span></li><li><b>Çukurova Üniversitesi</b><span class="y">2022–2026</span><span class="mute">Elektrik-Elektronik Mühendisliği</span></li></ol>
   </div>
 </section>
 
@@ -118,12 +124,14 @@
     <div class="node"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 30L32 12l22 18v22H10z"/><rect x="26" y="36" width="12" height="16"/><path class="d" d="M44 8a10 10 0 0 1 10 10"/></svg><div><b>Akıllı ev</b><p>Evdeki cihazları tek bir yerden yöneten sistemler geliştiriyorum.</p></div></div>
   </div>
   <div class="labrow">
+    <div class="scenes">
     <figure id="home3d" class="panel rv"><canvas aria-hidden="true"></canvas><figcaption><b>Akıllı ev</b><span class="mute" data-home>Salon · Işıklar ve hareket sensörü</span></figcaption></figure>
     <figure id="nico3d" class="panel rv" data-d="1"><canvas aria-hidden="true"></canvas><figcaption><b>Nico</b><span class="mute">Asistanım ve konuştuğu cihazlar</span></figcaption></figure>
-  <div id="labpanel" class="panel rv" data-state="off" style="margin-top:12px;padding:24px;font-family:var(--mono);font-size:13px">
+    </div>
+  <div id="labpanel" class="panel rv" data-state="wait" style="margin-top:12px;padding:24px;font-family:var(--mono);font-size:13px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px">
       <span style="font-size:15px;letter-spacing:.02em"><i class="lp-dot"></i><span data-lp="host">thinkcentre</span></span>
-      <span class="mute" data-lp="state">Bağlantı yok</span>
+      <span class="mute" data-lp="state">Bağlanıyor</span>
     </div>
     <div class="lp-grid">
       <div><p class="mute">Çalışma süresi</p><p class="lp-v" data-lp="uptime">—</p></div>
@@ -149,7 +157,8 @@
   </form>
 </div></section>
 
-<footer class="foot"><span>© 2027 Muskz</span><span style="display:flex;gap:18px"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a></span><span data-egg>Adana, TR</span></footer>
+</main>
+<footer class="foot"><span>© 2027 Muskz</span><span class="fl"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="/card">Kart</a></span><span data-egg>Adana, TR</span></footer>
 <script src="/land.js"></script>
 <script src="/vendor/lenis.min.js"></script>
 <script src="/site.js"></script>

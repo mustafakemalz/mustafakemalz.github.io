@@ -19,10 +19,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-c
 .nav .lang{grid-column:4;color:var(--emt);transition:color .3s}
 .nav .lang:hover{color:var(--fg)}
 .clock{color:var(--mute);font-variant-numeric:tabular-nums}
+/* Klavyeyle gelen için: Tab'a basınca logonun yerine iner */
+.skip{position:fixed;left:var(--gut);top:12px;z-index:100;padding:12px 18px;border-radius:10px;background:var(--em);color:#fff;font-weight:600;transform:translateY(-200%);transition:transform .25s var(--ease)}
+.skip:focus{transform:none}
+main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fl{display:flex;gap:18px}
 .foot,body>footer{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
 
 @media(max-width:760px),(max-height:480px){.nav .clock{display:none}.nav{grid-template-columns:1fr auto auto}.nav .menu{grid-column:2}.nav .lang{grid-column:3}}
-@media(pointer:coarse){.foot a,body>footer a,footer [data-egg]{padding:14px 0}.sch-btn{min-height:44px!important}}
+@media(pointer:coarse){.foot a,body>footer a,footer [data-egg]{padding:14px 0}.foot .fl{gap:0}.foot .fl a{padding:14px 12px;min-width:44px;text-align:center}.sch-btn{min-height:44px!important}}
 /* Logo: halka ve boşluğundaki nokta. Üstüne gelince nokta bir tur atar */
 .brand{display:inline-flex;align-items:center;gap:9px}
 .lg{display:block;width:28px;height:28px;transition:transform .9s cubic-bezier(.3,.9,.3,1)}
@@ -59,6 +65,7 @@ html.schema .ic{background-color:currentColor!important}
 .dock-min .nav .menu a{gap:0!important}
 .dock-min .hub{transform:scale(.767)}
 body:has(input:focus,textarea:focus) .nav:not(.solo) .menu,body:has(input:focus,textarea:focus) .hub{display:none}
+.foot .fl{order:-1;flex:1 1 100%;margin:0 -12px}
 .foot,body>footer{margin-top:11vh!important;padding-bottom:calc(var(--dock) + 24px)!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav:not(.solo) .menu,.hub{background:#1c1c1e}}
 }

@@ -8,7 +8,7 @@
 .h{font-family:var(--head);font-weight:650;font-size:clamp(44px,6vw,120px);line-height:1;letter-spacing:-.035em}
 .clip{position:relative;display:inline-block;height:.86em;aspect-ratio:16/10;vertical-align:-.12em;margin:0 .08em;border-radius:.1em;overflow:hidden;background:var(--panel)}
 .clip img{display:block;width:100%;height:100%;object-fit:cover}
-.lead .clip{height:2em;vertical-align:-.68em;border-radius:8px;margin:0 .25em;box-shadow:0 0 0 1px #575757}
+.lead .clip{height:1.28em;vertical-align:-.3em;border-radius:6px;margin:0 .25em;box-shadow:0 0 0 1px #575757}
 
 /* Giriş */
 .hero{position:relative;height:92vh;height:92svh;min-height:540px;padding:0 var(--gut);display:flex;flex-direction:column;justify-content:center;overflow:clip}
@@ -85,10 +85,19 @@
 @keyframes me-bg{0%{background:#99bfed}39%{background:#3e86de}75%{background:#f1f1f1}}
 .who{display:grid;grid-template-columns:1.35fr 1fr;gap:28px clamp(32px,7vw,160px);margin-top:clamp(32px,6vh,72px);align-items:start}
 .who .lead{font-size:clamp(20px,2vw,38px);line-height:1.42;text-wrap:pretty}
-.who ul{list-style:none;font-size:clamp(16px,1.15vw,21px)}
-.who li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.who li:first-child{border-top:0;padding-top:6px}
-.who li .mute{text-align:right}
+.tx{color:var(--emt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;transition:color .25s}
+@media(hover:hover){.tx:hover{color:var(--fg)}}
+/* Deneyim: tek bir bakır yol, duraklar pad. Dolu olan şimdiki iş */
+.yol{list-style:none;font-size:clamp(17px,1.2vw,22px)}
+.yol li{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:0 0 24px 34px}
+.yol li:last-child{padding-bottom:0}
+.yol li::before{content:"";position:absolute;left:0;top:.28em;width:15px;height:15px;border-radius:50%;border:2px solid #6b6b6b}
+.yol li.now::before{border-color:var(--em);background:var(--em);box-shadow:0 0 0 4px var(--emd)}
+.yol li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:calc(.28em + 15px);bottom:-.28em;width:2px;background:#3a3a3a}
+.yol li.now::after{background:linear-gradient(var(--em),#3a3a3a)!important}
+.yol b{font-weight:600;letter-spacing:-.015em}
+.yol .y{color:#cccccc;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yol .mute{grid-column:1/-1;font-size:.9em}
 .who .use{margin-top:22px;color:var(--mute);font-size:17px;max-width:62ch}
 
 /* Lab */
@@ -102,7 +111,8 @@
 .labrow .panel{border:0;border-radius:16px;margin:0!important}
 html:not(.has3d) .labrow{display:block}
 html:not(.has3d) .labrow figure{display:none}
-.labrow figure{position:relative;height:clamp(320px,27vw,520px);overflow:hidden;touch-action:pan-y}
+.scenes{display:contents}
+.labrow figure{position:relative;min-height:clamp(320px,27vw,520px);overflow:hidden;touch-action:pan-y}
 .labrow canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pan{animation:pan 7s ease-in-out infinite alternate}
 @keyframes pan{from{transform:scale(1.5) translate(12%,8%)}to{transform:scale(1.5) translate(-13%,-7%)}}
@@ -119,7 +129,7 @@ html:not(.has3d) .labrow figure{display:none}
 .talk .form label span{font-family:inherit;font-size:15px;text-transform:none;color:#cccccc}
 .talk .form button{font-family:inherit;font-size:17px;text-transform:none}
 .talk #form-status{color:#cccccc;font-family:inherit;font-size:16px}
-.talk+.foot{margin-top:0!important;border-top:0}
+.hm+.foot{margin-top:0!important;border-top:0}
 
 /* Proje sayfası */
 .scr{position:relative;display:block;overflow:hidden;border-radius:16px;background:var(--panel)}
@@ -169,10 +179,11 @@ html:not(.has3d) .labrow figure{display:none}
 .node svg{width:36px;height:36px}
 .name{font-size:clamp(50px,16vw,120px)}
 .meta{grid-template-columns:1fr;gap:8px}
-/* 3D sahneler yana kaydırılır, sayfayı uzatmaz */
+/* 3D sahneler yana kaydırılır, sayfayı uzatmaz. Nico kenardan görünür */
 .labrow{display:flex;flex-wrap:wrap;gap:10px}
-.labrow figure{flex:1 1 100%;height:290px}
-.labrow #nico3d{display:none}
+.scenes{display:flex;gap:10px;flex:none;width:calc(100% + var(--gut)*2);margin:0 calc(var(--gut)*-1);padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none}
+.scenes::-webkit-scrollbar{display:none}
+.labrow .scenes figure{flex:0 0 86%;min-height:0;height:290px;scroll-snap-align:start;touch-action:pan-x pan-y}
 .labrow #labpanel{flex:1 1 100%;padding:18px!important}
 .talk .form button{width:100%}
 }

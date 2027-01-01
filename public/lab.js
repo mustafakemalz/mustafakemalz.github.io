@@ -1,4 +1,4 @@
-// Homelab paneli: ThinkCentre'ın durumunu JSON okur ve paneli doldurur. Ulaşamazsa "Bağlantı yok" der.
+// Homelab paneli: ThinkCentre'ın durumunu JSON okur ve paneli doldurur. İlk yanıt gelene kadar "Bağlanıyor", ulaşamazsa "Bağlantı yok" der.
 // Beklenen JSON:
 // {"host":"thinkcentre","uptime":123456,"cpu":12.5,"ram":{"used":5.1,"total":16},
 //  "temp":48,"services":[{"name":"hermes","up":true}]}
@@ -8,7 +8,7 @@
   var el=document.getElementById('labpanel');if(!el)return;
   function q(k){return el.querySelector('[data-lp="'+k+'"]');}
   var spark=q('spark'),hist=[];
-  for(var i=0;i<30;i++)spark.appendChild(document.createElement('i'));
+  for(var i=0;i<30;i++)spark.appendChild(document.createElement('i')).style.setProperty('--n',i);
 
   function dur(s){
     var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
@@ -23,7 +23,7 @@
     hist.push(j.cpu);if(hist.length>30)hist.shift();
     var bars=spark.children;
     for(var i=0;i<30;i++){var v=hist[i-(30-hist.length)];bars[i].style.height=(v==null?0:Math.max(4,v))+'%';}
-    if(j.ram){q('ram').textContent=j.ram.used.toFixed(1)+' / '+j.ram.total+' GB';q('rambar').style.width=(100*j.ram.used/j.ram.total)+'%';}
+    if(j.ram){var gb=document.createElement('small');gb.textContent='/ '+j.ram.total+' GB';q('ram').textContent=j.ram.used.toFixed(1);q('ram').appendChild(gb);q('rambar').style.width=(100*j.ram.used/j.ram.total)+'%';}
     q('temp').textContent=j.temp!=null?Math.round(j.temp)+'°C':'—';
     var ul=q('services');ul.textContent='';
     (j.services||[]).forEach(function(s){
@@ -33,7 +33,7 @@
     });
   }
   function off(){el.dataset.state='off';q('state').textContent=EN?'Offline':'Bağlantı yok';}
-  function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
+  function get(u){var c=new AbortController();setTimeout(function(){c.abort();},8000);return fetch(u,{cache:'no-store',signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json();});}
   function tick(){get(URLS[0]).catch(function(){return get(URLS[1]);}).then(show).catch(off);}
   tick();setInterval(tick,15000);
 })();

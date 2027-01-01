@@ -8,7 +8,8 @@ const COMMON = [
   ['>İletişim<', '>Contact<'],
   ['aria-label="Ana sayfa"', 'aria-label="Home"'],
 ];
-const FOOT = [['>Ana sayfa<', '>Home<']];
+// Alt bilgi ve "içeriğe geç" film sayfasında yok
+const SHELL = [['>Kart<', '>Card<'], ['>İçeriğe geç<', '>Skip to content<']];
 
 const CASE = [
   ['>Tür<', '>Type<'],
@@ -51,8 +52,9 @@ const PAGES = {
     ['>yayıncı<', '>streamers<'],
     ['>açık kaynak<', '>open source<'],
     ['aria-label="Diğer işler"', 'aria-label="Other work"'],
-    ["Gündüz Elman Otomasyon'da Ar-Ge tarafında donanım ve gömülü yazılım geliştiriyorum. Akşamları ", 'By day I develop hardware and firmware in R&amp;D at Elman Otomasyon. In the evenings '],
-    ['<em>full-stack web</em> ve masaüstü uygulamaları yapıyorum.', 'I build <em>full-stack web</em> and desktop apps.'],
+    ["Gündüz Elman Otomasyon'da <span style=\"white-space:nowrap\">Ar-Ge</span> tarafında donanım ve gömülü yazılım geliştiriyorum. Akşamları ", 'By day I develop hardware and firmware in R&amp;D at Elman Otomasyon. In the evenings '],
+    ['<a class="tx" href="#is">full-stack web</a> ve masaüstü uygulamaları yapıyorum.', 'I build <a class="tx" href="#is">full-stack web</a> and desktop apps.'],
+    ['>2026’dan beri<', '>since 2026<'],
     ['>Yaz <', '>Write <'],
     ['Ar-Ge yazılım ve otomasyon', 'R&amp;D software and automation'],
     ['Front-end, Web3 arayüzleri', 'Front-end, Web3 interfaces'],
@@ -69,7 +71,7 @@ const PAGES = {
     ['Evdeki cihazları tek bir yerden yöneten sistemler geliştiriyorum.', 'I build systems that control the devices at home from one place.'],
     ['Salon · Işıklar ve hareket sensörü', 'Living room · Lights and motion sensor'],
     ['Asistanım ve konuştuğu cihazlar', 'My assistant and the devices it talks to'],
-    ['Bağlantı yok', 'Offline'],
+    ['Bağlanıyor', 'Connecting'],
     ['Çalışma süresi', 'Uptime'],
     ['>Sıcaklık<', '>Temperature<'],
     ['<span>Ad</span>', '<span>Name</span>'],
@@ -180,7 +182,6 @@ const PAGES = {
     ["v0.1.0 GitHub'da. Şu an iki cihazı destekliyor: ATK MAD R fare ve Wraith W60 klavye. Hâlâ deneysel, yeni cihaz eklemek için rehberi hazır.", 'v0.1.0 is on GitHub. It supports two devices so far: the ATK MAD R mouse and the Wraith W60 keyboard. Still experimental, with a guide ready for adding more.'],
   ],
   setup: [
-    ...FOOT,
     ['Kullandığım donanım ve araçlar.', 'The hardware and tools I use.'],
     ['>Ana PC<', '>Main PC<'],
     ['>İşlemci<', '>Processor<'],
@@ -200,19 +201,16 @@ const PAGES = {
     ['>Editör<', '>Editor<'],
   ],
   links: [
-    ...FOOT,
     ['Muskz: GitHub, LinkedIn, Kick ve diğer bağlantılar.', 'Muskz: GitHub, LinkedIn, Kick and other links.'],
-    ['>Kart<', '>Card<'],
-    ['dijital kartvizit ↗', 'digital business card ↗'],
+    ['dijital kartvizit →', 'digital business card →'],
     ['>Mesaj<', '>Message<'],
-    ['formdan yaz ↗', 'use the form ↗'],
+    ['formdan yaz →', 'use the form →'],
   ],
   card: [
-    ...FOOT,
     ['Kart — muskz.tech', 'Card — muskz.tech'],
+    ['Mustafa Kemal Göçer, dijital kartvizit', 'Mustafa Kemal Göçer, digital business card'],
     ['Mustafa Kemal Göçer: dijital kartvizit. QR kod ve kişilere ekle.', 'Mustafa Kemal Göçer: digital business card. QR code and add to contacts.'],
-    ["Mustafa Kemal Göçer'in dijital kartviziti. Siyah zemin üstünde zümrüt yeşili devre yollarıyla bir kart; fareyle eğiliyor, tıklayınca arkasındaki QR koda dönüyor. Kişilere ekleme düğmesi ve bağlantılar altta.", 'Digital business card of Mustafa Kemal Göçer. A card with emerald circuit traces on black; it tilts with the mouse and flips to a QR code on click. Add-to-contacts button and links below.'],
-    ['>Kart<', '>Card<'],
+    ["Mustafa Kemal Göçer'in dijital kartviziti. Siyah zemin üstünde mavi devre yollarıyla bir kart; fareyle eğiliyor, tıklayınca arkasındaki QR koda dönüyor. Kişilere ekleme düğmesi ve bağlantılar altta.", 'Digital business card of Mustafa Kemal Göçer. A card with blue circuit traces on black; it tilts with the mouse and flips to a QR code on click. Add-to-contacts button and links below.'],
     ['aria-label="Kartı çevir"', 'aria-label="Flip the card"'],
     ['>Kartı çevir<', '>Flip the card<'],
     ['<em>Elektrik-Elektronik Mühendisi · Full-stack geliştirici</em>', '<em>Electrical and Electronics Engineer · Full-stack developer</em>'],
@@ -277,7 +275,7 @@ mkdirSync('dist/en', { recursive: true });
 
 for (const [name, dict] of Object.entries(PAGES)) {
   let h = readFileSync(`dist/${name}.html`, 'utf8');
-  const menu = name === 'easteregg' ? [] : COMMON.filter(([tr]) => name !== 'card' || tr !== '>İletişim<');
+  const menu = name === 'easteregg' ? [] : [...COMMON, ...(name === 'film' ? [] : SHELL)];
   for (const [tr, en] of [...menu, ...dict]) {
     if (!h.includes(tr)) { console.error(`[en] ${name}: metin bulunamadı: ${tr.slice(0, 80)}`); failed = true; }
     h = h.replaceAll(tr, en);

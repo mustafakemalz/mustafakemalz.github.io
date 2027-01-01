@@ -137,6 +137,6 @@
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
     var h=a.getAttribute('href');if(h.length<2)return;var t=document.getElementById(h.slice(1));if(!t)return;
-    e.preventDefault();n.scrollTo(t,{duration:1.15});history.pushState(null,'',h);
+    e.preventDefault();n.scrollTo(t,{duration:1.15});history.pushState(null,'',h);if(a.className==='skip')t.focus({preventScroll:true});
   });
 })();

@@ -36,13 +36,24 @@ main{min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
-<nav class="nav"><a class="brand" href="/"><img class="lg" src="/logo.svg" alt="" width="28" height="28"><span>muskz<span style="color:var(--em)">.</span>tech</span></a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is"><i class="ic is"></i><b>İş</b></a><a href="/setup" lang="en"><i class="ic setup"></i><b>Setup</b></a><a href="/links" lang="en"><i class="ic links"></i><b>Links</b></a></span><a class="lang" href="/en" hreflang="en" lang="en" data-lang>EN</a><a class="hub" href="/" aria-label="Ana sayfa"><img class="lg" src="/logo.svg" alt="" width="28" height="28"></a></nav>
-<main class="wrap">
-  <p class="big" style="animation:up .9s var(--ease) both">4<span>0</span>4</p>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<nav class="nav"><a class="brand" href="/"><img class="lg" src="/logo.svg" alt="" width="28" height="28"><span>muskz<span style="color:var(--em)">.</span>tech</span></a><span class="clock" data-clock>Adana</span><span class="menu"><a href="/#is"><i class="ic is"></i><b>İş</b></a><a href="/setup" lang="en"><i class="ic setup"></i><b>Setup</b></a><a href="/links" lang="en"><i class="ic links"></i><b>Links</b></a><a href="/#iletisim"><i class="ic mail"></i><b>İletişim</b></a></span><a class="lang" href="/en" hreflang="en" lang="en" data-lang>EN</a><a class="hub" href="/" aria-label="Ana sayfa"><img class="lg" src="/logo.svg" alt="" width="28" height="28"></a></nav>
+<main id="icerik" tabindex="-1" class="wrap">
+  <h1 class="big" style="animation:up .9s var(--ease) both">4<span>0</span>4</h1>
   <p class="lead" style="margin-top:32px;max-width:24ch">Bu adreste bir şey yok. Haritadan düşmüş olabilir.</p>
   <a class="back" href="/">← Ana sayfaya dön</a>
 </main>
-<footer class="foot"><span>© 2027 Muskz</span><span data-egg>Adana, TR</span></footer>
+<footer class="foot"><span>© 2027 Muskz</span><span class="fl"><a href="/film">Film</a><a href="/setup" lang="en">Setup</a><a href="/links" lang="en">Links</a><a href="/card">Kart</a></span><span data-egg>Adana, TR</span></footer>
+<script>
+// Sunucu /en altında da bu dosyayı verir: metinler İngilizceye döner
+if(/^\/en(\/|$)/.test(location.pathname)){
+  document.documentElement.lang='en';
+  var T={'İçeriğe geç':'Skip to content','İş':'Work','İletişim':'Contact','Kart':'Card','Bu adreste bir şey yok. Haritadan düşmüş olabilir.':'Nothing at this address. It may have fallen off the map.','← Ana sayfaya dön':'← Back to home'};
+  document.querySelectorAll('.skip,.menu b,.fl a,.lead,.back').forEach(function(e){var t=T[e.textContent.trim()];if(t)e.textContent=t;});
+  document.querySelectorAll('nav a,.fl a,.back').forEach(function(a){var h=a.getAttribute('href');if(h.charAt(0)==='/'&&!a.classList.contains('lang'))a.setAttribute('href','/en'+(h==='/'?'':h.replace('/#','#')));});
+  var l=document.querySelector('.lang');l.textContent='TR';l.lang='tr';l.setAttribute('href','/');
+}
+</script>
 <script src="/vendor/lenis.min.js"></script>
 <script src="/site.js"></script>
 <script>

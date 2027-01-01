@@ -22,14 +22,21 @@
   '@keyframes sch{to{stroke-dashoffset:0}}'+
   '.sch-tag{position:absolute;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;color:#1c71d8;background:#000000;padding:2px 4px;letter-spacing:.04em;white-space:nowrap}'+
   '.sch-tag i{font-style:normal;color:#a3a3a3;font-weight:400;margin-left:6px}'+
-  '.sch-block{position:fixed;right:16px;bottom:16px;z-index:91;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#a3a3a3;background:#000000;border:1px solid #1c71d8;display:none;grid-template-columns:auto auto;text-transform:uppercase;letter-spacing:.04em}'+
-  'html.schema .sch-block{display:grid}'+
-  '.sch-block span{padding:6px 10px;border-right:1px solid rgba(28,113,216,.4);border-bottom:1px solid rgba(28,113,216,.4)}'+
-  '.sch-block b{font-weight:400;color:#ffffff}'+
+  // Antet: teknik resimlerdeki gibi alt kenarda tek şerit. Düğme de onun ilk gözü
+  'html.schema body{padding-bottom:44px}'+
+  '.sch-block{position:fixed;left:0;right:0;bottom:0;height:44px;padding-left:112px;z-index:91;font:12px/1 ui-monospace,Menlo,Consolas,monospace;border-top:1px solid;display:none;text-transform:uppercase;letter-spacing:.04em}'+
+  'html.schema .sch-block{display:flex}'+
+  'html.schema body .sch-block{background:#000000!important;border-color:#1c71d8!important}'+
+  '.sch-block span{display:flex;align-items:center;gap:10px;padding:0 18px;border-right:1px solid;white-space:nowrap}'+
+  'html.schema body .sch-block span{border-color:rgba(28,113,216,.45)!important}'+
+  '.sch-block span:nth-last-child(2){margin-left:auto;border-left:1px solid}.sch-block span:last-child{border-right:0}'+
+  '.sch-block b{font-weight:400}html.schema body .sch-block b{color:#ffffff!important}'+
+  'html.schema body .sch-tag{color:#609ce4!important;background:#000000!important}'+
   '.sch-btn{font:12px/1 ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.04em;color:#a3a3a3;background:#111111;border:1px solid #262626;border-radius:8px;padding:10px 12px;min-height:40px;cursor:pointer;transition:color .3s,border-color .3s}'+
-  '.sch-btn:hover,.sch-btn:focus-visible,html.schema .sch-btn{color:#1c71d8!important;border-color:#1c71d8!important;outline:none}'+
-  'html.schema .sch-btn{position:fixed;left:16px;bottom:calc(var(--dock,0px) + 16px);z-index:92}'+
-  '@media(max-width:640px){.sch-block{left:16px;right:16px;bottom:calc(var(--dock,0px) + 68px)}}';
+  '.sch-btn:hover,.sch-btn:focus-visible{color:#609ce4;border-color:#1c71d8;outline:none}'+
+  'html.schema body .sch-btn{position:fixed;left:0;bottom:0;z-index:92;width:112px;height:44px;min-height:0;padding:0;border:0;border-radius:0;color:#ffffff!important;background:#1c71d8!important}'+
+  // Telefonda şerit cam menünün üstünde durur
+  '@media(max-width:760px){.sch-block span:not(.k){display:none}html.schema .sch-block,html.schema body .sch-btn{bottom:calc(var(--dock,0px) + 10px)}.sch-block{border-bottom:1px solid}html.schema body{padding-bottom:54px}}';
   document.head.appendChild(css);
 
   var btn=document.createElement('button');btn.type='button';btn.className='sch-btn';btn.textContent=(EN?'Schematic':'Şema')+(matchMedia('(pointer:coarse)').matches?'':' · S');btn.setAttribute('aria-pressed','false');
@@ -37,8 +44,12 @@
 
   var path=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')||'/';
   block=document.createElement('div');block.className='sch-block';block.setAttribute('aria-hidden','true');
-  block.innerHTML='<span>'+(EN?'Project':'Proje')+'</span><span><b>muskz.tech</b></span><span>'+(EN?'Sheet':'Sayfa')+'</span><span><b></b></span><span>'+(EN?'Drawn by':'Çizen')+'</span><span><b>M. K. Göçer</b></span><span>Rev</span><span><b>A · 2027</b></span>';
+  function cell(k,v,c){return '<span'+(c?' class="k"':'')+'>'+k+'<b>'+v+'</b></span>';}
+  block.innerHTML=cell(EN?'Project':'Proje','muskz.tech')+cell(EN?'Sheet':'Sayfa','',1)+cell(EN?'Drawn by':'Çizen','M. K. Göçer')+cell(EN?'Zone':'Bölge','A1')+cell('Rev','A · 2027',1);
   block.querySelectorAll('b')[1].textContent=path;
+  // Çizim paftasındaki bölge harfleri: imleç hangi karedeyse o yazar
+  var zone=block.querySelectorAll('b')[3];
+  addEventListener('pointermove',function(e){if(on)zone.textContent='ABCDEF'.charAt(Math.min(5,Math.floor(e.clientY/innerHeight*6)))+(1+Math.min(7,Math.floor(e.clientX/innerWidth*8)));},{passive:true});
   document.body.appendChild(block);
 
   // Bileşen türleri: bağlantılar J, bölümler U, başlıklar IC, düğme/link R, görsel C, form alanı K
@@ -55,7 +66,7 @@
     KINDS.forEach(function(k){
       var n=0;
       document.querySelectorAll(k[0]).forEach(function(el){
-        if(seen.has(el)||el.closest('.sch-layer,.sch-block'))return;
+        if(seen.has(el)||el.closest('.sch-layer,.sch-block,.hub,.skip'))return;
         var r=el.getBoundingClientRect();if(r.width<24||r.height<14)return;
         var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return;
         seen.add(el);n++;el.dataset.ref=k[1]+n;list.push({el:el,kind:k[1],ref:k[1]+n,note:k[2]});
@@ -74,7 +85,10 @@
       if(r.height>innerHeight*3)y=y; // çok uzun bloklar (film) için de üst kenar kullanılır
       var t=document.createElement('span');t.className='sch-tag';t.textContent=it.ref;
       if(it.note){var i=document.createElement('i');i.textContent=it.note;t.appendChild(i);}
-      t.style.left=Math.max(2,x-6)+'px';t.style.top=Math.max(2,y-22)+'px';layer.appendChild(t);
+      t.style.top=Math.max(2,y-22)+'px';
+      // Form alanında etiket solda durur, K numarası sağ uca yazılır
+      if(it.kind==='K'){t.style.left=x+r.width+'px';t.style.transform='translateX(-100%)';}else t.style.left=Math.max(2,x-6)+'px';
+      layer.appendChild(t);
       if(it.kind==='U'||it.kind==='J'){
         var py=y+Math.min(28,r.height/2);pts.push([x-6,py]);minY=Math.min(minY,py);maxY=Math.max(maxY,py);
       }
